@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Symulator Sądu – Wydział Cywilny (Prototyp 0.4.10)</title>
+    <title>Symulator Sądu – Wydział Cywilny (Prototyp 0.4.11)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -344,7 +344,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <h1 class="font-heading-legal text-sm sm:text-xl font-bold text-amber-100 tracking-wide truncate">SYMULATOR SĄDU</h1>
-                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>0.4.10</span></span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>0.4.11</span></span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-amber-200/70 truncate">I Wydział Cywilny • Edycja Akademicka (KC &amp; KPC)</p>
                 </div>
@@ -449,7 +449,7 @@
                     <button id="setting-showdesc" class="opt-btn" onclick="toggleShowDesc()" aria-pressed="false">Pełny opis pod dokumentem: <strong>Wyłączony</strong><small>Tekst dokumentu bez gotowej oceny, pomocny przy czytniku ekranu.</small></button>
                 </div>
             </div>
-<div id="settings-history" class="hidden p-4 sm:p-5 space-y-4 text-stone-800 text-sm"><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.10 · aktualna</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Orzeczenie otwiera ekran wyniku. Każdy punkt sentencji ma własny numer.</li><li>Nazwy stron, kwoty, nakazy i koszty są zapisane pełnymi zdaniami.</li><li>Podgląd, protokół i archiwum zawierają ten sam dokument.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.9</h3><ul class="list-disc list-inside"><li>Kurier, wynik sprawy, podsumowanie i protokół pokazują wspólną ocenę. Kontrola instancyjna wyjaśnia każdą korektę.</li><li>Zmianę ćwiczenia i powrót do wokandy potwierdzisz w grze.</li><li>Usprawniono katalog przepisów i poprawiono czytelność tekstu na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.8</h3><ul class="list-disc list-inside"><li>Nowa wokanda otwiera pierwszą wylosowaną sprawę również po ćwiczeniu. Decyzję o przerwaniu rozprawy potwierdzasz bezpośrednio w grze.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.7</h3><ul class="list-disc list-inside"><li>W sprawie monitoringu wybierzesz sposób ochrony tarasu i okien.</li><li>Podsumowanie, koszty i kontrola instancyjna uwzględniają dopuszczalny wariant orzeczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.6</h3><ul class="list-disc list-inside"><li>Archiwum łączy orzeczenia z równolegle otwartych kart.</li><li>Kazusy zawierają ustalenia faktyczne i spójne dane o sądzie oraz kosztach stron.</li><li>Poprawiono ocenę podziału kosztów, opis ugody i wpisywanie daty odsetek.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.5</h3><ul class="list-disc list-inside"><li>Uzupełniono 101 artykułów, w tym wszystkie pozostałe przepisy KC i KPC w katalogu.</li><li>Pełne brzmienie wszystkich 170 artykułów w katalogu, z odnośnikami do źródeł.</li><li>Zachowano klucze odpowiedzi, 80 kazusów i 160 materiałów dowodowych. Nie zweryfikowano indywidualnie historycznego stanu prawnego każdego kazusu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.4</h3><ul class="list-disc list-inside"><li>Pełne brzmienie 69 artykułów porównanych ze źródłami; zachowana numeracja jednostek redakcyjnych.</li><li>Rozwijanie dłuższych tekstów, wyraźne oznaczenia omówień i odnośniki do źródeł.</li><li>Zachowano krótkie listy przepisów, wybór podstaw prawnych i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.3</h3><ul class="list-disc list-inside"><li>Poprawiono dostępność formularza odsetek, w tym ręczne wpisywanie daty początkowej i jej walidację.</li><li>Przywrócono krótkie listy przepisów dopasowane do każdej sprawy; pełny katalog 170 artykułów dostępny opcjonalnie.</li><li>Wspólny katalog 170 odrębnych artykułów, z wyszukiwaniem i oznaczeniem wyciągów oraz źródeł. Dodano indywidualną ocenę dowodów i korekty akt.</li><li>Indywidualne stanowiska i uporządkowane odpisy żądań.</li><li>Puste pola kwot, zasady kosztów i poprawki wybranych kazusów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.2</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Neutralne opisy spraw, dokumenty i kategorie prawne.</li><li>Przebudowa kazusu o nabycie spadku i poprawki sentencji oraz kosztów.</li><li>Rozszerzone podstawy prawne, źródła aktów prawnych i oznaczenia omówień przepisów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.1</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Stanowiska stron:</strong> 48 indywidualnych argumentacji w kazusach 57–80, odrębnych od żądania pozwu lub wniosku.</li><li><strong>Rozprawa:</strong> dopracowano 24 wypowiedzi strony przeciwnej.</li><li><strong>Dowody:</strong> 48 pieczątek i oznaczeń źródeł dopasowanych do rodzaju dokumentu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.0</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>80 spraw:</strong> 24 nowe kazusy, 48 nowych dokumentów i nowe opinie specjalistyczne.</li><li><strong>Poprawka redakcyjna:</strong> przeredagowano wszystkie 24 nowe kazusy, stanowiska stron, 48 dowodów i uzasadnienia; poprawiono wybrane podstawy prawne, chronologię i sentencje.</li><li><strong>Prawo:</strong> odrębne przepisy główne i uzupełniające, nowe ustawy oraz przepisy UE.</li><li><strong>Orzeczenia:</strong> odsetki w sprawach z odpowiednim żądaniem, osobna ocena wielu roszczeń, właściwość sądu i kontrola instancyjna.</li><li><strong>Biblioteka:</strong> filtry trudności, rodzaju postępowania, wersji i rozpoznania.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.17</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Wprowadzenia:</strong> 56 nowych opisów, oddzielających okoliczności sporu od ustaleń sądu.</li><li><strong>Stanowiska stron:</strong> uporządkowano żądania, twierdzenia i streszczenia pism procesowych.</li><li><strong>Bez podpowiedzi:</strong> neutralne tytuły i oznaczenia wybranych stron; wnioski modelowe dopiero na ekranie wyników.</li><li><strong>Spójność:</strong> zachowano istotne fakty, 112 dowodów i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.16</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Archiwum:</strong> zapis rozpoznanych spraw, sentencji, uzasadnień, protokołów i sprawdzonej kontroli instancyjnej.</li><li><strong>Trudność:</strong> trzy tryby oraz zachowanie indywidualnych ustawień dostępności.</li><li><strong>Wokanda:</strong> wybór 1, 3 lub 5 spraw; bez powtórzeń w bieżącym cyklu.</li><li><strong>Biblioteka:</strong> wyszukiwanie i filtrowanie 56 kazusów, ćwiczenia bez wpływu na główną wokandę.</li><li><strong>Interfejs:</strong> poprawione przełączanie spraw, oznaczenia i zabezpieczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.15</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> usunięto 112 dodatkowych materiałów z wersji 0.3.14; przywrócono zestaw dwóch pierwotnych dowodów w każdym z 56 kazusów.</li><li><strong>Dokumenty:</strong> doprecyzowano treść, oznaczenia źródeł i zgodność z opisami spraw; usunięto gotowe oceny prawne z materiałów.</li><li><strong>Interfejs:</strong> poprawiono oznaczenia dowodów, streszczenia i przypinanie uzupełnień do notatnika.</li><li><strong>Postępowanie dowodowe:</strong> zachowano ocenę dowodów, biegłych, protokół i decyzje procesowe z wersji 0.3.14.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.14</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> 224 materiały w 56 kazusach, w tym 112 nowych dokumentów.</li><li><strong>Dowody:</strong> decyzje, podstawa pominięcia, wiarygodność, moc dowodowa i komentarz.</li><li><strong>Poprawka interfejsu:</strong> widoczne zaznaczenie decyzji dowodowej oraz potwierdzenia zapisu.</li><li><strong>Biegli:</strong> indywidualne opinie, tezy, uzupełnienia i wydatki.</li><li><strong>Rozprawa:</strong> nowe reakcje porządkowe, protokół i ocena dowodowa po orzeczeniu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.13</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Klucze kazusów:</strong> indywidualne rozwiązania, dopuszczalne warianty i przedziały kwot.</li><li><strong>Koszty:</strong> odrębne rozliczenia stron, art. 98–104 i 520 KPC.</li><li><strong>Orzeczenia:</strong> sentencje dopasowane do spraw, osobne modelowe uzasadnienie i kontrola instancyjna.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.12</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Korekta językowa:</strong> Poprawiono składnię, gramatykę, interpunkcję oraz terminologię w opisach spraw i dowodach.</li><li><strong>Spójność kazusów:</strong> Ujednolicono wybrane fakty, kwoty i role stron w opisach oraz materiałach dowodowych.</li><li><strong>Pisma procesowe:</strong> Poprawiono generowanie streszczeń pozwów i wniosków oraz przygotowano indywidualne wprowadzenia do pierwszych sześciu spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.11</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Orzecznictwo:</strong> Poprawiono daty, rodzaje orzeczeń i omówienia po audycie 53 odwołań.</li><li><strong>Stan prawny:</strong> Dodano informacje o przepisach historycznych i zmianach prawa.</li><li><strong>Źródła:</strong> Oznaczono ograniczenia weryfikacji, doprecyzowano analogie i zastąpiono jedno odwołanie lepiej udokumentowanym wyrokiem.</li><li><strong>Poprawka odnośników:</strong> Dodano wyszukiwanie po sygnaturze dla wszystkich 53 odwołań, dostęp do baz orzeczeń i wybrane alternatywne publikacje. Linki do wyników wyszukiwania są wyraźnie oznaczone.</li><li><strong>Ocena:</strong> Wyraźnie oddzielono modelowe rozwiązanie kazusu od rzeczywistego orzeczenia. Baza nadal obejmuje 56 spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.10</h3><ul class="list-disc list-inside space-y-2"><li><strong>Ogłaszanie wyroku:</strong> Zablokowano zmianę sprawy i rozstrzygnięcia podczas zatwierdzania wyroku.</li><li><strong>Kwota zasądzenia:</strong> Zsynchronizowano suwak z polem kwoty i sentencją, z dokładnością do 1 zł.</li><li><strong>Koszty procesu:</strong> Poprawiono rozliczanie kosztów wynoszących 0 zł.</li><li><strong>Ekran powitalny:</strong> Wyświetla wyłącznie zmiany najnowszej wersji. Archiwum aktualizacji znajduje się w ustawieniach.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.9</h3><ul class="list-disc list-inside space-y-2">
+<div id="settings-history" class="hidden p-4 sm:p-5 space-y-4 text-stone-800 text-sm"><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.11 · aktualna</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Możesz wznowić rozpoczętą rozprawę i ćwiczenie po zamknięciu strony.</li><li>Pierwsza rozprawa ze wskazówkami prowadzi przez cztery etapy gry.</li><li>Przed zatwierdzeniem ugody zobaczysz jej warunki. Kurier pokazuje datę orzeczenia.</li><li>Gra pamięta wyciszenie i miejsce czytania na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.10</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Orzeczenie otwiera ekran wyniku. Każdy punkt sentencji ma własny numer.</li><li>Nazwy stron, kwoty, nakazy i koszty są zapisane pełnymi zdaniami.</li><li>Podgląd, protokół i archiwum zawierają ten sam dokument.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.9</h3><ul class="list-disc list-inside"><li>Kurier, wynik sprawy, podsumowanie i protokół pokazują wspólną ocenę. Kontrola instancyjna wyjaśnia każdą korektę.</li><li>Zmianę ćwiczenia i powrót do wokandy potwierdzisz w grze.</li><li>Usprawniono katalog przepisów i poprawiono czytelność tekstu na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.8</h3><ul class="list-disc list-inside"><li>Nowa wokanda otwiera pierwszą wylosowaną sprawę również po ćwiczeniu. Decyzję o przerwaniu rozprawy potwierdzasz bezpośrednio w grze.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.7</h3><ul class="list-disc list-inside"><li>W sprawie monitoringu wybierzesz sposób ochrony tarasu i okien.</li><li>Podsumowanie, koszty i kontrola instancyjna uwzględniają dopuszczalny wariant orzeczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.6</h3><ul class="list-disc list-inside"><li>Archiwum łączy orzeczenia z równolegle otwartych kart.</li><li>Kazusy zawierają ustalenia faktyczne i spójne dane o sądzie oraz kosztach stron.</li><li>Poprawiono ocenę podziału kosztów, opis ugody i wpisywanie daty odsetek.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.5</h3><ul class="list-disc list-inside"><li>Uzupełniono 101 artykułów, w tym wszystkie pozostałe przepisy KC i KPC w katalogu.</li><li>Pełne brzmienie wszystkich 170 artykułów w katalogu, z odnośnikami do źródeł.</li><li>Zachowano klucze odpowiedzi, 80 kazusów i 160 materiałów dowodowych. Nie zweryfikowano indywidualnie historycznego stanu prawnego każdego kazusu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.4</h3><ul class="list-disc list-inside"><li>Pełne brzmienie 69 artykułów porównanych ze źródłami; zachowana numeracja jednostek redakcyjnych.</li><li>Rozwijanie dłuższych tekstów, wyraźne oznaczenia omówień i odnośniki do źródeł.</li><li>Zachowano krótkie listy przepisów, wybór podstaw prawnych i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.3</h3><ul class="list-disc list-inside"><li>Poprawiono dostępność formularza odsetek, w tym ręczne wpisywanie daty początkowej i jej walidację.</li><li>Przywrócono krótkie listy przepisów dopasowane do każdej sprawy; pełny katalog 170 artykułów dostępny opcjonalnie.</li><li>Wspólny katalog 170 odrębnych artykułów, z wyszukiwaniem i oznaczeniem wyciągów oraz źródeł. Dodano indywidualną ocenę dowodów i korekty akt.</li><li>Indywidualne stanowiska i uporządkowane odpisy żądań.</li><li>Puste pola kwot, zasady kosztów i poprawki wybranych kazusów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.2</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Neutralne opisy spraw, dokumenty i kategorie prawne.</li><li>Przebudowa kazusu o nabycie spadku i poprawki sentencji oraz kosztów.</li><li>Rozszerzone podstawy prawne, źródła aktów prawnych i oznaczenia omówień przepisów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.1</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Stanowiska stron:</strong> 48 indywidualnych argumentacji w kazusach 57–80, odrębnych od żądania pozwu lub wniosku.</li><li><strong>Rozprawa:</strong> dopracowano 24 wypowiedzi strony przeciwnej.</li><li><strong>Dowody:</strong> 48 pieczątek i oznaczeń źródeł dopasowanych do rodzaju dokumentu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.0</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>80 spraw:</strong> 24 nowe kazusy, 48 nowych dokumentów i nowe opinie specjalistyczne.</li><li><strong>Poprawka redakcyjna:</strong> przeredagowano wszystkie 24 nowe kazusy, stanowiska stron, 48 dowodów i uzasadnienia; poprawiono wybrane podstawy prawne, chronologię i sentencje.</li><li><strong>Prawo:</strong> odrębne przepisy główne i uzupełniające, nowe ustawy oraz przepisy UE.</li><li><strong>Orzeczenia:</strong> odsetki w sprawach z odpowiednim żądaniem, osobna ocena wielu roszczeń, właściwość sądu i kontrola instancyjna.</li><li><strong>Biblioteka:</strong> filtry trudności, rodzaju postępowania, wersji i rozpoznania.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.17</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Wprowadzenia:</strong> 56 nowych opisów, oddzielających okoliczności sporu od ustaleń sądu.</li><li><strong>Stanowiska stron:</strong> uporządkowano żądania, twierdzenia i streszczenia pism procesowych.</li><li><strong>Bez podpowiedzi:</strong> neutralne tytuły i oznaczenia wybranych stron; wnioski modelowe dopiero na ekranie wyników.</li><li><strong>Spójność:</strong> zachowano istotne fakty, 112 dowodów i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.16</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Archiwum:</strong> zapis rozpoznanych spraw, sentencji, uzasadnień, protokołów i sprawdzonej kontroli instancyjnej.</li><li><strong>Trudność:</strong> trzy tryby oraz zachowanie indywidualnych ustawień dostępności.</li><li><strong>Wokanda:</strong> wybór 1, 3 lub 5 spraw; bez powtórzeń w bieżącym cyklu.</li><li><strong>Biblioteka:</strong> wyszukiwanie i filtrowanie 56 kazusów, ćwiczenia bez wpływu na główną wokandę.</li><li><strong>Interfejs:</strong> poprawione przełączanie spraw, oznaczenia i zabezpieczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.15</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> usunięto 112 dodatkowych materiałów z wersji 0.3.14; przywrócono zestaw dwóch pierwotnych dowodów w każdym z 56 kazusów.</li><li><strong>Dokumenty:</strong> doprecyzowano treść, oznaczenia źródeł i zgodność z opisami spraw; usunięto gotowe oceny prawne z materiałów.</li><li><strong>Interfejs:</strong> poprawiono oznaczenia dowodów, streszczenia i przypinanie uzupełnień do notatnika.</li><li><strong>Postępowanie dowodowe:</strong> zachowano ocenę dowodów, biegłych, protokół i decyzje procesowe z wersji 0.3.14.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.14</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> 224 materiały w 56 kazusach, w tym 112 nowych dokumentów.</li><li><strong>Dowody:</strong> decyzje, podstawa pominięcia, wiarygodność, moc dowodowa i komentarz.</li><li><strong>Poprawka interfejsu:</strong> widoczne zaznaczenie decyzji dowodowej oraz potwierdzenia zapisu.</li><li><strong>Biegli:</strong> indywidualne opinie, tezy, uzupełnienia i wydatki.</li><li><strong>Rozprawa:</strong> nowe reakcje porządkowe, protokół i ocena dowodowa po orzeczeniu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.13</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Klucze kazusów:</strong> indywidualne rozwiązania, dopuszczalne warianty i przedziały kwot.</li><li><strong>Koszty:</strong> odrębne rozliczenia stron, art. 98–104 i 520 KPC.</li><li><strong>Orzeczenia:</strong> sentencje dopasowane do spraw, osobne modelowe uzasadnienie i kontrola instancyjna.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.12</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Korekta językowa:</strong> Poprawiono składnię, gramatykę, interpunkcję oraz terminologię w opisach spraw i dowodach.</li><li><strong>Spójność kazusów:</strong> Ujednolicono wybrane fakty, kwoty i role stron w opisach oraz materiałach dowodowych.</li><li><strong>Pisma procesowe:</strong> Poprawiono generowanie streszczeń pozwów i wniosków oraz przygotowano indywidualne wprowadzenia do pierwszych sześciu spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.11</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Orzecznictwo:</strong> Poprawiono daty, rodzaje orzeczeń i omówienia po audycie 53 odwołań.</li><li><strong>Stan prawny:</strong> Dodano informacje o przepisach historycznych i zmianach prawa.</li><li><strong>Źródła:</strong> Oznaczono ograniczenia weryfikacji, doprecyzowano analogie i zastąpiono jedno odwołanie lepiej udokumentowanym wyrokiem.</li><li><strong>Poprawka odnośników:</strong> Dodano wyszukiwanie po sygnaturze dla wszystkich 53 odwołań, dostęp do baz orzeczeń i wybrane alternatywne publikacje. Linki do wyników wyszukiwania są wyraźnie oznaczone.</li><li><strong>Ocena:</strong> Wyraźnie oddzielono modelowe rozwiązanie kazusu od rzeczywistego orzeczenia. Baza nadal obejmuje 56 spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.10</h3><ul class="list-disc list-inside space-y-2"><li><strong>Ogłaszanie wyroku:</strong> Zablokowano zmianę sprawy i rozstrzygnięcia podczas zatwierdzania wyroku.</li><li><strong>Kwota zasądzenia:</strong> Zsynchronizowano suwak z polem kwoty i sentencją, z dokładnością do 1 zł.</li><li><strong>Koszty procesu:</strong> Poprawiono rozliczanie kosztów wynoszących 0 zł.</li><li><strong>Ekran powitalny:</strong> Wyświetla wyłącznie zmiany najnowszej wersji. Archiwum aktualizacji znajduje się w ustawieniach.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.9</h3><ul class="list-disc list-inside space-y-2">
                         <li><strong>Wygląd wyroku:</strong> Sygnatura, nagłówek WYROK lub POSTANOWIENIE, formuła „W imieniu Rzeczypospolitej Polskiej”, data, oznaczenie stron, przedmiot sprawy, „zważył, co następuje:”, punkty sentencji oraz odręczny podpis sędziego.</li>
                         </ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.8</h3><ul class="list-disc list-inside space-y-2">
                         <li><strong>Orzeczenia dla kolejnych spraw:</strong> Dla większości spraw bez orzeczenia dodano prawdziwe wyroki, uchwały i postanowienia sądów, często analogiczne, z sygnaturą, datą i linkiem do źródła.</li>
@@ -475,6 +475,7 @@
     </div>
 
     <!-- GŁÓWNY OBSZAR ROBOCZY BIURKA -->
+    <p id="draft-notice" hidden role="status" class="bg-amber-100 text-amber-950 p-3 text-center"></p>
     <main id="desk-container" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
 
         <!-- EKRAN POWITALNY -->
@@ -482,7 +483,7 @@
             <div class="border-b-2 border-stone-800 pb-4 mb-5 sm:mb-6 flex justify-between items-start gap-3">
                 <div>
                     <p class="font-typewriter text-[11px] sm:text-xs uppercase tracking-widest text-stone-600">Rzeczpospolita Polska • Wymiar Sprawiedliwości</p>
-                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>0.4.10</span>)</h2>
+                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>0.4.11</span>)</h2>
                 </div>
                 <div id="intro-eagle-seal" class="shrink-0 opacity-90 -rotate-6 scale-90 sm:scale-100 origin-top-right"></div>
             </div>
@@ -490,11 +491,11 @@
             <div class="font-legal text-stone-800 space-y-4 text-sm sm:text-lg leading-relaxed">
                 <p>Wysoki Sądzie,</p>
                 <div class="bg-stone-200/85 border-l-4 border-emerald-800 p-3.5 sm:p-4 rounded-r-xl text-xs sm:text-sm font-sans space-y-2">
-                    <p class="font-bold text-stone-900 uppercase tracking-wide text-[11px] sm:text-xs">Nowości wersji 0.4.10</p><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Orzeczenie otwiera ekran wyniku. Każdy punkt sentencji ma własny numer.</li><li>Nazwy stron, kwoty, nakazy i koszty są zapisane pełnymi zdaniami.</li><li>Podgląd, protokół i archiwum zawierają ten sam dokument.</li></ul>
+                    <p class="font-bold text-stone-900 uppercase tracking-wide text-[11px] sm:text-xs">Nowości wersji 0.4.11</p><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Możesz wznowić rozpoczętą rozprawę i ćwiczenie po zamknięciu strony.</li><li>Pierwsza rozprawa ze wskazówkami prowadzi przez cztery etapy gry.</li><li>Przed zatwierdzeniem ugody zobaczysz jej warunki. Kurier pokazuje datę orzeczenia.</li><li>Gra pamięta wyciszenie i miejsce czytania na telefonie.</li></ul>
                 </div>
             </div>
 
-            <div class="nav316 mt-4"><button onclick="openArchive316()">Archiwum orzeczeń</button><button onclick="openLibrary316()">Biblioteka kazusów</button></div>
+            <div class="nav316 mt-4"><button id="first-trial-button" type="button" onclick="startGuidedTrial()">Pierwsza rozprawa ze wskazówkami</button><button onclick="openArchive316()">Archiwum orzeczeń</button><button onclick="openLibrary316()">Biblioteka kazusów</button></div>
 <div class="mt-4"><label for="intro-size316" class="text-sm font-bold">Liczba spraw na wokandzie</label><select id="intro-size316" class="control316" onchange="setDocketSize316(this.value,true)"><option value="1">1 sprawa</option><option value="3">3 sprawy</option><option value="5">5 spraw</option></select></div>
 <div class="mt-8 flex flex-col sm:flex-row justify-end gap-3">
                 <button onclick="openDocketModal()" class="min-h-[48px] px-5 py-3 bg-stone-200 hover:bg-stone-300 text-stone-900 font-semibold rounded-xl border border-stone-400 transition cursor-pointer">
@@ -502,7 +503,7 @@
                 </button>
                 <button onclick="openSettingsModal()" class="min-h-[48px] px-5 py-3 bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold rounded-xl border border-stone-400 transition cursor-pointer">⚙️ Ustawienia</button>
                 <button onclick="startSession()" class="min-h-[48px] px-7 py-3 bg-emerald-900 hover:bg-emerald-800 active:scale-[0.99] text-amber-50 font-semibold rounded-xl shadow-lg border border-emerald-700 transition flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Otwórz rozprawę</span>
+                    <span id="start-session-label">Otwórz rozprawę</span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -570,6 +571,10 @@
                 <!-- LEWA KOLUMNA: TREŚĆ AKTUALNEGO ETAPU ROZPRAWY (8 kolumn) -->
                 <div class="lg:col-span-8 paper-sheet rounded-2xl p-4 sm:p-7 flex flex-col justify-between min-h-[420px]">
 
+                    <aside id="first-trial-guide" class="panel040" hidden aria-labelledby="guide-heading">
+                        <strong id="guide-heading"></strong><p id="guide-tip"></p>
+                        <div class="nav316"><button type="button" id="guide-action" onclick="showGuideTarget()"></button><button type="button" onclick="exitPractice316()">Zakończ ćwiczenie</button></div>
+                    </aside>
                     <!-- ETAP I: KAZUS WPROWADZAJĄCY, WYCINEK POZWU I STANOWISKA STRON -->
                     <div id="stage-1" class="stage-content space-y-5 fade-in">
                         <div class="border-b-2 border-stone-400 pb-3 flex items-center justify-between gap-3">
@@ -762,7 +767,7 @@
                                 Obie strony wykazują gotowość do polubownego zakończenia sporu sąsiedzkiego/majątkowego. Sąd może nakłonić strony do podpisania ugody do protokołu.
                             </p>
                             <button type="button" onclick="proposeCourtSettlement(event)" class="min-h-[42px] px-4 py-2 rounded-xl bg-sky-800 hover:bg-sky-700 text-white text-xs font-bold transition cursor-pointer">
-                                🤝 Zatwierdź Ugodę Sądową i umórz postępowanie
+                                🤝 Sprawdź warunki ugody
                             </button>
                         </div>
 
@@ -950,7 +955,7 @@
                 <div class="border-b-4 border-double border-stone-900 pb-3 mb-4 text-center">
                     <div class="flex items-center justify-between text-[10px] sm:text-xs font-typewriter uppercase tracking-widest text-stone-700 border-b border-stone-400 pb-1.5 mb-2">
                         <span>Wydanie Nadzwyczajne • Kronika Sądowa</span>
-                        <span id="news-date">29 listopada 2026 r.</span>
+                        <span id="news-date"></span>
                         <span>Cena: 2,50 zł</span>
                     </div>
                     <h2 class="font-heading-legal text-3xl sm:text-5xl font-black tracking-tight text-stone-950 uppercase">KURIER SĄDOWY</h2>
@@ -1108,7 +1113,7 @@
 
     <!-- STOPKA (Desktop) -->
     <footer class="hidden sm:block text-center py-3 px-4 text-xs text-amber-200/50 border-t border-amber-950/60">
-        Symulator Sądu • Prototyp <span data-app-version>0.4.10</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>80</span> spraw • Kontrola II instancji)
+        Symulator Sądu • Prototyp <span data-app-version>0.4.11</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>80</span> spraw • Kontrola II instancji)
     </footer>
 
     <!-- LOGIKA GRY, BAZA SPRAW CYWILNYCH, EKONOMIA PROCESU KPC ORAZ AUDIO -->
@@ -3374,7 +3379,7 @@ Object.assign(EVIDENCE_DOCS, {
 
         function renderEvidenceDocument(ev) {
             const doc = EVIDENCE_DOCS[ev.id] || buildFallbackDoc(ev);
-            const self = state.settings.factMode === 'self';
+            const self = manualEvidenceMode();
             let n = 0;
             const mk = (tag, text, inner, extra) => {
                 const t = String(text).trim();
@@ -3437,7 +3442,7 @@ Object.assign(EVIDENCE_DOCS, {
         }
 
         function onEvidenceDocClick(e) {
-            if (state.settings.factMode !== 'self') return;
+            if (!manualEvidenceMode()) return;
             const el = e.target.closest('.frag');
             if (!el) return;
             toggleFragment(el.dataset.key, el.dataset.text);
@@ -3461,7 +3466,7 @@ Object.assign(EVIDENCE_DOCS, {
         }
 
         function applyEvidenceMode(ev){
-            const self=state.settings.factMode==='self';
+            const self=manualEvidenceMode();
             const doc=EVIDENCE_DOCS[ev.id];const text=doc?text315(doc):document.getElementById('ev-doc').textContent.trim();
             ev.fact=text;
             document.getElementById('btn-pin-fact').style.display=self?'none':'';
@@ -3526,7 +3531,7 @@ Object.assign(EVIDENCE_DOCS, {
         }
 
 
-        const APP_VERSION = '0.4.10';
+        const APP_VERSION = '0.4.11';
 
         function applyVersionLabels() {
             document.title = `Symulator Sądu – Wydział Cywilny (Prototyp ${APP_VERSION})`;
@@ -3707,13 +3712,14 @@ Object.assign(EVIDENCE_DOCS, {
         const STORAGE_SETTINGS_KEY = 'symulator_sadu_settings_v1';
 
         function loadSettings() {
-            const settings = { factMode: 'self', showDesc: false, difficulty316:'standard', docketSize316:3 };
+            const settings = { factMode: 'self', showDesc: false, difficulty316:'standard', docketSize316:3, soundEnabled:true };
             try {
                 const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
                 if (raw) {
                     const saved = JSON.parse(raw);
                     settings.factMode = saved.factMode === 'given' ? 'given' : 'self';
                     settings.showDesc = Boolean(saved.showDesc);
+                    settings.soundEnabled = saved.soundEnabled !== false;
                     settings.difficulty316=['easy','standard','hard'].includes(saved.difficulty316)?saved.difficulty316:(settings.factMode==='given'&&settings.showDesc?'easy':'standard');
                     settings.docketSize316=[1,3,5].includes(saved.docketSize316)?saved.docketSize316:3;
                 }
@@ -3793,6 +3799,11 @@ Object.assign(EVIDENCE_DOCS, {
 
         function drawNewSession(openTrialImmediately = false) {
             if (state.verdictLocked && !state.sessionResults[state.currentSessionIndex]) return;
+            if (resumeScreen && !openTrialImmediately) return;
+            resumeScreen = null;
+            state.guided = false;
+            updateResumeControls();
+            state.docketId = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
             state.sessionCases = drawThreeRandomCases(openTrialImmediately ? state.loadedCaseId : null);
             state.practice316 = false;
             state.main316 = null;
@@ -3811,6 +3822,7 @@ Object.assign(EVIDENCE_DOCS, {
 
         function startSession() {
             playPaperSound();
+            if (resumeScreen) { showScreen('screen-trial'); return; }
             if (!state.sessionCases || state.sessionCases.length === 0) {
                 drawNewSession(false);
             }
@@ -3820,8 +3832,9 @@ Object.assign(EVIDENCE_DOCS, {
 
         function toggleSound() {
             state.soundEnabled = !state.soundEnabled;
-            document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
-            document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
+            state.settings.soundEnabled = state.soundEnabled;
+            syncSoundControl();
+            saveSettings();
             if (state.soundEnabled) playPaperSound();
         }
 
@@ -3872,7 +3885,12 @@ Object.assign(EVIDENCE_DOCS, {
                     mobNav.classList.remove('grid');
                 }
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (screenId !== 'screen-intro' && resumeScreen) {
+                resumeScreen = null;
+                updateResumeControls();
+            }
+            if (screenId === 'screen-trial' && mobileReading() && Number.isFinite(state.readingPositions?.[state.currentStage])) restoreReading();
+            else window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         function openDocketModal() {
@@ -3922,23 +3940,17 @@ Object.assign(EVIDENCE_DOCS, {
         function snapshotCaseProgress() {
             const c = state.sessionCases[state.currentSessionIndex];
             if (!c || state.loadedCaseId !== c.id || state.sessionResults[state.currentSessionIndex] || state.verdictLocked) return;
+            rememberReading();
             const q = (id) => document.getElementById(id);
             state.caseProgress[c.id] = {
                 judgmentDate: state.judgmentDate,
+                readingPositions: {...state.readingPositions},
                 stage: state.currentStage,
                 evIdx: state.currentEvidenceIndex,
                 pinned: state.pinnedFacts.map(f => ({ ...f })),
                 rulings: { ...state.statementRulings },
                 d314: JSON.parse(JSON.stringify(state.d314)),
                 expertSummoned: state.expertSummoned,
-                expertUI: {
-                    ctrlHidden: q('expert-controls-row').classList.contains('hidden'),
-                    fbHidden: q('expert-feedback-msg').classList.contains('hidden'),
-                    fbClass: q('expert-feedback-msg').className,
-                    fbHTML: q('expert-feedback-msg').innerHTML,
-                    pillText: q('expert-status-pill').textContent,
-                    pillClass: q('expert-status-pill').className
-                },
                 activeEvidence: c.activeEvidence,
                 lawId: state.selectedLawId,
                 verdict: state.selectedVerdict,
@@ -4002,6 +4014,7 @@ Object.assign(EVIDENCE_DOCS, {
             state.d314.log.push("Otwarto rozprawę: "+c.signature+". Odczytano stanowiska stron z akt.");
 
 
+            state.readingPositions = {...state.caseProgress[c.id]?.readingPositions};
             state.currentStage = 1;
             state.currentEvidenceIndex = 0;
             state.pinnedFacts = [];
@@ -4037,7 +4050,7 @@ Object.assign(EVIDENCE_DOCS, {
             document.getElementById('stage1-claim').textContent = c.position041 || c.claim;
             document.getElementById('stage1-defense').textContent = c.defense;
 
-            state.judgmentDate = state.caseProgress[c.id]?.judgmentDate || new Date().toLocaleDateString('pl-PL', {day: 'numeric', month: 'long', year: 'numeric'}) + ' r.';
+            state.judgmentDate = courtDateToday();
             populateScopeOptions039(c);
             document.getElementById('verdict-doc-law').textContent = "[Nie wybrano jeszcze przepisu w Etapie III]";
             document.getElementById('costs-breakdown-badge').textContent = `Opłata: ${formatPLN(c.courtFee)} zł + zastępstwo: ${formatPLN(c.attorneyFee)} zł`;
@@ -4048,7 +4061,7 @@ Object.assign(EVIDENCE_DOCS, {
             const settlementBox = document.getElementById('settlement-offer-box');
             if (c.allowSettlement) {
                 settlementBox.classList.remove('hidden');
-                document.getElementById('settlement-proposal-text').textContent = c.settlementSummary;
+                document.getElementById('settlement-proposal-text').textContent = settlementTerms(c);
             } else {
                 settlementBox.classList.add('hidden');
             }
@@ -4076,6 +4089,8 @@ Object.assign(EVIDENCE_DOCS, {
         }
 
         function switchTab(stageNum, playSound = true) {
+            const stageChanged = stageNum !== state.currentStage;
+            if (stageChanged) rememberReading();
             if (playSound) playPaperSound();
             state.currentStage = stageNum;
 
@@ -4108,6 +4123,8 @@ Object.assign(EVIDENCE_DOCS, {
             } else {
                 nextBtn.classList.remove('invisible');
             }
+            renderGuide();
+            if (stageChanged) restoreReading();
         }
 
         function prevStage() {
@@ -4160,7 +4177,7 @@ Object.assign(EVIDENCE_DOCS, {
             document.getElementById('ev-title').textContent = ev.title;
             document.getElementById('ev-doc').innerHTML = renderEvidenceDocument(ev);
             const supplement=EVIDENCE_DOCS[ev.id]?.note313;
-            if(supplement){const node=document.createElement('p');node.className='doc-sheet frag text-sm mt-2';node.dataset.key=ev.id+'#313';node.dataset.text=supplement;node.classList.toggle('frag-on',state.settings.factMode==='self');node.classList.toggle('frag-sel',state.settings.factMode==='self'&&state.pinnedFacts.some(f=>f.id===node.dataset.key));node.textContent='Adnotacja do dokumentu: '+supplement;document.getElementById('ev-doc').appendChild(node);}
+            if(supplement){const node=document.createElement('p');node.className='doc-sheet frag text-sm mt-2';node.dataset.key=ev.id+'#313';node.dataset.text=supplement;node.classList.toggle('frag-on',manualEvidenceMode());node.classList.toggle('frag-sel',manualEvidenceMode()&&state.pinnedFacts.some(f=>f.id===node.dataset.key));node.textContent='Adnotacja do dokumentu: '+supplement;document.getElementById('ev-doc').appendChild(node);}
             applyEvidenceMode(ev);
 
             updatePinButtonUI();
@@ -4570,12 +4587,25 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
             }
         }
 
-        function proposeCourtSettlement(event) {
+        function proposeCourtSettlement() {
             const c = getCurrentCase();
             if (!c.allowSettlement || state.verdictLocked) return;
+            const fee = Math.max(0, c.costs313.pFee / 2 - 30);
+            const note = settlementTerms(c) + ' Każda strona poniesie własne koszty procesu. ' +
+                'Sąd zwróci ' + courtParties(c)[0].dat + ' kwotę ' + formatPLN(fee) + ' zł z opłaty od pozwu. Zatwierdzenie zakończy tę sprawę.';
+            confirmTransition('Warunki ugody', note, 'Zatwierdź ugodę i zakończ sprawę', () => {
+                if (getCurrentCase() === c) acceptCourtSettlement();
+            }, 'Wróć do rozprawy');
+        }
+
+        function acceptCourtSettlement(event) {
+            const c = getCurrentCase();
+            if (!c.allowSettlement || state.verdictLocked) return;
+            if (!mayCommitDraft()) return;
             closeEvidence314(true);
             log314("Strony zawarły ugodę; postępowanie umorzono.");
             state.verdictLocked = true;
+            state.judgmentDate = courtDateToday();
             state.settledByAgreement = true;
             state.selectedVerdict = 'UGODA';
             state.selectedCostsRuling = 'MUTUAL';
@@ -4596,10 +4626,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                 </div>
             `;
 
-            setTimeout(() => {
-                playNewspaperPressSound();
-                evaluateCaseResult();
-            }, 620);
+            scheduleJudgment();
         }
 
         function deliverVerdict(event) {
@@ -4611,6 +4638,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                 return;
             }
 
+            if (!mayCommitDraft()) return;
             closeEvidence314(true);
             log314("Ogłoszono rozstrzygnięcie sądu.");
             selectVerdict(state.selectedVerdict);
@@ -4619,10 +4647,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
             playGavelSound();
             triggerDeskShakeAndSparks(event);
 
-            setTimeout(() => {
-                playNewspaperPressSound();
-                evaluateCaseResult();
-            }, 620);
+            scheduleJudgment();
         }
 
         function formatVerdictLabel(verdictType, caseObj, awardedAmt, scopeTxt) {
@@ -4845,6 +4870,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                 }
             }
             const r313=state.sessionResults[state.currentSessionIndex];
+            document.getElementById('news-date').textContent = r313.judgment.date;
             document.getElementById('result-judgment').innerHTML = judgmentMarkup(r313.judgment);
             document.getElementById('res-model-facts').textContent=c.modelFacts317||c.kazus;
             document.getElementById('res-model-reason').textContent=isSettlement ? modelReason : modelReason+(c.alternativeLawIds.length?' W zależności od rozstrzygnięcia dopuszczalne są również inne podstawy prawne.':'')+(c.modelRange && !alternativeDismiss?' Dopuszczalny dydaktyczny przedział kwoty: '+(c.modelRange[0]===c.modelRange[1]?formatPLN(c.modelRange[0]):c.modelRange.map(formatPLN).join('–'))+' zł.':'')+(c.acceptedScopes.length?' Dopuszczalny jest również skuteczny węższy nakaz wskazany w opcjach.':'');
@@ -4992,7 +5018,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                 }
 
                 const borderCol = res.isFullyCorrect ? 'border-emerald-600' : (res.verdictCorrect ? 'border-amber-600' : 'border-red-600');
-                const badgeHTML = `<span class="judgment-status" data-tone="${res.assessment.tone}">${escHtml(res.assessment.text)}</span>`;
+                const badgeHTML = `<span class="judgment-status" data-tone="${escHtml(res.assessment.tone)}">${escHtml(res.assessment.text)}</span>`;
 
                 return `
                 <div class="bg-white/90 border-2 ${borderCol} rounded-xl p-4 space-y-2 shadow-sm">
@@ -5007,11 +5033,11 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1 border-t border-stone-200">
                         <div>
                             <span class="text-stone-500 block">Twoje rozstrzygnięcie:</span>
-                            <strong class="text-stone-900">${res.playerVerdictLabel}</strong> <span class="text-stone-600">(${res.playerLawCode})</span>
+                            <strong class="text-stone-900">${escHtml(res.playerVerdictLabel)}</strong> <span class="text-stone-600">(${escHtml(res.playerLawCode)})</span>
                         </div>
                         <div>
                             <span class="text-stone-500 block">Modelowe rozwiązanie kazusu:</span>
-                            <strong class="text-emerald-900">${res.correctVerdictLabel}</strong> <span class="text-stone-600">(${res.correctLawCode})</span>
+                            <strong class="text-emerald-900">${escHtml(res.correctVerdictLabel)}</strong> <span class="text-stone-600">(${escHtml(res.correctLawCode)})</span>
                         </div>
                     </div>
                 </div>`;
@@ -5167,7 +5193,7 @@ function addExpert314(c,entry,content){
  state.d314.experts.push(entry);state.expertSummoned=true;
  const title=(entry.supp?'Opinia uzupełniająca: ':'Opinia sądowa: ')+SPECS314[entry.spec];
  const ev={id:entry.id,type:entry.supp?'Opinia uzupełniająca biegłego':'Opinia biegłego sądowego',title,content,fact:content,expert314:true,relevance314:entry.relevant?'support':'limited'};
- EVIDENCE_DOCS[ev.id]={k:'doc',v:'expert',o:'Biegły sądowy • '+SPECS314[entry.spec],t:title.toUpperCase(),p:['Teza: '+SCOPES314[entry.scope],content],s:'Biegły sądowy (fikcyjna opinia)'};
+ registerExpertDocument(ev, entry);
  c.activeEvidence.push(ev);renderEvidenceButtons(c);selectEvidence(c.activeEvidence.length-1,false);renderExpertList314();refreshExpertCosts314();
 }
 function supplementExpert314(i){
@@ -5328,11 +5354,12 @@ function setDifficulty316(level){if(busy316()||!['easy','standard','hard'].inclu
 function setDocketSize316(value,redraw=false){const n=Number(value);if(![1,3,5].includes(n)||busy316())return;state.settings.docketSize316=n;saveSettings();sync316();if(redraw&&currentScreen316()==='screen-intro'&&!state.practice316)drawNewSession(false);}
 const oldLoad316=loadSessionCase;loadSessionCase=function(idx){if(!Number.isInteger(idx)||idx<0||idx>=state.sessionCases.length)return;oldLoad316(idx);sync316();};
 const oldHeader316=updateHeaderStats;updateHeaderStats=function(){oldHeader316();if(state.practice316)q316('header-docket-count').textContent='Ćwiczenie';};
-function confirmTransition(title, message, label, action) {
+function confirmTransition(title, message, label, action, cancelLabel = 'Anuluj') {
     const dialog = q316('new-docket-dialog');
     if (busy316() || dialog.open) return;
     q316('new-docket-title').textContent = title;
     q316('new-docket-message').textContent = message;
+    dialog.querySelector('[autofocus]').textContent = cancelLabel;
     const button = dialog.querySelector('.confirm-draw');
     button.textContent = label;
     button.onclick = () => {
@@ -5346,7 +5373,7 @@ function requestNewDocket() {
     const dialog = q316('new-docket-dialog');
     if (busy316() || dialog.open) return;
     const main = state.practice316 ? state.main316 : state;
-    const mainScreen = state.practice316 ? main.screen : currentScreen316();
+    const mainScreen = state.practice316 ? main.screen : (resumeScreen || currentScreen316());
     const unfinishedDocket = mainScreen !== 'screen-intro' && main.sessionCases.some((_, i) => !main.sessionResults[i]);
     const unfinishedPractice = state.practice316 && !state.sessionResults[0];
     if (!unfinishedPractice && !unfinishedDocket) {
@@ -5361,28 +5388,29 @@ function requestNewDocket() {
 const oldDocket316=openDocketModal;openDocketModal=function(){oldDocket316();sync316();if(state.practice316)q316('docket-pool-info').textContent='Ćwiczenie nie zużywa puli losowanych spraw.';};
 function nextUnfinished316(){for(let step=1;step<=state.sessionCases.length;step++){const i=(state.currentSessionIndex+step)%state.sessionCases.length;if(!state.sessionResults[i])return i;}return -1;}
 const oldSummary316=showSessionSummary;showSessionSummary=function(){oldSummary316();q316('summary-title316').textContent=`Podsumowanie sesji sądu (${Object.keys(state.sessionResults).length}/${state.sessionCases.length})`;q316('summary-pool-status').textContent=`W bieżącym cyklu pozostało ${CASE_POOL.length-state.usedCaseIds.size} z ${CASE_POOL.length} spraw. Nowy cykl rozpoczyna się dopiero po wykorzystaniu puli.`;};
-function makeSnapshot316(r){const c=r.caseObj;return {id:(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)),caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:q316('res-model-facts').textContent,modelReason:q316('res-model-reason').textContent,feedback:q316('res-model-feedback').textContent,status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,cred:d.cred,power:d.power,reason:d.reason,note:d.note})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
+function makeSnapshot316(r){const c=r.caseObj;return {id:state.docketId+'-'+c.id,caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:q316('res-model-facts').textContent,modelReason:q316('res-model-reason').textContent,feedback:q316('res-model-feedback').textContent,status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,cred:d.cred,power:d.power,reason:d.reason,note:d.note})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
 const oldEvaluate316=evaluateCaseResult;evaluateCaseResult=function(){if(state.sessionResults[state.currentSessionIndex])return;oldEvaluate316();const r=state.sessionResults[state.currentSessionIndex];if(!r)return;r.archive316=makeSnapshot316(r);if(!state.practice316){saveJudgment(r.archive316);}const n=nextUnfinished316();q316('btn-next-after-verdict-label').textContent=state.practice316?'Zakończ ćwiczenie i wróć':n>=0?`Przejdź do sprawy ${n+1} z ${state.sessionCases.length}`:'Zakończ wokandę i zobacz podsumowanie';};
 const oldAppeal316=checkSecondInstanceAppeal;checkSecondInstanceAppeal=function(){oldAppeal316();const r=state.sessionResults[state.currentSessionIndex];if(r?.archive316&&!r.isSettlement){r.archive316.appeal=q316('second-instance-title').textContent+'\n'+q316('second-instance-body').textContent;if(!state.practice316)saveJudgment(r.archive316);}};
 function closePanel316(name){q316('modal-'+name+'316').hidden=true;}
 function openLibrary316(){if(busy316())return;q316('library-filter316').replaceChildren(new Option('Wszystkie kategorie',''),...[...new Set(CASE_POOL.map(c=>c.category.split('•')[0].trim()))].sort((a,b)=>a.localeCompare(b,'pl')).map(x=>new Option(x,x)));q316('library-search316').value='';q316('modal-library316').hidden=false;renderLibrary316();}
 function normalize316(s){return String(s||'').toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');}
 function renderLibrary316(){const query=normalize316(q316('library-search316').value),cat=q316('library-filter316').value;const cases=CASE_POOL.filter(c=>(!cat||c.category.split('•')[0].trim()===cat)&&normalize316(c.title+' '+c.signature+' '+c.category+' '+c.id).includes(query));q316('library-count316').textContent=`${cases.length} z ${CASE_POOL.length} kazusów`;q316('library-list316').innerHTML=cases.map(c=>`<article class="item316"><small>${escHtml(c.signature)} · ${escHtml(c.category)}</small><p><strong>${escHtml(c.title)}</strong></p><button onclick="startPractice316('${c.id}')">Ćwicz ten kazus</button></article>`).join('')||'<p>Brak pasujących spraw.</p>';}
-function startPractice316(id) {
+function startPractice316(id, guided = false) {
     if (busy316()) return;
     const c = CASE_POOL.find(item => item.id === id);
     if (!c) return;
     if (state.practice316) {
         const message = (state.sessionResults[0] ? '' : 'Postęp w bieżącym ćwiczeniu zostanie utracony. ') + 'Następne ćwiczenie: ' + c.title + '.';
-        confirmTransition('Zmienić kazus?', message, 'Rozpocznij ćwiczenie', () => openPracticeCase(c));
+        confirmTransition('Zmienić kazus?', message, 'Rozpocznij ćwiczenie', () => openPracticeCase(c, guided));
         return;
     }
     snapshotCaseProgress();
     state.main316 = {sessionCases:state.sessionCases, currentSessionIndex:state.currentSessionIndex,
-        sessionResults:state.sessionResults, caseProgress:state.caseProgress, authority:state.authority, screen:currentScreen316()};
-    openPracticeCase(c);
+        sessionResults:state.sessionResults, caseProgress:state.caseProgress, authority:state.authority, screen:resumeScreen || currentScreen316()};
+    openPracticeCase(c, guided);
 }
-function openPracticeCase(c) {
+function openPracticeCase(c, guided) {
+    state.guided = guided;
     const {laws, supplementary040, ...exercise} = c;
     state.practice316 = true;
     state.sessionCases = [{...JSON.parse(JSON.stringify(exercise)), laws, supplementary040}];
@@ -5403,6 +5431,9 @@ function exitPractice316() {
         'Wróć do wokandy', returnToDocket);
 }
 function returnToDocket() {
+    resumeScreen = null;
+    state.guided = false;
+    updateResumeControls();
     const main = state.main316;
     closeDocketModal();
     state.practice316 = false;
@@ -5800,7 +5831,7 @@ const renderLawsOld040=renderLawsList;renderLawsList=function(c){renderLawsOld04
 const selectLawOld040=selectLaw;selectLaw=function(id){if(state.verdictLocked)return;selectLawOld040(id);syncLaw040();};
 function multiAmounts040(c,v=state.selectedVerdict){if(!c.claims040)return null;return c.claims040.map((r,i)=>v==='UWZGLEDNIC'?r.max:v==='CZESCIOWO'?(state.amounts040?.[i]??0):0);}
 function multiOK040(c,v){if(!c.claims040)return true;const a=multiAmounts040(c,v);return a.every((x,i)=>x>=c.claims040[i].minOk&&x<=c.claims040[i].maxOk);}
-function renderMulti040(c){const el=q040('multi040');el.hidden=!(c.claims040&&state.selectedVerdict==='CZESCIOWO');if(el.hidden)return;if(!Array.isArray(state.amounts040))state.amounts040=c.claims040.map(r=>Math.floor(r.max/2));el.innerHTML='<strong>Rozstrzygnij każde żądanie osobno</strong>'+c.claims040.map((r,i)=>`<label class="multi-row040"><span>${escHtml(r.label)}<small>Żądanie: ${formatPLN(r.max)} zł</small></span><input aria-label="${escHtml(r.label)}" type="number" min="0" max="${r.max}" step="1" value="${state.amounts040[i]}" onchange="setMulti040(${i},this.value)"> zł</label>`).join('')+'<p id="multi-total040" role="status"></p>';syncMulti040(c);}
+function renderMulti040(c){const el=q040('multi040');el.hidden=!(c.claims040&&state.selectedVerdict==='CZESCIOWO');if(el.hidden)return;if(!Array.isArray(state.amounts040))state.amounts040=c.claims040.map(r=>Math.floor(r.max/2));el.innerHTML='<strong>Rozstrzygnij każde żądanie osobno</strong>'+c.claims040.map((r,i)=>`<label class="multi-row040"><span>${escHtml(r.label)}<small>Żądanie: ${formatPLN(r.max)} zł</small></span><input aria-label="${escHtml(r.label)}" type="number" min="0" max="${r.max}" step="1" value="${state.amounts040[i]}" oninput="setMulti040(${i},this.value,false)" onchange="setMulti040(${i},this.value)"> zł</label>`).join('')+'<p id="multi-total040" role="status"></p>';syncMulti040(c);}
 function syncMulti040(c){state.awardedAmount=state.amounts040.reduce((a,b)=>a+b,0);const t=q040('multi-total040');if(t)t.textContent='Łącznie: '+formatPLN(state.awardedAmount)+' zł z '+formatPLN(c.claimedAmount)+' zł';}
 function setMulti040(i,v){if(state.verdictLocked)return;const c=getCurrentCase();if(!c.claims040?.[i]||state.selectedVerdict!=='CZESCIOWO')return;state.amounts040[i]=Math.max(0,Math.min(c.claims040[i].max,Math.round(Number(v)||0)));renderMulti040(c);renderInterest040(c);updateOperativePartText();}
 function interestEditable040(c){return !!(c.interest040&&!state.verdictLocked&&['UWZGLEDNIC','CZESCIOWO'].includes(state.selectedVerdict));}
@@ -6155,9 +6186,9 @@ toggleSupp040=function(id,on){if(state.verdictLocked)return;const c=getCurrentCa
 const partial043=configurePartialPanel;configurePartialPanel=function(){const c=getCurrentCase(),before=state.awardedAmount;partial043();if(c.claimedAmount&&!c.claims040&&before==null){state.awardedAmount=null;q040('partial-amount-input').value='';q040('partial-amount-slider').value=q040('partial-amount-slider').min;}};
 const selectV043=selectVerdict;selectVerdict=function(v){if(state.verdictLocked)return;const c=getCurrentCase();if(v==='CZESCIOWO'&&state.selectedVerdict!==v&&!state.restoring043){state.awardedAmount=null;state.amounts040=c.claims040?c.claims040.map(()=>null):null;}selectV043(v);};
 // Blank fields remain blank and no suggested numerical fraction is shown.
-renderMulti040=function(c){const el=q040('multi040');el.hidden=!(c.claims040&&state.selectedVerdict==='CZESCIOWO');if(el.hidden)return;if(!Array.isArray(state.amounts040))state.amounts040=c.claims040.map(()=>null);el.innerHTML='<strong>Rozstrzygnij każde żądanie osobno</strong>'+c.claims040.map((r,i)=>`<label class="multi-row040"><span>${escHtml(r.label)}<small>Żądanie: ${formatPLN(r.max)} zł</small></span><input aria-label="${escHtml(r.label)}" type="number" min="0" max="${r.max}" step="1" value="${state.amounts040[i]??''}" placeholder="Kwota" onchange="setMulti040(${i},this.value)"> zł</label>`).join('')+'<p id="multi-total040" role="status"></p>';syncMulti040(c);};
+renderMulti040=function(c){const el=q040('multi040');el.hidden=!(c.claims040&&state.selectedVerdict==='CZESCIOWO');if(el.hidden)return;if(!Array.isArray(state.amounts040))state.amounts040=c.claims040.map(()=>null);el.innerHTML='<strong>Rozstrzygnij każde żądanie osobno</strong>'+c.claims040.map((r,i)=>`<label class="multi-row040"><span>${escHtml(r.label)}<small>Żądanie: ${formatPLN(r.max)} zł</small></span><input aria-label="${escHtml(r.label)}" type="number" min="0" max="${r.max}" step="1" value="${state.amounts040[i]??''}" placeholder="Kwota" oninput="setMulti040(${i},this.value,false)" onchange="setMulti040(${i},this.value)"> zł</label>`).join('')+'<p id="multi-total040" role="status"></p>';syncMulti040(c);};
 syncMulti040=function(c){state.awardedAmount=state.amounts040.reduce((a,b)=>a+(Number.isFinite(b)?b:0),0);const t=q040('multi-total040');if(t)t.textContent=state.amounts040.every(Number.isFinite)?'Łącznie: '+formatPLN(state.awardedAmount)+' zł z '+formatPLN(c.claimedAmount)+' zł':'Uzupełnij wszystkie kwoty (0 zł oznacza oddalenie żądania).';};
-setMulti040=function(i,v){if(state.verdictLocked)return;const c=getCurrentCase();if(!c.claims040?.[i]||state.selectedVerdict!=='CZESCIOWO')return;state.amounts040[i]=v===''?null:Math.max(0,Math.min(c.claims040[i].max,Math.round(Number(v)||0)));renderMulti040(c);renderInterest040(c);updateOperativePartText();};
+setMulti040=function(i,v,redraw=true){if(state.verdictLocked)return;const c=getCurrentCase();if(!c.claims040?.[i]||state.selectedVerdict!=='CZESCIOWO')return;state.amounts040[i]=v===''?null:Math.max(0,Math.min(c.claims040[i].max,Math.round(Number(v)||0)));if(redraw)renderMulti040(c);else syncMulti040(c);renderInterest040(c);updateOperativePartText();};
 const input043=onPartialInputChange;onPartialInputChange=function(v){if(state.verdictLocked)return;if(v===''){state.awardedAmount=null;updateOperativePartText();return;}input043(v);};
 // Costs: exact amount or determination of principles (art. 108 § 1 KPC). No model annotations in the document.
 const costOpts043=costOptions313;costOptions313=function(c,v,a){const base=costOpts043(c,v,a);if(c.nonContentious)return base;if(v==='CZESCIOWO'&&[10,26,38,39,58,64,66].includes(Number(caseNo313(c))))return [...new Set([...base,'DEFENDANT_PAYS'])];return base;};
@@ -6474,11 +6505,7 @@ function buildCourtJudgment(c) {
         : v === 'ODRZUCIC' ? endSentence('Sąd rozpoznał kwestię dopuszczalności ' + (c.nonContentious ? 'wniosku' : 'pozwu') + ' w sprawie ' + matter)
         : endSentence('Sąd rozpoznał sprawę ' + matter);
     if (v === 'UGODA') {
-        const terms = {
-            case_41: 'Marek L. zobowiązał się zapłacić Pawłowi D. kwotę 3 500 zł tytułem udziału w kosztach ogrodzenia.',
-            case_42: 'Katarzyna B. zobowiązała się zapłacić Firmie Stolarskiej „Drew-Tar” kwotę 7 000 zł tytułem ostatecznego rozliczenia budowy tarasu.'
-        };
-        if (terms[c.id]) intro += ' ' + terms[c.id];
+        intro += ' ' + settlementTerms(c);
     }
     const operative = judgmentOperative(c, v, state.awardedAmount, state.partialScopeText);
     const cost = operative.length && state.selectedCostsRuling ? formatCostsText(state.selectedCostsRuling, c, v) : '';
@@ -6515,6 +6542,7 @@ function judgmentMarkup(doc) {
 function refreshVerdictCostsLine() {
     const c = getCurrentCase();
     if (!c) return;
+    if (!state.verdictLocked) state.judgmentDate = courtDateToday();
     state.judgmentDraft = buildCourtJudgment(c);
     document.getElementById('judgment-preview').innerHTML = judgmentMarkup(state.judgmentDraft);
     syncVerdictSignature();
@@ -6633,6 +6661,269 @@ for(const c of CASE_POOL){for(const e of c.evidence){const d=EVIDENCE_DOCS[e.id]
 // Populate all act filters dynamically from the canonical entries; do not omit smaller acts.
 const filter043c=q040('law-act043');const actNames043c=[...new Set(library043.flatMap(l=>legalSources042(l).map(x=>x[1])))].sort((a,b)=>a.localeCompare(b,'pl'));for(const name of actNames043c){if(![...filter043c.options].some(o=>o.value===name))filter043c.add(new Option(name,name));}
 
+// Jedna rozpoczęta wokanda na publikację. Ćwiczenie zachowuje własną kopię postępu.
+const draftKey = 'symulator_sadu_draft_v1:' + location.pathname.replace(/\/index\.html$/, '/');
+const stageNames = ['stanowiska stron', 'dowody', 'podstawa prawna', 'orzeczenie'];
+let storedDraft = null;
+let resumeScreen = null;
+let loadingCase = false;
+let draftReady = false;
+let draftTimer;
+let resultTimer = null;
+
+const courtDateFormat = new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Warsaw'});
+function courtDateToday() { return courtDateFormat.format(new Date()) + ' r.'; }
+
+function settlementTerms(c) {
+    if (c.id === 'case_41') return 'Marek L. zapłaci Pawłowi D. kwotę 3 500 zł tytułem udziału w kosztach ogrodzenia.';
+    if (c.id === 'case_42') return 'Katarzyna B. zapłaci Firmie Stolarskiej „Drew-Tar” kwotę 7 000 zł tytułem ostatecznego rozliczenia budowy tarasu, po odliczeniu 3 000 zł na poprawki.';
+    return c.settlementSummary;
+}
+
+function mayCommitDraft() {
+    try {
+        if (localStorage.getItem(draftKey) === storedDraft) return true;
+        draftNotice('Postęp został zmieniony w innej karcie. Odśwież stronę, aby otworzyć najnowszy zapis.');
+        q316('draft-notice').scrollIntoView({block:'center'});
+        return false;
+    } catch { return true; }
+}
+
+function packDocket(session, screen) {
+    const progress = {};
+    for (const [id, snapshot] of Object.entries(session.caseProgress)) {
+        const {activeEvidence, ...fields} = snapshot;
+        progress[id] = {...fields, extraEvidence: activeEvidence.filter(ev => ev.expert314)};
+    }
+    const results = {};
+    for (const [index, result] of Object.entries(session.sessionResults)) {
+        const {caseObj, ...data} = result;
+        results[index] = data;
+    }
+    return {cases: session.sessionCases.map(c => c.id), index: session.currentSessionIndex,
+        authority: session.authority, progress, results, screen};
+}
+
+function unpackDocket(data) {
+    if (!Array.isArray(data.cases) || !data.cases.length || data.cases.length > 5 ||
+        new Set(data.cases).size !== data.cases.length || !Number.isInteger(data.index) ||
+        data.index < 0 || data.index >= data.cases.length) throw Error('Niepoprawna wokanda');
+    const cases = data.cases.map(id => {
+        const c = CASE_POOL.find(item => item.id === id);
+        if (!c) throw Error('Nieznany kazus');
+        return {...c, activeEvidence: c.evidence.map(ev => ({...ev}))};
+    });
+    const results = {}, progress = {};
+    for (const [i, r] of Object.entries(data.results)) {
+        if (!cases[i] || r.archive316?.caseId !== cases[i].id || !r.assessment) throw Error('Niepełny wynik');
+        results[i] = {...r, caseObj: cases[i]};
+    }
+    for (const c of cases) {
+        const sn = data.progress[c.id];
+        if (!sn) continue;
+        if (sn.amounts040 != null && (!Array.isArray(sn.amounts040) || !sn.amounts040.every(v => v === null || Number.isFinite(v)))) throw Error('Niepoprawna kwota');
+        if (!Array.isArray(sn.pinned) || !Array.isArray(sn.d314?.experts) || !Array.isArray(sn.d314.log) ||
+            !Array.isArray(sn.extraEvidence) || ![1,2,3,4].includes(sn.stage)) throw Error('Niepełny zapis rozprawy');
+        const extras = sn.extraEvidence.filter(ev => /^exp314_(practice_)?case_\d+_\d+$/.test(ev.id));
+        for (const ev of extras) {
+            const entry = sn.d314.experts.find(item => item.id === ev.id);
+            if (!entry || !SPECS314[entry.spec] || !SCOPES314[entry.scope]) throw Error('Niepełny zapis opinii');
+            registerExpertDocument(ev, entry);
+        }
+        progress[c.id] = {...sn, activeEvidence: [...c.activeEvidence, ...extras]};
+    }
+    return {sessionCases: cases, currentSessionIndex: data.index, authority: data.authority,
+        caseProgress: progress, sessionResults: results, screen: data.screen};
+}
+
+function draftNotice(message) {
+    const box = document.getElementById('draft-notice');
+    box.textContent = message;
+    box.hidden = !message;
+}
+
+function flushDraft() {
+    clearTimeout(draftTimer);
+    if (!draftReady || loadingCase || resumeScreen || busy316()) return;
+    try {
+        const screen = currentScreen316();
+        snapshotCaseProgress();
+        const main = state.practice316 ? state.main316 : state;
+        const mainScreen = state.practice316 ? main.screen : screen;
+        const exerciseActive = state.practice316 && !state.sessionResults[0];
+        const mainActive = mainScreen !== 'screen-intro' && main.sessionCases.some((_, i) => !main.sessionResults[i]);
+        const next = mainActive || exerciseActive ? JSON.stringify({
+            format: 1, docketId: state.docketId, cycle: state.poolCycle, main: packDocket(main, mainScreen),
+            exercise: exerciseActive ? packDocket(state, screen) : null,
+            guided: exerciseActive && !!state.guided
+        }) : null;
+        if (next === storedDraft) return;
+        if (localStorage.getItem(draftKey) !== storedDraft) {
+            draftNotice('Postęp został zmieniony w innej karcie. Odśwież stronę, aby otworzyć najnowszy zapis.');
+            return;
+        }
+        if (next) localStorage.setItem(draftKey, next);
+        else localStorage.removeItem(draftKey);
+        storedDraft = next;
+        draftNotice('');
+    } catch {
+        draftNotice('Gra działa dalej, ale przeglądarka nie zapisała ostatnich zmian na tym urządzeniu.');
+    }
+}
+
+function updateResumeControls() {
+    const pending = !!resumeScreen;
+    let label = 'Otwórz rozprawę';
+    if (pending) {
+        const what = state.guided ? 'Wznów pierwszą rozprawę' : state.practice316 ? 'Wznów ćwiczenie' : 'Wznów rozprawę';
+        label = what + ' · sprawa ' + (state.currentSessionIndex + 1) + ' z ' + state.sessionCases.length + ' · ' + stageNames[state.currentStage - 1];
+    }
+    q316('start-session-label').textContent = label;
+    q316('intro-size316').disabled = pending;
+    q316('first-trial-button').hidden = pending;
+}
+
+function readDraft() {
+    try {
+        storedDraft = localStorage.getItem(draftKey);
+        if (!storedDraft) return false;
+        const data = JSON.parse(storedDraft);
+        if (data.format !== 1 || typeof data.docketId !== 'string') throw Error('Nieznany zapis');
+        const main = unpackDocket(data.main);
+        const exercise = data.exercise ? unpackDocket(data.exercise) : null;
+        const active = exercise || main;
+        if (active.sessionResults[active.currentSessionIndex]) {
+            const i = active.sessionCases.findIndex((_, idx) => !active.sessionResults[idx]);
+            if (i < 0) return false;
+            active.currentSessionIndex = i;
+        }
+        Object.assign(state, {sessionCases:active.sessionCases, sessionResults:active.sessionResults,
+            caseProgress:active.caseProgress, currentSessionIndex:active.currentSessionIndex, authority:active.authority,
+            practice316:!!exercise, main316:exercise ? main : null, guided:!!exercise && !!data.guided,
+            docketId:data.docketId, poolCycle:data.cycle || 0, loadedCaseId:null});
+        readJudgmentArchive();
+        refreshUsedCases();
+        const sound = state.soundEnabled;
+        state.soundEnabled = false;
+        try { loadSessionCase(state.currentSessionIndex); } finally { state.soundEnabled = sound; }
+        resumeScreen = 'screen-trial';
+        return true;
+    } catch {
+        draftNotice('Nie udało się odczytać rozpoczętej rozprawy. Możesz otworzyć nową wokandę.');
+        return false;
+    }
+}
+
+function queueDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(flushDraft, 180);
+}
+
+function finishJudgment() {
+    if (resultTimer === null) return;
+    clearTimeout(resultTimer);
+    resultTimer = null;
+    if (!document.hidden) playNewspaperPressSound();
+    evaluateCaseResult();
+    flushDraft();
+}
+
+function scheduleJudgment() {
+    resultTimer = setTimeout(finishJudgment, 620);
+}
+
+function saveBeforeLeaving() {
+    finishJudgment();
+    rememberReading();
+    flushDraft();
+}
+
+function mobileReading() { return window.matchMedia('(max-width: 767px)').matches; }
+
+function rememberReading() {
+    if (!mobileReading() || loadingCase || resumeScreen || currentScreen316() !== 'screen-trial' || !state.loadedCaseId) return;
+    state.readingPositions[state.currentStage] = Math.max(0, Math.round(window.scrollY));
+}
+
+function restoreReading() {
+    if (!mobileReading() || loadingCase || currentScreen316() !== 'screen-trial') return;
+    const stage = q316('stage-' + state.currentStage);
+    const anchor = state.guided ? q316('first-trial-guide') : stage;
+    const header = document.querySelector('body > header');
+    const top = state.readingPositions[state.currentStage] ??
+        (window.scrollY + anchor.getBoundingClientRect().top - header.getBoundingClientRect().height - 8);
+    window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
+}
+
+function registerExpertDocument(ev, entry) {
+    EVIDENCE_DOCS[ev.id] = {k:'doc', v:'expert', o:'Biegły sądowy • '+SPECS314[entry.spec], t:ev.title.toUpperCase(),
+        p:['Teza: '+SCOPES314[entry.scope], ev.content], s:'Biegły sądowy (fikcyjna opinia)'};
+}
+
+function syncSoundControl() {
+    q316('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
+    q316('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
+    const btn = q316('btn-sound-toggle');
+    btn.title = state.soundEnabled ? 'Wycisz dźwięk' : 'Włącz dźwięk';
+    btn.setAttribute('aria-label', btn.title);
+}
+
+function startGuidedTrial() {
+    if (busy316() || resumeScreen || state.practice316) return;
+    startPractice316('case_04', true);
+}
+
+function manualEvidenceMode() {
+    return state.guided || state.settings.factMode === 'self';
+}
+
+function renderGuide() {
+    const box = q316('first-trial-guide');
+    box.hidden = !state.guided;
+    if (!state.guided) return;
+    const step = state.currentStage;
+    const descriptions = [
+        'Przeczytaj, czego domaga się kupująca i jak odpowiada sklep. Następnie otwórz etap Dowody.',
+        state.pinnedFacts.length ? 'Fragment jest już w notatniku. Możesz przypiąć kolejny albo przejść do wyboru przepisu.' :
+            'Otwórz dowód i dotknij zdania, które chcesz zapamiętać. Fragment trafi do Notatnika Sędziego.',
+        state.selectedLawId ? 'Podstawa prawna jest już wybrana. Przejdź do orzeczenia, gdy skończysz czytać.' :
+            'Przeczytaj treść przepisów i wybierz jeden jako główną podstawę swojego rozstrzygnięcia.',
+        'Wybierz rozstrzygnięcie i sposób rozliczenia kosztów. Przeczytaj podgląd, a potem ogłoś orzeczenie młotkiem.'
+    ];
+    q316('guide-heading').textContent = 'Pierwsza rozprawa · krok ' + step + ' z 4';
+    q316('guide-tip').textContent = descriptions[step - 1];
+    q316('guide-action').textContent = ['Przeczytaj żądanie', 'Pokaż dokument', 'Pokaż przepisy', 'Pokaż decyzje'][step - 1];
+}
+
+function showGuideTarget() {
+    const id = ['stage1-claim', 'ev-doc', 'law-articles-list', 'btn-verdict-grant'][state.currentStage - 1];
+    q316(id).scrollIntoView({block:'center', behavior:'instant'});
+}
+
+function initSessionSaving() {
+    state.soundEnabled = state.settings.soundEnabled;
+    syncSoundControl();
+    if (!readDraft()) drawNewSession(false);
+    updateResumeControls();
+    draftReady = true;
+    document.addEventListener('click', () => { renderGuide(); flushDraft(); });
+    document.addEventListener('change', () => { renderGuide(); flushDraft(); });
+    document.addEventListener('input', queueDraft);
+    window.addEventListener('pagehide', saveBeforeLeaving);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saveBeforeLeaving();
+        else if (currentScreen316() === 'screen-trial' && !state.verdictLocked) refreshVerdictCostsLine(); });
+}
+
+const loadCaseForPlay = loadSessionCase;
+loadSessionCase = function(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= state.sessionCases.length) return;
+    rememberReading();
+    loadingCase = true;
+    try { loadCaseForPlay(index); } finally { loadingCase = false; }
+    renderGuide();
+    if (Number.isFinite(state.readingPositions[state.currentStage])) restoreReading();
+};
+
 const issues043=validate043();if(issues043.length)console.warn('Kontrola 0.4.3:',issues043);else console.info('Kontrola 0.4.3: kompletne rekordy 80 spraw, 160 dowodów.');
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -6640,7 +6931,7 @@ const issues043=validate043();if(issues043.length)console.warn('Kontrola 0.4.3:'
             applyVersionLabels();
             document.getElementById('ev-doc').addEventListener('click', onEvidenceDocClick);
             syncSettingsUI();
-            drawNewSession(false);
+            initSessionSaving();
         });
     </script>
 </body>
