@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Symulator Sądu – Wydział Cywilny (Prototyp 0.4.11)</title>
+    <title>Symulator Sądu (Prototyp 0.5.1)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -327,7 +327,27 @@
     .court-paper .court-meta { font-size: .8125rem; }
     .court-paper .court-points li { grid-template-columns: 1.8em minmax(0, 1fr); gap: .25em; }
 }
-</style>
+        .requests050 {padding:.95rem 1rem;background:#fffdf6;color:#30251a;border:1px solid #bcae99;border-radius:.75rem}
+        .requests050 h4 {font-size:1.05rem;font-weight:700}
+        .request-row050 {border-top:1px solid #ddcfbb;margin-top:.55rem;padding-top:.55rem;overflow-wrap:anywhere}
+        .request-row050 strong,.request-row050 p {display:block;line-height:1.5}
+        .request-row050 button {color:#18503b;background:#fffcf5;border:1px solid #688575;border-radius:.5rem;margin:.4rem .4rem 0 0;padding:.4rem .7rem;min-height:44px;cursor:pointer}
+        #request-summary050:not(:empty) {margin-top:.7rem;font-weight:600}
+        .questions412, #case-lesson412 {border:1px solid #c9b9a2;border-radius:.75rem;padding:.85rem 1rem;background:#fffaf0;color:#30251a;overflow-wrap:anywhere}
+        .questions412 h4, #case-lesson412 h4, #source-title412 {font-weight:700;font-size:1.04rem}
+        .questions412 strong, .questions412 p, #lesson-content412 p {display:block;margin:.5rem 0;font-size:1rem;line-height:1.55}
+        .questions412 button, #lesson-content412 button, #source-back412 {border:1px solid #8a7355;border-radius:.5rem;color:#3e2e1d;background:#fffdf9;padding:.5rem .75rem;min-height:44px;font-size:.925rem;text-align:left;line-height:1.4;cursor:pointer}
+        .questions412 button, #lesson-content412 button {display:block;margin-top:.4rem}
+        .questions412 .end-interview412 {background:transparent;border-color:transparent;text-decoration:underline}
+        .source-link412 {background:transparent;color:#fde68a;text-decoration:underline;min-height:44px;padding:.4rem 0;cursor:pointer;font-size:.875rem}
+        #evidence-source412 {box-sizing:border-box;margin:auto;width:min(44rem,94vw);max-height:88vh;max-height:88dvh;border:1px solid #a49172;border-radius:.75rem;background:#fbf6ea;color:#30251a;padding:0}
+        #evidence-source412[open] {display:flex;flex-direction:column}
+        #evidence-source412::backdrop {background:rgba(0,0,0,.68)}
+        #evidence-source412 header {position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid #c9b9a2}
+        #source-document412 {padding:1rem;overflow:auto;overscroll-behavior:contain}
+        #source-missing412 {padding:.6rem 1rem}
+        #source-document412 .source-mark412, #source-document412 tr.source-mark412>* {background:#ffe192!important;color:#302413;outline:2px solid #875a12;outline-offset:-1px}
+    </style>
 </head>
 <body class="flex flex-col justify-between antialiased selection:bg-amber-800 selection:text-white pb-20 sm:pb-0">
 
@@ -344,7 +364,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <h1 class="font-heading-legal text-sm sm:text-xl font-bold text-amber-100 tracking-wide truncate">SYMULATOR SĄDU</h1>
-                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>0.4.11</span></span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>0.5.1</span></span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-amber-200/70 truncate">I Wydział Cywilny • Edycja Akademicka (KC &amp; KPC)</p>
                 </div>
@@ -385,6 +405,11 @@
         </div>
     </header>
 
+    <dialog id="evidence-source412" aria-labelledby="source-title412">
+        <header><h2 id="source-title412"></h2><button id="source-back412" type="button" autofocus onclick="this.closest('dialog').close()">Wróć do notatnika</button></header>
+        <p id="source-missing412" hidden>Ten zapisany fragment zmienił się. Poniżej znajdziesz cały dokument.</p>
+        <div id="source-document412" tabindex="0" role="region" aria-label="Treść dowodu"></div>
+    </dialog>
     <dialog id="new-docket-dialog" aria-labelledby="new-docket-title" aria-describedby="new-docket-message">
         <h2 id="new-docket-title">Wylosować nową wokandę?</h2>
         <p id="new-docket-message"></p>
@@ -449,7 +474,7 @@
                     <button id="setting-showdesc" class="opt-btn" onclick="toggleShowDesc()" aria-pressed="false">Pełny opis pod dokumentem: <strong>Wyłączony</strong><small>Tekst dokumentu bez gotowej oceny, pomocny przy czytniku ekranu.</small></button>
                 </div>
             </div>
-<div id="settings-history" class="hidden p-4 sm:p-5 space-y-4 text-stone-800 text-sm"><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.11 · aktualna</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Możesz wznowić rozpoczętą rozprawę i ćwiczenie po zamknięciu strony.</li><li>Pierwsza rozprawa ze wskazówkami prowadzi przez cztery etapy gry.</li><li>Przed zatwierdzeniem ugody zobaczysz jej warunki. Kurier pokazuje datę orzeczenia.</li><li>Gra pamięta wyciszenie i miejsce czytania na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.10</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Orzeczenie otwiera ekran wyniku. Każdy punkt sentencji ma własny numer.</li><li>Nazwy stron, kwoty, nakazy i koszty są zapisane pełnymi zdaniami.</li><li>Podgląd, protokół i archiwum zawierają ten sam dokument.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.9</h3><ul class="list-disc list-inside"><li>Kurier, wynik sprawy, podsumowanie i protokół pokazują wspólną ocenę. Kontrola instancyjna wyjaśnia każdą korektę.</li><li>Zmianę ćwiczenia i powrót do wokandy potwierdzisz w grze.</li><li>Usprawniono katalog przepisów i poprawiono czytelność tekstu na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.8</h3><ul class="list-disc list-inside"><li>Nowa wokanda otwiera pierwszą wylosowaną sprawę również po ćwiczeniu. Decyzję o przerwaniu rozprawy potwierdzasz bezpośrednio w grze.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.7</h3><ul class="list-disc list-inside"><li>W sprawie monitoringu wybierzesz sposób ochrony tarasu i okien.</li><li>Podsumowanie, koszty i kontrola instancyjna uwzględniają dopuszczalny wariant orzeczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.6</h3><ul class="list-disc list-inside"><li>Archiwum łączy orzeczenia z równolegle otwartych kart.</li><li>Kazusy zawierają ustalenia faktyczne i spójne dane o sądzie oraz kosztach stron.</li><li>Poprawiono ocenę podziału kosztów, opis ugody i wpisywanie daty odsetek.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.5</h3><ul class="list-disc list-inside"><li>Uzupełniono 101 artykułów, w tym wszystkie pozostałe przepisy KC i KPC w katalogu.</li><li>Pełne brzmienie wszystkich 170 artykułów w katalogu, z odnośnikami do źródeł.</li><li>Zachowano klucze odpowiedzi, 80 kazusów i 160 materiałów dowodowych. Nie zweryfikowano indywidualnie historycznego stanu prawnego każdego kazusu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.4</h3><ul class="list-disc list-inside"><li>Pełne brzmienie 69 artykułów porównanych ze źródłami; zachowana numeracja jednostek redakcyjnych.</li><li>Rozwijanie dłuższych tekstów, wyraźne oznaczenia omówień i odnośniki do źródeł.</li><li>Zachowano krótkie listy przepisów, wybór podstaw prawnych i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.3</h3><ul class="list-disc list-inside"><li>Poprawiono dostępność formularza odsetek, w tym ręczne wpisywanie daty początkowej i jej walidację.</li><li>Przywrócono krótkie listy przepisów dopasowane do każdej sprawy; pełny katalog 170 artykułów dostępny opcjonalnie.</li><li>Wspólny katalog 170 odrębnych artykułów, z wyszukiwaniem i oznaczeniem wyciągów oraz źródeł. Dodano indywidualną ocenę dowodów i korekty akt.</li><li>Indywidualne stanowiska i uporządkowane odpisy żądań.</li><li>Puste pola kwot, zasady kosztów i poprawki wybranych kazusów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.2</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Neutralne opisy spraw, dokumenty i kategorie prawne.</li><li>Przebudowa kazusu o nabycie spadku i poprawki sentencji oraz kosztów.</li><li>Rozszerzone podstawy prawne, źródła aktów prawnych i oznaczenia omówień przepisów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.1</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Stanowiska stron:</strong> 48 indywidualnych argumentacji w kazusach 57–80, odrębnych od żądania pozwu lub wniosku.</li><li><strong>Rozprawa:</strong> dopracowano 24 wypowiedzi strony przeciwnej.</li><li><strong>Dowody:</strong> 48 pieczątek i oznaczeń źródeł dopasowanych do rodzaju dokumentu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.0</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>80 spraw:</strong> 24 nowe kazusy, 48 nowych dokumentów i nowe opinie specjalistyczne.</li><li><strong>Poprawka redakcyjna:</strong> przeredagowano wszystkie 24 nowe kazusy, stanowiska stron, 48 dowodów i uzasadnienia; poprawiono wybrane podstawy prawne, chronologię i sentencje.</li><li><strong>Prawo:</strong> odrębne przepisy główne i uzupełniające, nowe ustawy oraz przepisy UE.</li><li><strong>Orzeczenia:</strong> odsetki w sprawach z odpowiednim żądaniem, osobna ocena wielu roszczeń, właściwość sądu i kontrola instancyjna.</li><li><strong>Biblioteka:</strong> filtry trudności, rodzaju postępowania, wersji i rozpoznania.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.17</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Wprowadzenia:</strong> 56 nowych opisów, oddzielających okoliczności sporu od ustaleń sądu.</li><li><strong>Stanowiska stron:</strong> uporządkowano żądania, twierdzenia i streszczenia pism procesowych.</li><li><strong>Bez podpowiedzi:</strong> neutralne tytuły i oznaczenia wybranych stron; wnioski modelowe dopiero na ekranie wyników.</li><li><strong>Spójność:</strong> zachowano istotne fakty, 112 dowodów i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.16</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Archiwum:</strong> zapis rozpoznanych spraw, sentencji, uzasadnień, protokołów i sprawdzonej kontroli instancyjnej.</li><li><strong>Trudność:</strong> trzy tryby oraz zachowanie indywidualnych ustawień dostępności.</li><li><strong>Wokanda:</strong> wybór 1, 3 lub 5 spraw; bez powtórzeń w bieżącym cyklu.</li><li><strong>Biblioteka:</strong> wyszukiwanie i filtrowanie 56 kazusów, ćwiczenia bez wpływu na główną wokandę.</li><li><strong>Interfejs:</strong> poprawione przełączanie spraw, oznaczenia i zabezpieczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.15</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> usunięto 112 dodatkowych materiałów z wersji 0.3.14; przywrócono zestaw dwóch pierwotnych dowodów w każdym z 56 kazusów.</li><li><strong>Dokumenty:</strong> doprecyzowano treść, oznaczenia źródeł i zgodność z opisami spraw; usunięto gotowe oceny prawne z materiałów.</li><li><strong>Interfejs:</strong> poprawiono oznaczenia dowodów, streszczenia i przypinanie uzupełnień do notatnika.</li><li><strong>Postępowanie dowodowe:</strong> zachowano ocenę dowodów, biegłych, protokół i decyzje procesowe z wersji 0.3.14.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.14</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> 224 materiały w 56 kazusach, w tym 112 nowych dokumentów.</li><li><strong>Dowody:</strong> decyzje, podstawa pominięcia, wiarygodność, moc dowodowa i komentarz.</li><li><strong>Poprawka interfejsu:</strong> widoczne zaznaczenie decyzji dowodowej oraz potwierdzenia zapisu.</li><li><strong>Biegli:</strong> indywidualne opinie, tezy, uzupełnienia i wydatki.</li><li><strong>Rozprawa:</strong> nowe reakcje porządkowe, protokół i ocena dowodowa po orzeczeniu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.13</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Klucze kazusów:</strong> indywidualne rozwiązania, dopuszczalne warianty i przedziały kwot.</li><li><strong>Koszty:</strong> odrębne rozliczenia stron, art. 98–104 i 520 KPC.</li><li><strong>Orzeczenia:</strong> sentencje dopasowane do spraw, osobne modelowe uzasadnienie i kontrola instancyjna.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.12</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Korekta językowa:</strong> Poprawiono składnię, gramatykę, interpunkcję oraz terminologię w opisach spraw i dowodach.</li><li><strong>Spójność kazusów:</strong> Ujednolicono wybrane fakty, kwoty i role stron w opisach oraz materiałach dowodowych.</li><li><strong>Pisma procesowe:</strong> Poprawiono generowanie streszczeń pozwów i wniosków oraz przygotowano indywidualne wprowadzenia do pierwszych sześciu spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.11</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Orzecznictwo:</strong> Poprawiono daty, rodzaje orzeczeń i omówienia po audycie 53 odwołań.</li><li><strong>Stan prawny:</strong> Dodano informacje o przepisach historycznych i zmianach prawa.</li><li><strong>Źródła:</strong> Oznaczono ograniczenia weryfikacji, doprecyzowano analogie i zastąpiono jedno odwołanie lepiej udokumentowanym wyrokiem.</li><li><strong>Poprawka odnośników:</strong> Dodano wyszukiwanie po sygnaturze dla wszystkich 53 odwołań, dostęp do baz orzeczeń i wybrane alternatywne publikacje. Linki do wyników wyszukiwania są wyraźnie oznaczone.</li><li><strong>Ocena:</strong> Wyraźnie oddzielono modelowe rozwiązanie kazusu od rzeczywistego orzeczenia. Baza nadal obejmuje 56 spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.10</h3><ul class="list-disc list-inside space-y-2"><li><strong>Ogłaszanie wyroku:</strong> Zablokowano zmianę sprawy i rozstrzygnięcia podczas zatwierdzania wyroku.</li><li><strong>Kwota zasądzenia:</strong> Zsynchronizowano suwak z polem kwoty i sentencją, z dokładnością do 1 zł.</li><li><strong>Koszty procesu:</strong> Poprawiono rozliczanie kosztów wynoszących 0 zł.</li><li><strong>Ekran powitalny:</strong> Wyświetla wyłącznie zmiany najnowszej wersji. Archiwum aktualizacji znajduje się w ustawieniach.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.9</h3><ul class="list-disc list-inside space-y-2">
+<div id="settings-history" class="hidden p-4 sm:p-5 space-y-4 text-stone-800 text-sm"><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.5.1 · aktualna</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Przycisk powrotu zamyka podgląd dokumentu i przenosi Cię do żądań, notatnika lub omówienia wyroku.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.5.0</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>We wszystkich 80 sprawach możesz dopytać uczestnika i zażądać dokumentu.</li><li>Na etapie dowodów odbierasz odpowiedź i sprawdzasz, co dołączono do akt.</li><li>Po błędnym orzeczeniu omówienie wskazuje konkretną różnicę i odpowiednie fragmenty akt.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.12</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>W sprawach o kaucję, pożyczkę i naprawę auta możesz dopytać uczestników rozprawy.</li><li>Z notatnika otworzysz dokument na przypiętym fragmencie.</li><li>Po wyroku w tych trzech sprawach sprawdzisz, z czego wynika różnica względem modelu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.11</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Możesz wznowić rozpoczętą rozprawę i ćwiczenie po zamknięciu strony.</li><li>Pierwsza rozprawa ze wskazówkami prowadzi przez cztery etapy gry.</li><li>Przed zatwierdzeniem ugody zobaczysz jej warunki. Kurier pokazuje datę orzeczenia.</li><li>Gra pamięta wyciszenie i miejsce czytania na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.10</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Orzeczenie otwiera ekran wyniku. Każdy punkt sentencji ma własny numer.</li><li>Nazwy stron, kwoty, nakazy i koszty są zapisane pełnymi zdaniami.</li><li>Podgląd, protokół i archiwum zawierają ten sam dokument.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.9</h3><ul class="list-disc list-inside"><li>Kurier, wynik sprawy, podsumowanie i protokół pokazują wspólną ocenę. Kontrola instancyjna wyjaśnia każdą korektę.</li><li>Zmianę ćwiczenia i powrót do wokandy potwierdzisz w grze.</li><li>Usprawniono katalog przepisów i poprawiono czytelność tekstu na telefonie.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.8</h3><ul class="list-disc list-inside"><li>Nowa wokanda otwiera pierwszą wylosowaną sprawę również po ćwiczeniu. Decyzję o przerwaniu rozprawy potwierdzasz bezpośrednio w grze.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.7</h3><ul class="list-disc list-inside"><li>W sprawie monitoringu wybierzesz sposób ochrony tarasu i okien.</li><li>Podsumowanie, koszty i kontrola instancyjna uwzględniają dopuszczalny wariant orzeczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.6</h3><ul class="list-disc list-inside"><li>Archiwum łączy orzeczenia z równolegle otwartych kart.</li><li>Kazusy zawierają ustalenia faktyczne i spójne dane o sądzie oraz kosztach stron.</li><li>Poprawiono ocenę podziału kosztów, opis ugody i wpisywanie daty odsetek.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.5</h3><ul class="list-disc list-inside"><li>Uzupełniono 101 artykułów, w tym wszystkie pozostałe przepisy KC i KPC w katalogu.</li><li>Pełne brzmienie wszystkich 170 artykułów w katalogu, z odnośnikami do źródeł.</li><li>Zachowano klucze odpowiedzi, 80 kazusów i 160 materiałów dowodowych. Nie zweryfikowano indywidualnie historycznego stanu prawnego każdego kazusu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.4</h3><ul class="list-disc list-inside"><li>Pełne brzmienie 69 artykułów porównanych ze źródłami; zachowana numeracja jednostek redakcyjnych.</li><li>Rozwijanie dłuższych tekstów, wyraźne oznaczenia omówień i odnośniki do źródeł.</li><li>Zachowano krótkie listy przepisów, wybór podstaw prawnych i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.3</h3><ul class="list-disc list-inside"><li>Poprawiono dostępność formularza odsetek, w tym ręczne wpisywanie daty początkowej i jej walidację.</li><li>Przywrócono krótkie listy przepisów dopasowane do każdej sprawy; pełny katalog 170 artykułów dostępny opcjonalnie.</li><li>Wspólny katalog 170 odrębnych artykułów, z wyszukiwaniem i oznaczeniem wyciągów oraz źródeł. Dodano indywidualną ocenę dowodów i korekty akt.</li><li>Indywidualne stanowiska i uporządkowane odpisy żądań.</li><li>Puste pola kwot, zasady kosztów i poprawki wybranych kazusów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.2</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Neutralne opisy spraw, dokumenty i kategorie prawne.</li><li>Przebudowa kazusu o nabycie spadku i poprawki sentencji oraz kosztów.</li><li>Rozszerzone podstawy prawne, źródła aktów prawnych i oznaczenia omówień przepisów.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.1</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Stanowiska stron:</strong> 48 indywidualnych argumentacji w kazusach 57–80, odrębnych od żądania pozwu lub wniosku.</li><li><strong>Rozprawa:</strong> dopracowano 24 wypowiedzi strony przeciwnej.</li><li><strong>Dowody:</strong> 48 pieczątek i oznaczeń źródeł dopasowanych do rodzaju dokumentu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.4.0</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>80 spraw:</strong> 24 nowe kazusy, 48 nowych dokumentów i nowe opinie specjalistyczne.</li><li><strong>Poprawka redakcyjna:</strong> przeredagowano wszystkie 24 nowe kazusy, stanowiska stron, 48 dowodów i uzasadnienia; poprawiono wybrane podstawy prawne, chronologię i sentencje.</li><li><strong>Prawo:</strong> odrębne przepisy główne i uzupełniające, nowe ustawy oraz przepisy UE.</li><li><strong>Orzeczenia:</strong> odsetki w sprawach z odpowiednim żądaniem, osobna ocena wielu roszczeń, właściwość sądu i kontrola instancyjna.</li><li><strong>Biblioteka:</strong> filtry trudności, rodzaju postępowania, wersji i rozpoznania.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.17</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Wprowadzenia:</strong> 56 nowych opisów, oddzielających okoliczności sporu od ustaleń sądu.</li><li><strong>Stanowiska stron:</strong> uporządkowano żądania, twierdzenia i streszczenia pism procesowych.</li><li><strong>Bez podpowiedzi:</strong> neutralne tytuły i oznaczenia wybranych stron; wnioski modelowe dopiero na ekranie wyników.</li><li><strong>Spójność:</strong> zachowano istotne fakty, 112 dowodów i dotychczasowe klucze odpowiedzi.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.16</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Archiwum:</strong> zapis rozpoznanych spraw, sentencji, uzasadnień, protokołów i sprawdzonej kontroli instancyjnej.</li><li><strong>Trudność:</strong> trzy tryby oraz zachowanie indywidualnych ustawień dostępności.</li><li><strong>Wokanda:</strong> wybór 1, 3 lub 5 spraw; bez powtórzeń w bieżącym cyklu.</li><li><strong>Biblioteka:</strong> wyszukiwanie i filtrowanie 56 kazusów, ćwiczenia bez wpływu na główną wokandę.</li><li><strong>Interfejs:</strong> poprawione przełączanie spraw, oznaczenia i zabezpieczenia.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.15</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> usunięto 112 dodatkowych materiałów z wersji 0.3.14; przywrócono zestaw dwóch pierwotnych dowodów w każdym z 56 kazusów.</li><li><strong>Dokumenty:</strong> doprecyzowano treść, oznaczenia źródeł i zgodność z opisami spraw; usunięto gotowe oceny prawne z materiałów.</li><li><strong>Interfejs:</strong> poprawiono oznaczenia dowodów, streszczenia i przypinanie uzupełnień do notatnika.</li><li><strong>Postępowanie dowodowe:</strong> zachowano ocenę dowodów, biegłych, protokół i decyzje procesowe z wersji 0.3.14.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.14</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Akta spraw:</strong> 224 materiały w 56 kazusach, w tym 112 nowych dokumentów.</li><li><strong>Dowody:</strong> decyzje, podstawa pominięcia, wiarygodność, moc dowodowa i komentarz.</li><li><strong>Poprawka interfejsu:</strong> widoczne zaznaczenie decyzji dowodowej oraz potwierdzenia zapisu.</li><li><strong>Biegli:</strong> indywidualne opinie, tezy, uzupełnienia i wydatki.</li><li><strong>Rozprawa:</strong> nowe reakcje porządkowe, protokół i ocena dowodowa po orzeczeniu.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.13</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Klucze kazusów:</strong> indywidualne rozwiązania, dopuszczalne warianty i przedziały kwot.</li><li><strong>Koszty:</strong> odrębne rozliczenia stron, art. 98–104 i 520 KPC.</li><li><strong>Orzeczenia:</strong> sentencje dopasowane do spraw, osobne modelowe uzasadnienie i kontrola instancyjna.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.12</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Korekta językowa:</strong> Poprawiono składnię, gramatykę, interpunkcję oraz terminologię w opisach spraw i dowodach.</li><li><strong>Spójność kazusów:</strong> Ujednolicono wybrane fakty, kwoty i role stron w opisach oraz materiałach dowodowych.</li><li><strong>Pisma procesowe:</strong> Poprawiono generowanie streszczeń pozwów i wniosków oraz przygotowano indywidualne wprowadzenia do pierwszych sześciu spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.11</h3><ul class="list-disc list-inside space-y-2 text-stone-700"><li><strong>Orzecznictwo:</strong> Poprawiono daty, rodzaje orzeczeń i omówienia po audycie 53 odwołań.</li><li><strong>Stan prawny:</strong> Dodano informacje o przepisach historycznych i zmianach prawa.</li><li><strong>Źródła:</strong> Oznaczono ograniczenia weryfikacji, doprecyzowano analogie i zastąpiono jedno odwołanie lepiej udokumentowanym wyrokiem.</li><li><strong>Poprawka odnośników:</strong> Dodano wyszukiwanie po sygnaturze dla wszystkich 53 odwołań, dostęp do baz orzeczeń i wybrane alternatywne publikacje. Linki do wyników wyszukiwania są wyraźnie oznaczone.</li><li><strong>Ocena:</strong> Wyraźnie oddzielono modelowe rozwiązanie kazusu od rzeczywistego orzeczenia. Baza nadal obejmuje 56 spraw.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.10</h3><ul class="list-disc list-inside space-y-2"><li><strong>Ogłaszanie wyroku:</strong> Zablokowano zmianę sprawy i rozstrzygnięcia podczas zatwierdzania wyroku.</li><li><strong>Kwota zasądzenia:</strong> Zsynchronizowano suwak z polem kwoty i sentencją, z dokładnością do 1 zł.</li><li><strong>Koszty procesu:</strong> Poprawiono rozliczanie kosztów wynoszących 0 zł.</li><li><strong>Ekran powitalny:</strong> Wyświetla wyłącznie zmiany najnowszej wersji. Archiwum aktualizacji znajduje się w ustawieniach.</li></ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.9</h3><ul class="list-disc list-inside space-y-2">
                         <li><strong>Wygląd wyroku:</strong> Sygnatura, nagłówek WYROK lub POSTANOWIENIE, formuła „W imieniu Rzeczypospolitej Polskiej”, data, oznaczenie stron, przedmiot sprawy, „zważył, co następuje:”, punkty sentencji oraz odręczny podpis sędziego.</li>
                         </ul></section><section class="border-b border-stone-300 pb-4"><h3 class="font-bold text-emerald-900 mb-2">Wersja 0.3.8</h3><ul class="list-disc list-inside space-y-2">
                         <li><strong>Orzeczenia dla kolejnych spraw:</strong> Dla większości spraw bez orzeczenia dodano prawdziwe wyroki, uchwały i postanowienia sądów, często analogiczne, z sygnaturą, datą i linkiem do źródła.</li>
@@ -483,7 +508,7 @@
             <div class="border-b-2 border-stone-800 pb-4 mb-5 sm:mb-6 flex justify-between items-start gap-3">
                 <div>
                     <p class="font-typewriter text-[11px] sm:text-xs uppercase tracking-widest text-stone-600">Rzeczpospolita Polska • Wymiar Sprawiedliwości</p>
-                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>0.4.11</span>)</h2>
+                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>0.5.1</span>)</h2>
                 </div>
                 <div id="intro-eagle-seal" class="shrink-0 opacity-90 -rotate-6 scale-90 sm:scale-100 origin-top-right"></div>
             </div>
@@ -491,7 +516,7 @@
             <div class="font-legal text-stone-800 space-y-4 text-sm sm:text-lg leading-relaxed">
                 <p>Wysoki Sądzie,</p>
                 <div class="bg-stone-200/85 border-l-4 border-emerald-800 p-3.5 sm:p-4 rounded-r-xl text-xs sm:text-sm font-sans space-y-2">
-                    <p class="font-bold text-stone-900 uppercase tracking-wide text-[11px] sm:text-xs">Nowości wersji 0.4.11</p><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Możesz wznowić rozpoczętą rozprawę i ćwiczenie po zamknięciu strony.</li><li>Pierwsza rozprawa ze wskazówkami prowadzi przez cztery etapy gry.</li><li>Przed zatwierdzeniem ugody zobaczysz jej warunki. Kurier pokazuje datę orzeczenia.</li><li>Gra pamięta wyciszenie i miejsce czytania na telefonie.</li></ul>
+                    <p class="font-bold text-stone-900 uppercase tracking-wide text-[11px] sm:text-xs">Nowości wersji 0.5.1</p><ul class="list-disc list-inside space-y-2 text-stone-700"><li>Przycisk powrotu zamyka podgląd dokumentu i przenosi Cię do żądań, notatnika lub omówienia wyroku.</li></ul>
                 </div>
             </div>
 
@@ -694,6 +719,11 @@
                             </div>
 
                             <div id="courtroom-statements-container" class="space-y-3"></div>
+                            <section class="requests050" aria-labelledby="request-heading050">
+                                <h4 id="request-heading050">Żądania dokumentów</h4>
+                                <div id="request-list050"></div>
+                                <p id="request-summary050" role="status"></p>
+                            </section>
                             <button id="close-evidence314" onclick="closeEvidence314()" class="min-h-[44px] bg-emerald-900 text-white rounded-xl px-4 font-bold text-xs">Zamknij rozprawę</button>
                             <p class="text-xs text-stone-600">Możesz otworzyć rozprawę na nowo przed ogłoszeniem orzeczenia.</p>
                         </div>
@@ -949,6 +979,10 @@
                     </div>
                 </div>
 
+                <section id="case-lesson412" hidden aria-labelledby="lesson-title412">
+                    <h4 id="lesson-title412">Co wymaga poprawy w tym orzeczeniu?</h4>
+                    <div id="lesson-content412"></div>
+                </section>
                 <!-- PIERWSZA STRONA GAZETY REAGUJĄCEJ NA WYROK -->
             <article class="newspaper-sheet rounded-xl p-5 sm:p-8 newspaper-reveal relative overflow-hidden">
                 <!-- Winieta gazety -->
@@ -1113,7 +1147,7 @@
 
     <!-- STOPKA (Desktop) -->
     <footer class="hidden sm:block text-center py-3 px-4 text-xs text-amber-200/50 border-t border-amber-950/60">
-        Symulator Sądu • Prototyp <span data-app-version>0.4.11</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>80</span> spraw • Kontrola II instancji)
+        Symulator Sądu • Prototyp <span data-app-version>0.5.1</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>80</span> spraw • Kontrola II instancji)
     </footer>
 
     <!-- LOGIKA GRY, BAZA SPRAW CYWILNYCH, EKONOMIA PROCESU KPC ORAZ AUDIO -->
@@ -3377,9 +3411,8 @@ Object.assign(EVIDENCE_DOCS, {
             return s;
         }
 
-        function renderEvidenceDocument(ev) {
+        function renderEvidenceDocument(ev, self = manualEvidenceMode()) {
             const doc = EVIDENCE_DOCS[ev.id] || buildFallbackDoc(ev);
-            const self = manualEvidenceMode();
             let n = 0;
             const mk = (tag, text, inner, extra) => {
                 const t = String(text).trim();
@@ -3434,6 +3467,19 @@ Object.assign(EVIDENCE_DOCS, {
                 ${doc.no ? `<div class="doc-meta">${escHtml(doc.no)}</div>` : ''}${doc.d ? `<div class="doc-meta">${span(doc.d)}</div>` : ''}
                 <div class="doc-body">${(doc.p || []).map(p => `<p>${para(p)}</p>`).join('')}</div>
                 ${doc.s ? `<div class="doc-sign">${escHtml(doc.s)}</div>` : ''}${stamp ? `<div class="doc-stamp">${escHtml(stamp)}</div>` : ''}</div>`;
+        }
+
+        function appendEvidenceNote(container, ev, interactive) {
+            const note = EVIDENCE_DOCS[ev.id]?.note313;
+            if (!note) return;
+            const node = document.createElement('p');
+            node.className = 'doc-sheet frag text-sm mt-2';
+            node.dataset.key = ev.id + '#313';
+            node.dataset.text = note;
+            node.classList.toggle('frag-on', interactive);
+            node.classList.toggle('frag-sel', interactive && state.pinnedFacts.some(f => f.id === node.dataset.key));
+            node.textContent = 'Adnotacja do dokumentu: ' + note;
+            container.append(node);
         }
 
         function currentEvidence() {
@@ -3531,7 +3577,7 @@ Object.assign(EVIDENCE_DOCS, {
         }
 
 
-        const APP_VERSION = '0.4.11';
+        const APP_VERSION = '0.5.1';
 
         function applyVersionLabels() {
             document.title = `Symulator Sądu – Wydział Cywilny (Prototyp ${APP_VERSION})`;
@@ -4176,8 +4222,7 @@ Object.assign(EVIDENCE_DOCS, {
             document.getElementById('ev-type').textContent = ev.type;
             document.getElementById('ev-title').textContent = ev.title;
             document.getElementById('ev-doc').innerHTML = renderEvidenceDocument(ev);
-            const supplement=EVIDENCE_DOCS[ev.id]?.note313;
-            if(supplement){const node=document.createElement('p');node.className='doc-sheet frag text-sm mt-2';node.dataset.key=ev.id+'#313';node.dataset.text=supplement;node.classList.toggle('frag-on',manualEvidenceMode());node.classList.toggle('frag-sel',manualEvidenceMode()&&state.pinnedFacts.some(f=>f.id===node.dataset.key));node.textContent='Adnotacja do dokumentu: '+supplement;document.getElementById('ev-doc').appendChild(node);}
+            appendEvidenceNote(document.getElementById('ev-doc'), ev, manualEvidenceMode());
             applyEvidenceMode(ev);
 
             updatePinButtonUI();
@@ -4264,7 +4309,8 @@ Object.assign(EVIDENCE_DOCS, {
                         <button onclick="removePinned(${i})" class="shrink-0 w-6 h-6 rounded bg-amber-900/70 hover:bg-amber-800 text-amber-200 text-[11px] cursor-pointer" aria-label="Usuń wpis z notatnika">✕</button>
                     </div>
                     <p class="text-amber-100/90 leading-snug">${body}</p>
-                    ${tag}
+                        <button class="source-link412" type="button" onclick="openPinnedSource(${i}, this)">Pokaż w aktach</button>
+                        ${tag}
                 </div>`;
             }).join('');
 
@@ -4589,7 +4635,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
 
         function proposeCourtSettlement() {
             const c = getCurrentCase();
-            if (!c.allowSettlement || state.verdictLocked) return;
+            if (!c.allowSettlement || state.verdictLocked || !resolvePendingRequests()) return;
             const fee = Math.max(0, c.costs313.pFee / 2 - 30);
             const note = settlementTerms(c) + ' Każda strona poniesie własne koszty procesu. ' +
                 'Sąd zwróci ' + courtParties(c)[0].dat + ' kwotę ' + formatPLN(fee) + ' zł z opłaty od pozwu. Zatwierdzenie zakończy tę sprawę.';
@@ -4602,7 +4648,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
             const c = getCurrentCase();
             if (!c.allowSettlement || state.verdictLocked) return;
             if (!mayCommitDraft()) return;
-            closeEvidence314(true);
+            if (!closeEvidence314(true)) return;
             log314("Strony zawarły ugodę; postępowanie umorzono.");
             state.verdictLocked = true;
             state.judgmentDate = courtDateToday();
@@ -4639,7 +4685,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
             }
 
             if (!mayCommitDraft()) return;
-            closeEvidence314(true);
+            if (!closeEvidence314(true)) return;
             log314("Ogłoszono rozstrzygnięcie sądu.");
             selectVerdict(state.selectedVerdict);
             state.verdictLocked = true;
@@ -4807,6 +4853,8 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
             const result = state.sessionResults[state.currentSessionIndex];
             const assessment = judgmentAssessment(result, state.interestChoice040, splitCorrect);
             result.assessment = assessment;
+            result.lesson = caseLesson(result);
+            renderCaseLesson(result);
             for (const id of ['news-tag', 'res-verdict-status-badge']) {
                 const badge = document.getElementById(id);
                 badge.textContent = assessment.text;
@@ -4960,6 +5008,7 @@ const SCOPES_039 = {"01": ["zakazanie używania grilla węglowego, z dopuszczeni
                 `Modelowe uzasadnienie: ${res.modelReason}`,
                 `Podstawa prawna: ${res.playerLawCode}`,
                 `Ocena merytoryczna: ${res.assessment.text}`,
+                ...(res.lesson?.paragraphs || []),
                 ...(res.evidence314?.material ? ['Postępowanie dowodowe: zastrzeżenia dowodowe.'] : []),
                 'PROTOKÓŁ ROZPRAWY:',...(res.evidence314?.log||[]),
                 ...(res.evidence314?.lines||[])
@@ -5202,12 +5251,18 @@ function supplementExpert314(i){
  addExpert314(c,entry,e.detail);log314('Postanowienie (art. 286 KPC): zażądano uzupełnienia opinii z zakresu '+SPECS314[e.spec]+'. Modelowy wydatek '+entry.cost+' zł.');
 }
 function renderStatements314(c){
+ renderDocumentRequests(c);
  const container=document.getElementById('courtroom-statements-container');container.innerHTML='';const done=Object.values(state.statementRulings).filter(r=>r.final).length;
  document.getElementById('courtroom-progress-badge').textContent=`${done} / ${c.statements.length} rozstrzygnięto`;
  c.statements.forEach(st=>{const r=state.statementRulings[st.id], disabled=!editable314()||r?.final;const id=escHtml(st.id), current=r?.history||[];
  const options=Object.entries(ACTION314).filter(([k])=>k!=='REMOVE'||current.some(x=>x.action==='WARN')).map(([k,label])=>`<option value="${k}">${escHtml(label)}</option>`).join('');
  const card=document.createElement('div');card.className='bg-white/95 border border-stone-300 rounded-xl p-4 shadow-sm space-y-3';card.innerHTML=`<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0">${createSpeakerAvatarSVG(st.speaker,"Uczestnik rozprawy")}<strong>${escHtml(st.speaker)}</strong></div><span class="text-xs">Uczestnik rozprawy</span></div><blockquote class="font-legal italic border-l-4 border-amber-700 pl-3">${escHtml(st.quote)}</blockquote>${current.length?'<div class="bg-stone-100 rounded p-2 text-xs">'+current.map(x=>escHtml(x.label)).join('<br>')+'</div>':''}${disabled?'':`<label class="block text-xs">Reakcja sądu<select id="action314-${id}" class="w-full min-h-[42px] border rounded p-2 bg-white" onchange="toggleFine314('${id}')"><option value="">Wybierz reakcję</option>${options}</select></label><label id="fine-wrap314-${id}" class="hidden text-xs">Kwota grzywny (zł, 1–3000; w razie art. 49 § 4 USP propozycja dla innego sędziego)<input type="number" id="fine314-${id}" min="1" max="3000" step="1" class="w-full min-h-[40px] border rounded p-2" placeholder="Kwota"></label>${current.some(x=>x.action==='WARN')&&persistent314(c,st)?`<p class="text-xs border-l-2 border-amber-700 pl-2">Mimo upomnienia uczestnik ponownie przerywa rozprawę i nie stosuje się do polecenia przewodniczącego.</p><label class="block text-xs"><input type="checkbox" id="persist314-${id}"> Uprzedzam o skutkach prawnych nieobecności przy czynnościach sądowych; uczestnik nadal zakłóca porządek.</label>`:''}<button class="bg-amber-900 text-white min-h-[42px] rounded-lg px-3 text-xs font-bold" onclick="submitStatement314(event,'${id}')">Zatwierdź decyzję</button>${current.length?`<button class="border rounded px-3 py-2 text-xs" onclick="finishStatement314('${id}')">Zakończ reakcję</button>`:''}<p id="statement-msg314-${id}" class="text-xs" role="status"></p>`}`;container.appendChild(card);
+ const person = hearingQuestions[c.id]?.find(item => item.statement === st.id);
+ if (person) addHearingQuestions(card, person, !disabled);
  });
+ for (const person of hearingQuestions[c.id] || []) {
+     if (!person.statement) addHearingQuestions(container, person, editable314());
+ }
 }
 function toggleFine314(id){document.getElementById('fine-wrap314-'+id).classList.toggle('hidden',document.getElementById('action314-'+id).value!=='PENALTY');}
 function submitStatement314(event,id){const el=document.getElementById('action314-'+id);if(!el)return;rule314(event,id,el.value,Number(document.getElementById('fine314-'+id).value),!!document.getElementById('persist314-'+id)?.checked);}
@@ -5232,10 +5287,11 @@ function rule314(event,id,action,fine=0,persist=false){
 }
 function renderProtocol314(){const el=document.getElementById('procedural-log-list');if(!el)return;const log=state.d314?.log||[];el.innerHTML=log.length?log.map((t,i)=>`<div class="text-xs p-2 rounded border border-amber-700/50 bg-amber-950/60 text-amber-100"><strong>${i+1}.</strong> ${escHtml(t)}</div>`).join(''):'<div class="text-xs text-amber-300/70">Brak czynności.</div>';}
 function closeEvidence314(auto=false){
- if(state.verdictLocked)return;
- if(state.d314.closed){if(auto)return;state.d314.closed=false;log314('Otwarto rozprawę na nowo (art. 225 KPC).');}
+ if(state.verdictLocked || !resolvePendingRequests())return false;
+ if(state.d314.closed){if(auto)return true;state.d314.closed=false;log314('Otwarto rozprawę na nowo (art. 225 KPC).');}
  else{Object.values(state.statementRulings).forEach(r=>{if(r.history?.length)r.final=true;});state.d314.closed=true;log314((auto?'Zamknięto rozprawę przed ogłoszeniem orzeczenia.':'Zamknięto rozprawę (art. 224 KPC).'));}
  renderEvidencePanel314();renderExpertList314();renderStatements314(getCurrentCase());
+ return true;
 }
 function assessment314(c,isSettlement){
  const issues=[],lines=[];let centralOmitted=0,centralRejected=0,assessed=0,overrated=0;
@@ -5388,7 +5444,7 @@ function requestNewDocket() {
 const oldDocket316=openDocketModal;openDocketModal=function(){oldDocket316();sync316();if(state.practice316)q316('docket-pool-info').textContent='Ćwiczenie nie zużywa puli losowanych spraw.';};
 function nextUnfinished316(){for(let step=1;step<=state.sessionCases.length;step++){const i=(state.currentSessionIndex+step)%state.sessionCases.length;if(!state.sessionResults[i])return i;}return -1;}
 const oldSummary316=showSessionSummary;showSessionSummary=function(){oldSummary316();q316('summary-title316').textContent=`Podsumowanie sesji sądu (${Object.keys(state.sessionResults).length}/${state.sessionCases.length})`;q316('summary-pool-status').textContent=`W bieżącym cyklu pozostało ${CASE_POOL.length-state.usedCaseIds.size} z ${CASE_POOL.length} spraw. Nowy cykl rozpoczyna się dopiero po wykorzystaniu puli.`;};
-function makeSnapshot316(r){const c=r.caseObj;return {id:state.docketId+'-'+c.id,caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:q316('res-model-facts').textContent,modelReason:q316('res-model-reason').textContent,feedback:q316('res-model-feedback').textContent,status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,cred:d.cred,power:d.power,reason:d.reason,note:d.note})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
+function makeSnapshot316(r){const c=r.caseObj;return {id:state.docketId+'-'+c.id,caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:q316('res-model-facts').textContent,modelReason:q316('res-model-reason').textContent,feedback:[q316('res-model-feedback').textContent, ...(r.lesson?.paragraphs || [])].join('\n\n'),status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,cred:d.cred,power:d.power,reason:d.reason,note:d.note})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
 const oldEvaluate316=evaluateCaseResult;evaluateCaseResult=function(){if(state.sessionResults[state.currentSessionIndex])return;oldEvaluate316();const r=state.sessionResults[state.currentSessionIndex];if(!r)return;r.archive316=makeSnapshot316(r);if(!state.practice316){saveJudgment(r.archive316);}const n=nextUnfinished316();q316('btn-next-after-verdict-label').textContent=state.practice316?'Zakończ ćwiczenie i wróć':n>=0?`Przejdź do sprawy ${n+1} z ${state.sessionCases.length}`:'Zakończ wokandę i zobacz podsumowanie';};
 const oldAppeal316=checkSecondInstanceAppeal;checkSecondInstanceAppeal=function(){oldAppeal316();const r=state.sessionResults[state.currentSessionIndex];if(r?.archive316&&!r.isSettlement){r.archive316.appeal=q316('second-instance-title').textContent+'\n'+q316('second-instance-body').textContent;if(!state.practice316)saveJudgment(r.archive316);}};
 function closePanel316(name){q316('modal-'+name+'316').hidden=true;}
@@ -6693,7 +6749,7 @@ function packDocket(session, screen) {
     const progress = {};
     for (const [id, snapshot] of Object.entries(session.caseProgress)) {
         const {activeEvidence, ...fields} = snapshot;
-        progress[id] = {...fields, extraEvidence: activeEvidence.filter(ev => ev.expert314)};
+        progress[id] = {...fields, extraEvidence: activeEvidence.filter(ev => ev.expert314 || ev.requested050)};
     }
     const results = {};
     for (const [index, result] of Object.entries(session.sessionResults)) {
@@ -6724,11 +6780,17 @@ function unpackDocket(data) {
         if (sn.amounts040 != null && (!Array.isArray(sn.amounts040) || !sn.amounts040.every(v => v === null || Number.isFinite(v)))) throw Error('Niepoprawna kwota');
         if (!Array.isArray(sn.pinned) || !Array.isArray(sn.d314?.experts) || !Array.isArray(sn.d314.log) ||
             !Array.isArray(sn.extraEvidence) || ![1,2,3,4].includes(sn.stage)) throw Error('Niepełny zapis rozprawy');
-        const extras = sn.extraEvidence.filter(ev => /^exp314_(practice_)?case_\d+_\d+$/.test(ev.id));
-        for (const ev of extras) {
+        const extras = [];
+        for (const ev of sn.extraEvidence) {
+            if (ev.requested050) {
+                if (ev.id === 'requested_' + c.id && sn.d314.requests?.document === 'received' && !extras.some(item => item.id === ev.id)) extras.push(requestedEvidence(c));
+                continue;
+            }
+            if (!/^exp314_(practice_)?case_\d+_\d+$/.test(ev.id)) continue;
             const entry = sn.d314.experts.find(item => item.id === ev.id);
             if (!entry || !SPECS314[entry.spec] || !SCOPES314[entry.scope]) throw Error('Niepełny zapis opinii');
             registerExpertDocument(ev, entry);
+            extras.push(ev);
         }
         progress[c.id] = {...sn, activeEvidence: [...c.activeEvidence, ...extras]};
     }
@@ -6923,6 +6985,393 @@ loadSessionCase = function(index) {
     renderGuide();
     if (Number.isFinite(state.readingPositions[state.currentStage])) restoreReading();
 };
+
+const hearingQuestions = {
+    case_08: [{
+        id: 'landlord', statement: 'st_08_1', speaker: 'Zbigniew K. (wynajmujący)',
+        questions: [
+            ['Co zapisali państwo o ścianach przy zwrocie kluczy?', 'W protokole zapisaliśmy, że ściany są przykurzone. Nie wpisaliśmy żadnych dziur, plam ani uszkodzeń.'],
+            ['Kto według państwa umowy miał odnowić ściany po zwykłym użytkowaniu?', 'W paragrafie dziesiątym wziąłem to na siebie. Najemczyni miała odpowiadać za uszkodzenia wykraczające poza zwykłe użytkowanie.']
+        ]
+    }],
+    case_17: [{
+        id: 'borrower', statement: 'st_17_1', speaker: 'Damian G. (odbiorca przelewu)',
+        questions: [
+            ['Jaką kwotę otrzymał pan od Łukasza?', 'Na moje konto wpłynęło 4 500 zł.'],
+            ['Co napisał pan Łukaszowi o zwrocie pieniędzy?', 'Podziękowałem mu za pożyczkę. Napisałem, że oddam całość pod koniec września.']
+        ]
+    }],
+    case_53: [{
+        id: 'expert', statement: 'st_53_1', speaker: 'Biegły rzeczoznawca samochodowy',
+        questions: [
+            ['Jak sprawdził pan stan koła dwumasowego?', 'Zbadałem część po jej wymontowaniu. Jej parametry mieściły się w normie producenta.'],
+            ['Która z wykonanych prac była konieczna?', 'Wymiana sprzęgła była konieczna. Badanie starego koła dwumasowego nie wykazało potrzeby jego wymiany.']
+        ]
+    }, {
+        id: 'driver', speaker: 'Bartosz P. (pozwany)',
+        questions: [
+            ['Co obejmowało podpisane przez pana zlecenie?', 'Umówiłem się na wymianę sprzęgła za 2 200 zł. Taka cena widnieje na zleceniu.'],
+            ['Kiedy dowiedział się pan o dodatkowych 3 000 zł?', 'Przy odbiorze auta, z rachunku. Nie zamawiałem wymiany koła dwumasowego.']
+        ]
+    }]
+};
+
+const hearingFiles = {
+    "case_01": {"document": {"title": "Wykaz nagrań Janiny K.", "text": "Okres nagrań obejmuje maj, czerwiec i lipiec. Widoczny kierunek dymu prowadzi z balkonu I piętra do okien mieszkania wyżej."}, "clue": "Liczą się zasięg i powtarzalność zadymienia. Nagrania z kilku dni pokazują dym z grilla węglowego docierający do otwartych okien sąsiadki.", "sources": ["ev_01_1#1", "ev_01_1#2"], "interview": {"id": "participant", "speaker": "Janina K.", "questions": [["Dokąd docierał dym z balkonu sąsiada?", "Przez otwarte okna dostawał się do mojego salonu i sypialni."], ["Czy wszystkie nagrania powstały tego samego dnia?", "Nie. Nagrywałam dym w różnych dniach od maja do lipca."]]}},
+    "case_02": {"document": {"title": "Szkic miejsca zbioru owoców", "text": "Pień stoi 1,2 m od płotu po stronie Krzysztofa B. Miejsce zbioru zaznaczono pod gałęziami sięgającymi nad trawnik Andrzeja M."}, "clue": "Owoce nadal wisiały na gałęziach. Andrzej sam je zerwał, zanim wyznaczył właścicielowi drzewa termin na ich usunięcie.", "sources": ["ev_02_2#0", "ev_02_1#1"], "interview": {"id": "participant", "speaker": "Andrzej M.", "questions": [["Gdzie znajdowały się owoce, gdy je pan zbierał?", "Wisiały na gałęziach nad moim trawnikiem. Sam je zerwałem."], ["Jaki termin dał pan sąsiadowi na usunięcie gałęzi?", "Nie wyznaczyłem mu żadnego terminu."]]}, "missing": {"title": "Wezwanie sąsiada do usunięcia zwisających gałęzi", "reply": "Andrzej M. wyjaśnił, że przed zerwaniem owoców nie wyznaczył sąsiadowi terminu. Nie przedstawił wezwania."}},
+    "case_03": {"document": {"title": "Spis fotografii tarasu", "text": "Seria zdjęć obejmuje osiem dni lipca. Na fotografiach tarasu oznaczono brunatne zacieki na markizie i meblach."}, "clue": "Powtarzające się zacieki uzasadniają ochronę tarasu. Sprawdź, czy treść nakazu rzeczywiście zatrzymuje spływ wody i odpowiada żądaniu sąsiadki.", "sources": ["ev_03_1#0", "ev_03_2#1"], "interview": {"id": "participant", "speaker": "Karolina Z.", "questions": [["Na których przedmiotach widziała pani ślady po podlewaniu?", "Na markizie i na meblach stojących na tarasie."], ["O co poprosiła pani sąsiada w wiadomości?", "O podstawki pod doniczki, żeby woda z ziemią nie spływała na mój taras."]]}},
+    "case_04": {"document": {"title": "Oświadczenie kupującej z adnotacją o zwrocie", "text": "Kupująca odstępuje od umowy dotyczącej botków kupionych za 420 zł. Przy oświadczeniu odnotowano zwrot pary obuwia."}, "clue": "Wyciąg potwierdza cenę, a ekspertyza wskazuje na wadę klejenia obecną od produkcji. Po odmowie sklepu kupująca odstąpiła od umowy i zwróciła buty.", "sources": ["ev_04_2#1", "ev_04_2#313"], "interview": {"id": "participant", "speaker": "Magdalena R.", "questions": [["Jak zapłaciła pani za buty?", "Kartą w sklepie Obuwie Styl. Z rachunku pobrano 420 zł."], ["Co zrobiła pani z butami po odmowie sklepu?", "Złożyłam oświadczenie o odstąpieniu i zwróciłam obuwie."]]}},
+    "case_05": {"document": {"title": "Wyciąg z rejestru przeglądów dachu", "text": "W okresie czterech lat przed upadkiem dachówki nie wpisano przeglądu okresowego. Wcześniejsza dokumentacja wskazuje korozję mocowań."}, "clue": "Zwyczajne dla okolicy porywy wiatru trzeba zestawić z korozją mocowań, która występowała już przed upadkiem dachówki.", "sources": ["ev_05_2#0", "ev_05_2#313"], "interview": {"id": "participant", "speaker": "Osoba sporządzająca protokół kontroli dachu", "questions": [["Jaki był stan uchwytów przed zdarzeniem?", "Korozję uchwytów odnotowano już wcześniej."], ["Jak długa była przerwa w przeglądach?", "W dokumentacji brakuje okresowych przeglądów dekarskich z ostatnich czterech lat."]]}},
+    "case_06": {"document": {"title": "Specyfikacja prac ogrodniczych", "text": "Odtworzenie nasadzeń wyceniono na 1 250 zł. Wymiana przegryzionych odcinków kosztowała 350 zł, a ziemia wraz z robocizną dalsze 350 zł."}, "clue": "Rachunek obejmuje trzy pozycje, również przewód i robociznę. Właścicielka ogrodu zapłaciła łącznie 1 950 zł za odtworzenie tego, co zniszczył pies.", "sources": ["ev_06_1#1", "ev_06_1#5"], "interview": {"id": "participant", "speaker": "Ewa T.", "questions": [["Co poza roślinami zniszczył pies?", "Przegryzł przewody nawadniające na rabatach."], ["Co obejmował rachunek na 1 950 zł?", "Rośliny za 1 250 zł, naprawę przewodu za 350 zł oraz ziemię i robociznę za 350 zł."]]}},
+    "case_07": {"document": {"title": "Pismo organizatora po rezygnacji", "text": "W związku z rezygnacją zamawiających organizator odstępuje od umowy rezerwacji i zatrzymuje wpłacone 5 000 zł zadatku. Pismo doręczono zamawiającym."}, "clue": "Zamawiający sami odwołali wesele z przyczyn osobistych. W umowie wpłatę nazwano zadatkiem, a sala po rezygnacji doręczyła oświadczenie o odstąpieniu.", "sources": ["ev_07_1#0", "ev_07_2#3"], "interview": {"id": "participant", "speaker": "Katarzyna M.", "questions": [["Z jakiego powodu odwołali państwo przyjęcie?", "Z przyczyn osobistych. Nie zgłaszaliśmy uchybień po stronie sali."], ["Jak określono wpłacone 5 000 zł w umowie?", "W umowie użyto słowa „zadatek”."]]}},
+    "case_08": {"document": {"title": "Karta oględzin ścian przy zwrocie", "text": "W rubryce dotyczącej stanu ścian odnotowano przykurzenie po dwóch latach użytkowania. W rubryce uszkodzeń nie wpisano dziur, plam ani uszkodzeń mechanicznych."}, "clue": "W § 10 umowy wynajmujący przejął koszt odnowienia zwyczajnie zużytych ścian. Protokół opisuje tylko przykurzenie.", "sources": ["ev_08_1#1", "ev_08_2#3"], "missing": {"title": "Protokół stwierdzający uszkodzenie ścian", "reply": "Wynajmujący nie przedstawił takiego protokołu. Dostępna karta zwrotu opisuje przykurzenie ścian."}},
+    "case_09": {"document": {"title": "Zgłoszenie błędnego przelewu do banku", "text": "Marek D. wskazał, że przy płatności za materiały wybrał niewłaściwego odbiorcę z zapisanej listy. Zgłoszenie dotyczy kwoty 6 400 zł."}, "clue": "Odbiorca kupił sprzęt dopiero po wezwaniu do zwrotu. W chwili wydawania środków wiedział już o pomyłce.", "sources": ["ev_09_1#313", "ev_09_2#1"], "interview": {"id": "participant", "speaker": "Kamil H.", "questions": [["Kiedy dostał pan wezwanie do zwrotu?", "Trzy dni po tym, jak na moje konto wpłynęło 6 400 zł."], ["Czy sprzęt został kupiony przed otrzymaniem wezwania?", "Kupiłem go już po otrzymaniu wezwania, za pieniądze z tego przelewu."]], "statement": "st_09_1"}},
+    "case_10": {"document": {"title": "Wydruk wpisu z rejestru lekarzy dentystów", "text": "Wpis dotyczy Anny B. i potwierdza jej uprawnienia zawodowe jako lekarza dentysty."}, "clue": "Recenzję powiązano z kontem osoby, która nigdy nie była pacjentem gabinetu. Kontrola sanitarna i rejestr pozwalają sprawdzić konkretne zarzuty z wpisu.", "sources": ["ev_10_1#1", "ev_10_2#0"], "interview": {"id": "participant", "speaker": "Anna B.", "questions": [["Co ustaliła kontrola w pani gabinecie?", "W protokole nie stwierdzono uchybień sanitarnych opisanych w recenzji."], ["Czy autor recenzji korzystał z pani usług?", "Robert N. nigdy nie był pacjentem mojego gabinetu."]]}},
+    "case_11": {"document": {"title": "Karta porównania przebiegów dojazdu", "text": "Wybrany przebieg biegnie pasem o szerokości 3,5 m wzdłuż zachodniej granicy. W porównaniu badanych tras oznaczono go jako najkrótszy i najmniej obciążający sąsiednią działkę."}, "clue": "Porównaj przebieg i wynagrodzenie. Pas zachodni ma szerokość 3,5 m i najmniej obciąża sąsiada. Wycena 8 500 zł dotyczy właśnie tego przebiegu.", "sources": ["ev_11_1#2", "ev_11_2#0"], "interview": {"id": "participant", "speaker": "Geodeta", "questions": [["Jaką szerokość ma pas wyrysowany na mapie?", "Ma 3,5 m i biegnie wzdłuż zachodniej granicy."], ["Dlaczego wskazał pan ten przebieg?", "Spośród badanych dróg ta była najkrótsza i najmniej uciążliwa dla sąsiada."]]}},
+    "case_12": {"document": {"title": "Pismo wykonawcy dotyczące naprawy", "text": "W odpowiedzi na doręczone wezwanie wykonawca odmawia usunięcia zgłoszonych wad zabudowy kuchennej."}, "clue": "Niesprawne szuflady i niezabezpieczony blat utrudniały normalne używanie kuchni. Odstąpienie nastąpiło po wezwaniu do naprawy i odmowie stolarza.", "sources": ["ev_12_1#3", "ev_12_2#1"], "interview": {"id": "participant", "speaker": "Joanna C.", "questions": [["Co utrudniało używanie kuchni?", "Szuflady się blokowały, fronty były krzywe, a łączenie blatów przepuszczało wodę."], ["Kiedy złożyła pani oświadczenie o odstąpieniu?", "Najpierw wyznaczyłam 14 dni na naprawę. Oświadczenie złożyłam po odmowie wykonawcy."]]}},
+    "case_13": {"document": {"title": "Potwierdzenie wpływu pozwu funduszu", "text": "Pozew funduszu dotyczący rachunku telefonicznego na 1 450 zł wpłynął w listopadzie 2024 r."}, "clue": "Zestaw termin płatności w maju 2017 r. z wpływem pozwu w listopadzie 2024 r. Akta nie wykazują wcześniejszego pozwu ani uznania długu przez konsumenta.", "sources": ["ev_13_1#4", "ev_13_2#1"], "interview": {"id": "participant", "speaker": "Przedstawiciel funduszu Omega", "questions": [["Jaki termin zapłaty widnieje na rachunku?", "15 maja 2017 r. Kwota wynosi 1 450 zł."], ["Czy fundusz przedstawił wcześniejszy pozew albo uznanie długu?", "W dokumentacji, którą przedstawiliśmy, nie ma takiego dokumentu. Nasz pozew wpłynął w listopadzie 2024 r."]]}, "missing": {"title": "Potwierdzenie uznania długu przez konsumenta", "reply": "Fundusz nie przedstawił dokumentu uznania długu przez Marka K."}, "interestSource": "ev_13_1#4"},
+    "case_14": {"document": {"title": "Karta pomiaru warstwy ocieplenia", "text": "Ściana nośna stoi w granicy. Zmierzona warstwa izolacji wystaje o 0,15 m na działkę Zofii R."}, "clue": "Sam pomiar 15 cm nie wyjaśnia wyniku. Właścicielka obserwowała roboty i wystąpiła z żądaniem pół roku później, a oględziny nie wykazały istotnych szkód.", "sources": ["ev_14_1#1", "ev_14_2#3"], "interview": {"id": "participant", "speaker": "Zofia R.", "questions": [["Czy widziała pani ocieplanie garażu?", "Tak, obserwowałam roboty, które trwały trzy tygodnie."], ["Kiedy zażądała pani usunięcia izolacji?", "Pół roku po zakończeniu prac."]], "statement": "st_14_1"}},
+    "case_15": {"document": {"title": "Faktura szklarza z wyszczególnieniem montażu", "text": "Wymiana rozbitej witryny księgarni: szyba 2 000 zł, montaż 800 zł. Suma obu pozycji wynosi 2 800 zł."}, "clue": "Roszczenie skierowano przeciwko rodzicom jedenastolatka. Ocenie podlega ich nadzór podczas długiej gry przy witrynach. Szyba i montaż kosztowały razem 2 800 zł.", "sources": ["ev_15_2#1", "ev_15_2#2"], "interview": {"id": "participant", "speaker": "Przedstawiciel księgarni Sowa", "questions": [["Jak długo chłopiec grał przy witrynach według nagrania?", "Na nagraniu gra przy witrynach ponad godzinę."], ["Ile kosztowała sama szyba, a ile montaż?", "Szyba kosztowała 2 000 zł. Za montaż doliczono 800 zł."]]}},
+    "case_16": {"document": {"title": "Karta rozliczenia cyklu zajęć", "text": "Zaplanowano i potwierdzono 12 lekcji matematyki. Uzgodniona cena za cykl zajęć wynosi 1 200 zł."}, "clue": "Podpisy potwierdzają wszystkie 12 lekcji. Umówione 1 200 zł należało się za przeprowadzenie zajęć, bez warunku uzyskania określonej oceny.", "sources": ["ev_16_1#1", "ev_16_2#2"], "interview": {"id": "participant", "speaker": "Teresa W.", "questions": [["W jaki sposób potwierdzali państwo odbycie lekcji?", "Po każdej lekcji składano podpis w harmonogramie. Podpisy są przy wszystkich dwunastu zajęciach."], ["Od czego zależało wynagrodzenie?", "Od przeprowadzenia uzgodnionych lekcji. Nie umawialiśmy się na konkretną ocenę z egzaminu."]]}},
+    "case_17": {"document": {"title": "Szczegóły operacji na rachunku odbiorcy", "text": "Na rachunku Damiana G. zaksięgowano 4 500 zł od Łukasza B. W tytule nadawca wskazał pożyczkę i zwrot do 30 września."}, "clue": "Tytuł przelewu i wiadomość odbiorcy opisują tę samą pożyczkę. Kwota 4 500 zł miała wrócić pod koniec września.", "sources": ["ev_17_1#2", "ev_17_2#0"], "missing": {"title": "Potwierdzenie zwrotu pożyczki", "reply": "Damian G. nie przedstawił potwierdzenia spłaty. W aktach pozostaje wiadomość, w której zapowiada przyszły zwrot."}},
+    "case_18": {"document": {"title": "Opis kadru kamery podczas oględzin", "text": "W udokumentowanym położeniu w kadrze znajdują się taras i okna parteru domu Moniki K. Posesja właściciela kamery znajduje się poza tym kadrem."}, "clue": "Sprawdź oba obszary widoczne w kadrze, taras i okna. Skuteczna zmiana kierunku lub ustawienie maski może chronić oba miejsca.", "sources": ["ev_18_1#1", "ev_18_2#1"], "interview": {"id": "participant", "speaker": "Monika K.", "questions": [["Co na pani posesji obejmował udokumentowany kadr?", "Taras i okna parteru mojego domu."], ["Jakie rozwiązania zaproponowała pani sąsiadowi?", "Zmianę kierunku kamery lub ustawienie strefy prywatności. Odmówił obu."]]}},
+    "case_19": {"document": {"title": "Oświadczenie darczyńczyni z potwierdzeniem doręczenia", "text": "Zofia M. odwołuje darowiznę mieszkania na rzecz wnuka. Doręczenie oświadczenia nastąpiło w ciągu miesiąca od interwencji."}, "clue": "Zestaw interwencję po wymianie zamków z doręczeniem pisemnego odwołania. W modelu skutkiem jest obowiązek zwrotnego przeniesienia własności.", "sources": ["ev_19_2#1", "ev_19_2#313"], "interview": {"id": "participant", "speaker": "Zofia M.", "questions": [["Co się stało, kiedy próbowała pani wrócić do mieszkania?", "Po wymianie zamków nie mogłam wejść. Moje walizki stały na klatce schodowej."], ["Jak zawiadomiła pani wnuka o odwołaniu darowizny?", "Przekazałam mu pisemne oświadczenie. Otrzymał je w ciągu miesiąca od zdarzenia."]]}},
+    "case_20": {"document": {"title": "Karta przyjęcia roweru do przechowalni", "text": "Hotel przyjął na przechowanie rower elektryczny Michała J. Gościowi wydano klucz do przechowalni sprzętu sportowego."}, "clue": "Recepcjonista potwierdził przyjęcie roweru i wydanie klucza. Rower wart 7 200 zł zniknął z hotelowej przechowalni, a gość od razu zgłosił stratę.", "sources": ["ev_20_1#1", "ev_20_2#1"], "interview": {"id": "participant", "speaker": "Recepcjonista hotelu", "questions": [["Gdzie gość miał pozostawić rower?", "W hotelowej przechowalni sprzętu. Wydałem mu do niej klucz."], ["Kiedy gość zgłosił brak roweru?", "Zgłosił go niezwłocznie po zauważeniu braku."]]}},
+    "case_21": {"document": {"title": "Karta badania uszkodzonego przewodu", "text": "W próbce przewodu przy pralce stwierdzono wadę materiału. Oględziny zewnętrzne przed pęknięciem nie ujawniały tej wady."}, "clue": "Protokół lokalizuje wyciek, a ekspertyza wyjaśnia jego przyczynę. Ukrytej wady przewodu nie można było dostrzec podczas zwykłych oględzin.", "sources": ["ev_21_2#0", "ev_21_2#1"], "interview": {"id": "participant", "speaker": "Rzeczoznawca badający przewód", "questions": [["Gdzie znajdowała się wada przewodu?", "W materiale elastycznego przewodu przy pralce. Piony budynku były szczelne."], ["Czy przed pęknięciem można ją było dostrzec z zewnątrz?", "Nie była widoczna przy zwykłych oględzinach. Nie znalazłem śladów wcześniejszego uszkodzenia mechanicznego."]]}},
+    "case_22": {"document": {"title": "Zgłoszenie warunków pobytu do organizatora", "text": "W pierwszym dniu pobytu zgłoszono zamknięcie basenów i hałas robót. Zgłoszenie nie doprowadziło do zmiany pokoju."}, "clue": "Zdjęcia i nagrania z kolejnych dni pozwalają porównać obiecane warunki z rzeczywistym pobytem. Zgłoszenie uciążliwości nie przyniosło zmiany pokoju.", "sources": ["ev_22_1#1", "ev_22_2#1"], "interview": {"id": "participant", "speaker": "Przedstawiciel rodziny Zielińskich", "questions": [["Z których basenów mogli państwo korzystać?", "Żaden z trzech nie był czynny. Mamy zdjęcia z kolejnych dni."], ["Co zrobiono po państwa zgłoszeniu?", "Zgłosiliśmy problem pierwszego dnia, ale nie zmieniono nam pokoju."]]}},
+    "case_23": {"document": {"title": "Karta przekazania znalezionej torby", "text": "Przy zgłoszeniu obsłudze znalazca zastrzegł znaleźne. Przy wydaniu właściciel pokwitował pełną zawartość, w tym 25 000 zł."}, "clue": "Znaleźne zastrzeżono przed wydaniem torby. Właściciel otrzymał całe 25 000 zł, a jedna dziesiąta tej kwoty to 2 500 zł.", "sources": ["ev_23_1#2", "ev_23_2#0"], "interview": {"id": "participant", "speaker": "Artur S.", "questions": [["Komu zgłosił pan znalezienie torby?", "Obsłudze pociągu, w którym ją znalazłem."], ["Kiedy zastrzegł pan znaleźne?", "Zanim torbę wydano właścicielowi. Odebrał ją następnego dnia."]]}},
+    "case_24": {"document": {"title": "Zestawienie udziałów w darowanym domu", "text": "Wartość całego domu wynosiła 360 000 zł. Udział każdego z rodziców wynosił połowę, czyli 180 000 zł."}, "clue": "Każdy rodzic darował udział wart 180 000 zł. Rozliczenie zachowku daje po 45 000 zł po każdym z nich, czyli 90 000 zł łącznie.", "sources": ["ev_24_1#1", "ev_24_2#1"], "interview": {"id": "participant", "speaker": "Agnieszka L.", "questions": [["Jaki udział w domu przekazało każde z rodziców?", "Każde przekazało bratu swoją połowę. Cały dom był wart 360 000 zł."], ["Co otrzymała pani od rodziców na poczet swojego udziału?", "Nie otrzymałam darowizn. Po rodzicach nie zostały inne aktywa ani długi."]]}},
+    "case_25": {"document": {"title": "Wezwanie do wydania lokalu", "text": "Janusz R. wzywa Patryka W. do wydania mieszkania po zakończeniu najmu 31 maja. Datą wezwania jest 1 czerwca."}, "clue": "Zajmowanie lokalu trwało jeszcze trzy miesiące po zakończeniu umowy. Trzy miesiące według stawki 2 200 zł dają 6 600 zł.", "sources": ["ev_25_1#313", "ev_25_2#0"], "interview": {"id": "participant", "speaker": "Janusz R.", "questions": [["Kiedy upomniał się pan o wydanie mieszkania?", "1 czerwca, dzień po zakończeniu umowy."], ["Jak długo mieszkanie było zajmowane po tej dacie?", "Jeszcze trzy miesiące. W tym okresie nie otrzymałem żadnej wpłaty."]]}},
+    "case_26": {"document": {"title": "Wydruk oznaczenia reklamy salonu", "text": "Publikacja ze zdjęciem klientki oznaczona jest jako post sponsorowany. Twarz klientki pozostaje widoczna."}, "clue": "Twarz klientki była rozpoznawalna w płatnej reklamie. Przy ocenie żądań uwzględnij brak zgody oraz czas, przez jaki salon utrzymywał publikację po wezwaniu.", "sources": ["ev_26_1#2", "ev_26_2#1"], "interview": {"id": "participant", "speaker": "Karolina D.", "questions": [["W jakiej postaci ukazało się pani zdjęcie?", "W sponsorowanej reklamie salonu. Na zdjęciu wyraźnie widać moją twarz."], ["Co stało się po wezwaniu do usunięcia zdjęcia?", "Salon zwlekał z usunięciem przez dwa miesiące."]]}, "missing": {"title": "Zgoda klientki na wykorzystanie zdjęcia w reklamie", "reply": "Salon nie przedstawił zgody Karoliny D. na rozpowszechnienie jej wizerunku w tej reklamie."}},
+    "case_27": {"document": {"title": "Oświadczenie nabywców o obniżeniu ceny", "text": "Po bezskutecznym wezwaniu dewelopera do usunięcia wady Paweł i Marta N. obniżają cenę lokalu o 18 000 zł."}, "clue": "Między ujawnieniem wady a jej powstaniem jest różnica. Ekspertyza umiejscawia przyczynę już przy wydaniu lokalu, a wycena potwierdza obniżkę o 18 000 zł.", "sources": ["ev_27_1#2", "ev_27_2#313"], "interview": {"id": "participant", "speaker": "Marta N.", "questions": [["Jakiej zmiany ceny zażądali państwo od dewelopera?", "Po bezskutecznym wezwaniu do naprawy złożyliśmy oświadczenie o obniżeniu ceny o 18 000 zł."], ["Czego dotyczyła ekspertyza dotycząca mieszkania?", "Wentylacji i mostka termicznego. Opinia wskazuje, że wada konstrukcji istniała już przy odbiorze."]]}},
+    "case_28": {"document": {"title": "Podpisane oświadczenie sprzedawcy", "text": "Sklep powołuje się na pomyłkę przy wpisaniu ceny laptopa. Podpisane oświadczenie zostało doręczone kupującemu."}, "clue": "Cena 39 zł odbiegała od porównywalnych ofert za 3 899–4 100 zł. Sprawdź też, czy i w jakiej formie kupujący otrzymał oświadczenie sklepu.", "sources": ["ev_28_1#2", "ev_28_2#313"], "interview": {"id": "participant", "speaker": "Szymon K.", "questions": [["Jak oznaczono cenę laptopa przy zamówieniu?", "Widniała cena 39 zł. Przy ofercie nie było oznaczenia promocji."], ["W jakiej formie dotarło do pana stanowisko sklepu?", "Otrzymałem wiadomość o pomyłce, a także podpisane pisemne oświadczenie."]], "statement": "st_28_1"}},
+    "case_29": {"document": {"title": "Wykaz majątku w aktach egzekucyjnych", "text": "Darowana działka była jedyną nieruchomością dłużnika. Po jej przeniesieniu egzekucję umorzono z powodu braku majątku."}, "clue": "Darowizna była nieodpłatna i objęła jedyną nieruchomość dłużnika. Skutki dla wierzyciela widać w postanowieniu o bezskutecznej egzekucji.", "sources": ["ev_29_1#0", "ev_29_2#1"], "interview": {"id": "participant", "speaker": "Marek O.", "questions": [["Ile zapłacił pan za działkę?", "Nic. Dostałem ją w darowiźnie od szwagra."], ["Co opisano w akcie jako przedmiot darowizny?", "Nieruchomość mojego szwagra. To tę samą działkę wskazano w aktach egzekucji."]], "statement": "st_29_1"}},
+    "case_30": {"document": {"title": "Spis przedmiotów z metalowej puszki", "text": "Spis obejmuje 15 monet z lat dwudziestych XX wieku. W dokumentacji numizmatycznej opisano je jako pospolite okazy."}, "clue": "Właściciel domu był zarazem znalazcą. Nie udało się ustalić poprzedniego właściciela, a opinia wykluczyła zabytkowy i archiwalny charakter monet.", "sources": ["ev_30_1#2", "ev_30_2#1"], "interview": {"id": "participant", "speaker": "Wojciech S.", "questions": [["W którym miejscu znalazł pan monety?", "W metalowej puszce ukrytej w ścianie działowej mojego domu."], ["Co dokładnie zawierała puszka?", "Piętnaście monet. W toku ustaleń nie udało się wskazać ich poprzedniego właściciela."]]}},
+    "case_31": {"document": {"title": "Zestawienie rachunków kliniki weterynaryjnej", "text": "Rachunki za konieczne leczenie dysplazji obu stawów biodrowych wynoszą razem 2 500 zł. Zestawienie dotyczy wydatków na leczenie."}, "clue": "Obniżka ceny wynika z różnicy wartości psa, czyli 2 000 zł. Odrębną kwotę 2 500 zł dokumentują rachunki z kliniki.", "sources": ["ev_31_2#3", "ev_31_2#313"], "interview": {"id": "participant", "speaker": "Natalia K.", "questions": [["Co obejmują rachunki z kliniki?", "Konieczne leczenie psa. Rachunki opiewają łącznie na 2 500 zł."], ["Z czego wynika druga część żądania?", "Cena psa wyniosła 5 000 zł. Według wyceny z dysplazją był wart 3 000 zł. Obniżyłam cenę o różnicę."]]}},
+    "case_32": {"document": {"title": "Zestawienie wzrostu wartości po remoncie", "text": "Według wyceny po wykonaniu prac w mieszkaniu Karoliny W. utrzymuje się wzrost wartości o 28 000 zł."}, "clue": "Uzgodnionym celem było wspólne zamieszkanie po ślubie. Gdy do niego nie doszło, znaczenie miał nadal istniejący wzrost wartości mieszkania wyceniony na 28 000 zł.", "sources": ["ev_32_2#0", "ev_32_2#313"], "interview": {"id": "participant", "speaker": "Michał P.", "questions": [["Dla kogo remontowali państwo mieszkanie?", "Mieliśmy w nim wspólnie zamieszkać po ślubie. Mieszkanie należało do Karoliny."], ["Z czyich pieniędzy opłacono ekipę i materiały?", "Z moich oszczędności. Za płytki, armaturę i robociznę zapłaciłem łącznie 28 000 zł."]]}},
+    "case_33": {"document": {"title": "Karta przebiegu leczenia oparzeń", "text": "Po poparzeniu wrzątkiem leczenie trwało kilka tygodni. Odnotowano ból i pozostające blizny. Rachunki za leczenie wynoszą 2 000 zł."}, "clue": "Ekspertyza dotyczy odporności podstawy przy zwykłym gotowaniu. Przy kwocie rozróżnij udokumentowane wydatki 2 000 zł od krzywdy związanej z oparzeniami i bliznami.", "sources": ["ev_33_1#0", "ev_33_2#2"], "interview": {"id": "participant", "speaker": "Ewa L.", "questions": [["W którym momencie pękł czajnik?", "Już podczas pierwszego gotowania wody. Pękła podstawa i poparzył mnie wrzątek."], ["Czego dotyczą przedłożone rachunki?", "Leczenia oparzeń. Wydałam 2 000 zł. Po leczeniu pozostały blizny."]]}},
+    "case_34": {"document": {"title": "Wycena naprawy obiektywu z bagażu", "text": "Koszt naprawy obiektywu przewożonego w walizce wynosi 3 000 zł. Osobno wyceniono uszkodzenie samej walizki na 400 zł."}, "clue": "Kwit potwierdza powierzenie walizki załodze. Pozycje rozliczenia to 400 zł za walizkę i 3 000 zł za naprawę obiektywu uszkodzonego pod skrzyniami.", "sources": ["ev_34_1#3", "ev_34_2#2"], "interview": {"id": "participant", "speaker": "Tomasz G.", "questions": [["Komu oddał pan walizkę przed podróżą?", "Kierowcy przewoźnika. Dostałem kwit bagażowy nr 0472."], ["Jak rozkłada się zgłoszona kwota szkody?", "400 zł za uszkodzenie walizki i 3 000 zł za naprawę obiektywu."]]}},
+    "case_35": {"document": {"title": "Potwierdzenie zapłaty za dach", "text": "Płatnikiem całego wynagrodzenia wykonawcy był Krzysztof R. Rozliczona faktura za więźbę i pokrycie opiewa na 30 000 zł."}, "clue": "Powód sam opłacił pilny remont za 30 000 zł. Ponieważ udział brata wynosi połowę, jego udział w tym wydatku to 15 000 zł.", "sources": ["ev_35_1#2", "ev_35_2#5"], "interview": {"id": "participant", "speaker": "Krzysztof R.", "questions": [["Dlaczego remontu dachu nie można było odłożyć?", "Dach groził zalaniem stropów, a więźbie groziło zawalenie."], ["Kto zapłacił wykonawcy?", "Zapłaciłem sam 30 000 zł. Wcześniej wezwałem brata do udziału w wydatkach."]]}},
+    "case_36": {"document": {"title": "Karta porównania numerów ramy", "text": "Porównano oznaczenie ramy roweru u Piotra Z. z dowodem zakupu Andrzeja W. Numery są zgodne."}, "clue": "Numer ramy potwierdza tożsamość rzeczy. Między kradzieżą a sprawą upłynął tylko miesiąc, co ma znaczenie przy ocenie późniejszego zakupu na giełdzie.", "sources": ["ev_36_1#0", "ev_36_2#1"], "interview": {"id": "participant", "speaker": "Andrzej W.", "questions": [["Po czym rozpoznał pan swój rower?", "Numer ramy zgadza się z numerem na moim dowodzie zakupu."], ["Ile czasu minęło od kradzieży do wniesienia sprawy?", "Miesiąc. Po kradzieży zgłosiłem ją policji."]]}},
+    "case_37": {"document": {"title": "Pismo ubezpieczyciela o wartości szkody i krzywdy", "text": "W postępowaniu likwidacyjnym ubezpieczyciel przyjął łączną wartość 20 000 zł przed uwzględnieniem przyczynienia się poszkodowanego."}, "clue": "Przyjęta szkoda i krzywda to 20 000 zł przed rozliczeniem przyczynienia. W modelu porównywalny udział obu uczestników daje 10 000 zł po redukcji o połowę.", "sources": ["ev_37_1#313", "ev_37_2#1"], "interview": {"id": "participant", "speaker": "Kamil S.", "questions": [["W jaki sposób znalazł się pan na przejściu?", "Wjechałem na rowerze po zmroku. Przednie światło nie było włączone."], ["Czy ubezpieczyciel zakwestionował wyjściową kwotę szkody i krzywdy?", "W piśmie potwierdził łączną wartość 20 000 zł. Spór dotyczy wpływu mojego zachowania na rozliczenie."]]}},
+    "case_38": {"document": {"title": "Zestawienie terminu i wyniku odbioru", "text": "Roboty odebrano cztery dni po terminie. W protokole odbioru nie wpisano żadnych usterek ani zastrzeżeń do wykonania łazienki."}, "clue": "Porównaj karę 16 000 zł z ceną robót 20 000 zł. Dla oceny jej zmniejszenia liczą się także cztery dni opóźnienia, odbiór bez usterek i brak wymiernej szkody.", "sources": ["ev_38_1#1", "ev_38_2#0"], "interview": {"id": "participant", "speaker": "Anna W.", "questions": [["W jakim stanie odebrała pani łazienkę?", "Bez usterek. Odbiór nastąpił cztery dni po terminie."], ["Jaki skutek finansowy miało opóźnienie?", "Nie poniosłam wymiernej szkody majątkowej. Powołuję się na karę zapisaną w umowie."]]}},
+    "case_39": {"document": {"title": "Odpis listu z przeprosinami", "text": "Marek T. przeprasza Jerzego K. za określenie użyte na zebraniu wspólnoty. List wysłano dwa dni po zebraniu."}, "clue": "W aktach odnotowano jedną obraźliwą wypowiedź i przeprosiny dwa dni później. Oba fakty wpływają na ocenę rozmiaru krzywdy.", "sources": ["ev_39_1#1", "ev_39_2#0"], "interview": {"id": "participant", "speaker": "Marek T.", "questions": [["Ile takich wystąpień odnotowano na zebraniu?", "Jedno. Podczas dyskusji o ogrzewaniu nazwałem sąsiada krętaczem."], ["Kiedy i jak przeprosił pan sąsiada?", "Dwa dni po zebraniu wysłałem mu list z przeprosinami."]], "statement": "st_39_1"}},
+    "case_40": {"document": {"title": "Zestawienie oznaczeń obu spraw", "text": "W obu sprawach wskazano Trans-Pol i Mega-Mark oraz fakturę FV/44/2022 na 8 000 zł za transport. Pierwszą sprawę prawomocnie zakończono."}, "clue": "Oba pozwy dotyczą tych samych stron i tej samej faktury. Wcześniejszy prawomocny wyrok zamyka drogę do ponownego rozpoznania tego żądania.", "sources": ["ev_40_1#0", "ev_40_1#1"], "interview": {"id": "participant", "speaker": "Przedstawiciel hurtowni Mega-Mark", "questions": [["Co było przedmiotem wcześniejszego procesu?", "Zapłata za transport z faktury FV/44/2022, między tą samą firmą przewozową a naszą hurtownią."], ["Jakiej faktury dotyczy obecny pozew?", "Tej samej, na 8 000 zł. W poprzedniej sprawie zapadł już prawomocny wyrok."]]}},
+    "case_41": {"document": {"title": "Specyfikacja ozdobnych przęseł", "text": "W cenie ogrodzenia 12 000 zł wydzielono 5 000 zł za ozdobne przęsła. Materiały podstawowe wraz z montażem wyniosły 7 000 zł."}, "clue": "Faktura potwierdza cenę nowego ogrodzenia. Sąsiedzi wcześniej nie umówili się na podział kosztu, a późniejsza oferta 3 500 zł dotyczyła wyłącznie ugody.", "sources": ["ev_41_2#313", "ev_41_2#1"], "interview": {"id": "participant", "speaker": "Marek L.", "questions": [["Jak ustalili panowie podział ceny przed budową?", "Nie zawieraliśmy umowy o budowie ani o podziale kosztów."], ["W jakich okolicznościach zaproponował pan 3 500 zł?", "Tylko w ramach ugody z sąsiadem."]], "statement": "st_41_1"}, "missing": {"title": "Umowa sąsiadów o podziale kosztów budowy", "reply": "Strony nie przedstawiły takiej umowy. Wspólnie wskazały, że przed budową nie uzgodniły podziału wydatków."}},
+    "case_42": {"document": {"title": "Oświadczenie inwestorki o obniżeniu ceny", "text": "Katarzyna B. wskazuje niedokończone prace wykończeniowe i obniża cenę tarasu o 3 000 zł. Oświadczenie doręczono wykonawcy."}, "clue": "Pozostałe wynagrodzenie wynosiło 10 000 zł. Po obniżeniu ceny o 3 000 zł za brakujące prace wykończeniowe do zapłaty pozostaje 7 000 zł.", "sources": ["ev_42_1#3", "ev_42_2#313"], "interview": {"id": "participant", "speaker": "Katarzyna B.", "questions": [["Jakich prac wykonawca nie dokończył?", "Nie pomalował balustrady i nie ukończył montażu listew. Konstrukcja nośna jest wykonana prawidłowo."], ["O jaką kwotę obniżyła pani cenę?", "O 3 000 zł. Przed obniżeniem do zapłaty pozostawało 10 000 zł."]]}},
+    "case_43": {"document": {"title": "Pokwitowanie zwrotu pierwotnej wpłaty", "text": "Kupujący otrzymał od sprzedającego 15 000 zł po odstąpieniu. Wcześniejsza wpłata zadatku również wynosiła 15 000 zł."}, "clue": "Podwójny zadatek wynosi 30 000 zł. Sprzedający oddał już 15 000 zł, więc przy rozliczeniu pozostaje drugie 15 000 zł.", "sources": ["ev_43_1#0", "ev_43_2#1"], "interview": {"id": "participant", "speaker": "Marcin K.", "questions": [["Ile sprzedający już panu oddał?", "Oddał mi 15 000 zł, czyli tyle, ile początkowo wpłaciłem."], ["Co skłoniło pana do odstąpienia od umowy?", "Sprzedający przed upływem naszego terminu sprzedał tę działkę komu innemu."]]}},
+    "case_44": {"document": {"title": "Harmonogram zbiórki przy wiacie", "text": "Na dzień wyniesienia roweru przewidziano odbiór odpadów wielkogabarytowych spod wiaty osiedlowej."}, "clue": "Dla oceny zamiaru właściciela liczą się łącznie stan roweru, miejsce jego wystawienia i termin zbiórki odpadów. Rachunki pozwanego dotyczą dopiero późniejszej naprawy.", "sources": ["ev_44_1#0", "ev_44_1#1"], "interview": {"id": "participant", "speaker": "Dozorca osiedla", "questions": [["Kto ustawił rower pod wiatą?", "Zrobił to sam Dawid P. Rower był uszkodzony i nie miał kół."], ["Co zaplanowano tego dnia na osiedlu?", "Zbiórkę odpadów wielkogabarytowych."]]}},
+    "case_45": {"document": {"title": "Karta oględzin zatartego urządzenia", "text": "Zatarciu uległa wiertarka przeznaczona do wiercenia otworów. W dokumentacji ekspertyzy odnotowano wielogodzinne kucie zbrojonego betonu."}, "clue": "Wiadomość określała użycie wiertarki do powieszenia szafek w domu. Ekspertyza łączy zatarcie z wielogodzinnym kuciem betonu na cudzej budowie.", "sources": ["ev_45_2#0", "ev_45_1#1"], "interview": {"id": "participant", "speaker": "Robert S.", "questions": [["Do czego zgodził się pan udostępnić wiertarkę?", "Do powieszenia szafek w domu Łukasza, w sobotę."], ["Czy zgoda obejmowała użycie na cudzej budowie?", "Nie. W wiadomości wyraźnie napisałem, po co i komu pożyczam sprzęt."]]}},
+    "case_46": {"document": {"title": "Karta zgłoszenia awarii modułu", "text": "Zgłoszenie dotyczy modułu sterującego po trzynastu miesiącach od zakupu. W karcie gwarancyjnej jako świadczenie gwaranta wpisano naprawę urządzenia."}, "clue": "Sprawdź, czego klientka żąda od gwaranta. Karta gwarancyjna przewiduje naprawę. Odmowa przyjęcia pralki bez kartonu nie uzasadnia w tym kazusie zasądzenia jej ceny od gwaranta.", "sources": ["ev_46_1#2", "ev_46_2#0"], "interview": {"id": "participant", "speaker": "Joanna T.", "questions": [["Po jakim czasie zepsuła się pralka?", "Po trzynastu miesiącach. Awarii uległ moduł sterujący."], ["Czego serwis zażądał przy przekazaniu sprzętu?", "Oryginalnego kartonu i zabezpieczeń styropianowych. Bez nich odmówił przyjęcia pralki do naprawy."]]}},
+    "case_47": {"document": {"title": "Karta oględzin zamkniętego przejazdu", "text": "Na bramie widoczne są spawy. Ślady kół prowadzą do zamkniętego wjazdu."}, "clue": "Ślady kół i zeznania dokumentują korzystanie z przejazdu przed zaspawaniem bramy. Pozew wniesiono trzy tygodnie po zamknięciu przejazdu.", "sources": ["ev_47_1#0", "ev_47_2#0"], "interview": {"id": "participant", "speaker": "Marian W.", "questions": [["Czy korzystał pan z przejazdu przed zaspawaniem bramy?", "Tak, jeździłem tamtędy przez lata. Ślady kół dochodzą do bramy."], ["Kiedy wniósł pan pozew?", "Trzy tygodnie po zaspawaniu bramy."]]}},
+    "case_48": {"document": {"title": "Karta realizacji zamówienia ekspresu", "text": "Wartość zamówienia: 14 000 zł. W rubrykach wydania urządzenia i otrzymania ceny nie odnotowano realizacji."}, "clue": "Pracownik podpisał zamówienie w imieniu kawiarni. Właściciel odmówił potwierdzenia, a ekspresu nie wydano. W aktach nie ma podstawy do obciążenia pracownika ceną.", "sources": ["ev_48_1#1", "ev_48_2#313"], "interview": {"id": "participant", "speaker": "Właściciel kawiarni", "questions": [["Czy Kacper D. mógł zamówić ekspres w pana imieniu?", "Nie udzieliłem mu pełnomocnictwa do takiego zakupu."], ["Jak odpowiedział pan po przedstawieniu zamówienia?", "Odmówiłem potwierdzenia umowy. Maszyna nie została wydana i nie wpłacono ceny."]]}, "missing": {"title": "Pełnomocnictwo do zakupu ekspresu", "reply": "Właściciel kawiarni wyjaśnił, że nie udzielił pracownikowi takiego umocowania."}},
+    "case_49": {"document": {"title": "Kalkulacja naprawy samochodu po wjechaniu w wyrwę", "text": "Dwie opony: 1 000 zł. Dwie felgi: 1 800 zł. Wahacz z robocizną: 1 100 zł. Razem: 3 900 zł."}, "clue": "Wyrwę zgłoszono trzy tygodnie wcześniej. Zabrakło interwencji i ostrzeżenia, a rozliczenie dwóch opon, felg i wahacza daje 3 900 zł.", "sources": ["ev_49_1#2", "ev_49_2#0"], "interview": {"id": "participant", "speaker": "Krzysztof M.", "questions": [["Jak wyglądała wyrwa w chwili zdarzenia?", "Woda wypełniała ubytek zajmujący połowę pasa. Nie było znaku ostrzegawczego."], ["Które elementy samochodu wymagały naprawy?", "Dwie opony, dwie felgi i wahacz. Warsztat wyliczył łącznie 3 900 zł."]]}},
+    "case_50": {"document": {"title": "Potwierdzenie przyjęcia przesyłki zwrotnej", "text": "Sklep Kawa-Dom przyjął ekspres od Moniki S. Przy odbiorze stwierdzono, że urządzenie jest czyste i nieuszkodzone."}, "clue": "Oświadczenie złożono pięć dni po dostawie. Sprzedawca potwierdził czysty, nieuszkodzony ekspres mimo próby działania z jedną szklanką wody.", "sources": ["ev_50_1#1", "ev_50_2#1"], "interview": {"id": "participant", "speaker": "Monika S.", "questions": [["Jak sprawdziła pani ekspres po rozpakowaniu?", "Przepuściłam przez niego jedną szklankę czystej wody."], ["Kiedy złożyła pani oświadczenie i w jakim stanie zwróciła sprzęt?", "Odstąpiłam pięć dni po dostawie. Sprzedawca przyjął ekspres czysty i bez uszkodzeń."]]}},
+    "case_51": {"document": {"title": "Karta oględzin pisma Stanisława W.", "text": "Treść rozrządzenia i data powstały na drukarce. Jedynym odręcznym elementem dokumentu jest podpis Stanisława W."}, "clue": "Odręczny był wyłącznie podpis pod wydrukiem. W modelu sprawy dziedziczy z ustawy Magdalena W., jedyne dziecko zmarłego wdowca.", "sources": ["ev_51_1#3", "ev_51_2#1"], "interview": {"id": "participant", "speaker": "Magdalena W.", "questions": [["Którą część dokumentu ojciec napisał ręcznie?", "Tylko podpis. Treść rozrządzenia i datę wydrukowano."], ["Kto należał do najbliższej rodziny ojca w chwili śmierci?", "Ojciec był wdowcem, jestem jego jedynym dzieckiem. Nie ujawniono innego testamentu."]]}, "missing": {"title": "Inny testament Stanisława W.", "reply": "Uczestnicy nie przedstawili innego testamentu. Zapewnienie spadkowe i odpisy pozostają w aktach."}},
+    "case_52": {"document": {"title": "Wyrys pasa objętego wnioskiem", "text": "Na mapie zaznaczono 300 m² pasa użytkowanego przez Tadeusza K. W chronologii objęcia gruntu widnieje 2 stycznia 1990 r."}, "clue": "Ogrodzenie i samodzielna uprawa wyznaczają początek posiadania 2 stycznia 1990 r. Do złożenia wniosku w 2024 r. akta nie wskazują przerwy.", "sources": ["ev_52_1#0", "ev_52_2#2"], "interview": {"id": "participant", "speaker": "Tadeusz K.", "questions": [["Kiedy objął pan sporny pas gruntu?", "Ogrodziłem go 2 stycznia 1990 r."], ["Jak korzystał pan z tego pasa w kolejnych latach?", "Posadziłem drzewa owocowe i użytkowałem grunt samodzielnie aż do złożenia wniosku."]]}},
+    "case_53": {"document": {"title": "Rachunek końcowy warsztatu", "text": "Wymiana sprzęgła: 2 200 zł. Wymiana koła dwumasowego: 3 000 zł. Razem: 5 200 zł. Rachunek dokumentuje naliczone prace."}, "clue": "Zlecenie obejmowało sprzęgło za 2 200 zł. Rachunek za koło dwumasowe nie dokumentuje zgody klienta na rozszerzenie naprawy.", "sources": ["ev_53_1#313", "ev_53_2#1"], "missing": {"title": "Potwierdzenie zgody klienta na dodatkową wymianę", "reply": "Warsztat nie przedstawił potwierdzenia zgody Bartosza P. na wymianę koła dwumasowego za dodatkowe 3 000 zł."}},
+    "case_54": {"document": {"title": "Pismo dostawcy po wezwaniu sądu", "text": "Janusz D. podtrzymuje pozew przeciwko placówce nr 14 jako odrębnemu podmiotowi, mimo wskazania spółki prowadzącej sklep."}, "clue": "Po wezwaniu powód nadal pozywał samą placówkę. Odpis wskazuje, że podmiotem prowadzącym sklep była spółka. Model rozstrzyga tę przeszkodę procesową przed oceną faktury.", "sources": ["ev_54_1#1", "ev_54_2#1"], "interview": {"id": "participant", "speaker": "Janusz D.", "questions": [["Kogo wskazał pan w pozwie o zapłatę za warzywa?", "Sklep nr 14 przy ul. Lipowej."], ["Jak odpowiedział pan na pytanie o spółkę prowadzącą sklep?", "Podtrzymałem oznaczenie placówki nr 14 jako odrębnego pozwanego."]]}},
+    "case_55": {"document": {"title": "Wyciąg z umowy dotyczący odnowienia paneli", "text": "Umowa dotycząca mieszkania prywatnego obciąża wynajmującego kosztami odnowienia podłogi po zwykłym użytkowaniu. Oględziny nie wykazały uszkodzeń wymagających wymiany paneli."}, "clue": "Od kaucji 4 000 zł można w modelu odjąć udokumentowane 800 zł za szybę. Odnowienie zwyczajnie zużytych paneli umowa przypisuje wynajmującemu. Do zwrotu pozostaje 3 200 zł.", "sources": ["ev_55_1#0", "ev_55_2#1"], "interview": {"id": "participant", "speaker": "Piotr B.", "questions": [["Którą szkodę najemca potwierdził przy odbiorze?", "Przyznał, że zbił szybę w drzwiach. Zapłaciłem szklarzowi 800 zł."], ["Co wykazały oględziny paneli?", "Drobne ślady po rocznym użytkowaniu. Nie stwierdzono uszkodzeń wymagających wymiany."]], "statement": "st_55_1"}},
+    "case_56": {"document": {"title": "Szkic trawnika i miejsca zebrania orzechów", "text": "Miejsce zbioru oznaczono po stronie prywatnej działki Heleny S. Orzechy leżały na trawniku pod gałęziami drzewa sąsiada."}, "clue": "Orzechy opadły samoistnie na prywatny trawnik. Helena zebrała je z ziemi i nie zrywała owoców z drzewa sąsiada.", "sources": ["ev_56_1#1", "ev_56_1#2"], "interview": {"id": "participant", "speaker": "Helena S.", "questions": [["Skąd dokładnie zbierała pani orzechy?", "Z ziemi na moim prywatnym trawniku."], ["Czy zrywała je pani z gałęzi drzewa sąsiada?", "Nie. Zebrałam orzechy, które już same spadły."]]}},
+    "case_57": {"document": {"title": "Potwierdzenie opłacenia rehabilitacji", "text": "Za dwanaście wykonanych zabiegów po 200 zł Anna L. zapłaciła łącznie 2 400 zł. Zabiegi odbyły się od 3 do 24 marca 2025 r."}, "clue": "Ostrzeżenie o opadach i brak obsady dyżuru wyjaśniają stan chodnika. Dwanaście opłaconych zabiegów po 200 zł daje pełne żądanie 2 400 zł.", "sources": ["ev_57_1#1", "ev_57_2#0"], "interview": {"id": "participant", "speaker": "Anna L.", "questions": [["Jakie leczenie opłaciła pani po złamaniu?", "Dwanaście zabiegów rehabilitacyjnych po 200 zł każdy."], ["Do kiedy wyznaczyła pani spółce termin zapłaty?", "Do 31 października 2025 r. Wezwanie wpłynęło 15 października."]]}, "interestSource": "ev_57_2#2"},
+    "case_58": {"document": {"title": "Pisemne ustalenie o zwrocie ceny zabiegu", "text": "Salon i Natalia W. uzgodnili 13 sierpnia zakończenie zabiegu i zwrot 600 zł do 31 października. Kwota dotyczy ceny usługi."}, "clue": "Oddziel ustalony zwrot 600 zł za usługę i 1 200 zł kosztów leczenia od kwoty za ból oraz utrzymujące się skutki zabiegu.", "sources": ["ev_58_1#2", "ev_58_2#1"], "interview": {"id": "participant", "speaker": "Natalia W.", "questions": [["O czym poinformowała pani fryzjerkę przed rozjaśnianiem?", "Powiedziałam, że włosy były wcześniej farbowane. Nie wykonano próby na osobnym paśmie."], ["Co salon zobowiązał się pani zwrócić?", "600 zł ceny zabiegu. Osobno mam rachunki za leczenie uszkodzonej skóry na 1 200 zł."]]}, "interestSource": "ev_58_2#2"},
+    "case_59": {"document": {"title": "Wykaz materiału wideo przekazanego parze", "text": "Wśród przekazanych plików wideo znajduje się trzyminutowy klip. Wykaz nie obejmuje zamówionego filmu o długości co najmniej 45 minut."}, "clue": "Zdjęcia i film miały odrębne ceny. Po bezskutecznym dodatkowym terminie odstąpienie objęło film za 2 500 zł. Trzyminutowy klip nie odpowiada zamówieniu na co najmniej 45 minut.", "sources": ["ev_59_1#1", "ev_59_2#2"], "interview": {"id": "participant", "speaker": "Julia R.", "questions": [["Jaki film mieli państwo dostać, a co przekazano?", "Zamówiliśmy co najmniej 45 minut filmu. Dostaliśmy trzyminutowy klip i komplet zdjęć."], ["Co obejmowało oświadczenie o odstąpieniu?", "Tylko część dotyczącą filmu za 2 500 zł, po upływie dodatkowego terminu."]]}, "missing": {"title": "Porozumienie o zastąpieniu filmu krótkim klipem", "reply": "Studio nie przedstawiło dokumentu potwierdzającego zmianę ustalonej długości filmu."}, "interestSource": "ev_59_2#2"},
+    "case_60": {"document": {"title": "Zestawienie nocnych pomiarów przy sypialni", "text": "Punkt pomiarowy: okolica okna sypialni. Średni poziom przy włączonej pompie wyniósł 49 dB, a po wyłączeniu 29 dB."}, "clue": "Nocny pomiar 49 dB przy pracy pompy porównaj z 29 dB po jej wyłączeniu. Oceniając zakres nakazu, sprawdź też możliwości tłumienia hałasu opisane przez instalatora.", "sources": ["ev_60_1#0", "ev_60_2#1"], "interview": {"id": "participant", "speaker": "Osoba wykonująca pomiary hałasu", "questions": [["W którym miejscu wykonywano pomiary?", "Przy elewacji domu Doroty M., w rejonie okna sypialni, przez trzy noce."], ["Jak zmieniały się wyniki po wyłączeniu pompy?", "Przy pracującej pompie średni poziom wyniósł 49 dB, a po wyłączeniu 29 dB."]]}},
+    "case_61": {"document": {"title": "Komunikat lotniska o czasowym zamknięciu pasa", "text": "Operator lotniska poinformował o czasowym zamknięciu pasa z powodu awarii swojej odśnieżarki. Komunikat dotyczy warunków na lotnisku."}, "clue": "Zwrot ceny biletu i roszczenie o równowartość 250 euro to odrębne pozycje. Dokument o zamknięciu pasa nie wyjaśnia, jakie alternatywy rozważyła linia.", "sources": ["ev_61_1#1", "ev_61_2#1"], "interview": {"id": "participant", "speaker": "Tomasz Z.", "questions": [["Jaki powód odwołania podał przewoźnik?", "W dniu podróży dostałem wiadomość o zamknięciu pasa startowego."], ["Jaką należność już panu zwrócono?", "Cenę biletu. W tej sprawie domagam się osobno kwoty przyjętej przez strony jako równowartość 250 euro."]]}, "missing": {"title": "Zapis sprawdzenia alternatywnych lotów", "reply": "Przewoźnik nie przedstawił zapisu o sprawdzeniu późniejszego odlotu, innych połączeń ani innego lotniska."}},
+    "case_62": {"document": {"title": "Potwierdzenie zgłoszenia kwestionowanego przelewu", "text": "Zgłoszenie obejmuje przelew 8 600 zł z 15 października 2025 r. na rachunek nowego odbiorcy. Reklamację przyjęto w dniu transakcji."}, "clue": "Raport potwierdza uwierzytelnienie sesji. Brakuje zapisu wskazującego, że klient zaakceptował przelew 8 600 zł do tego konkretnego odbiorcy.", "sources": ["ev_62_1#0", "ev_62_2#1"], "interview": {"id": "participant", "speaker": "Michał D.", "questions": [["Kiedy zgłosił pan kwestionowaną operację?", "Tego samego dnia, gdy z mojego rachunku przelano 8 600 zł nowemu odbiorcy."], ["Co bank wskazał w odpowiedzi na reklamację?", "Powołał się na poprawne uwierzytelnienie sesji. Zakwestionowałem zatwierdzenie tej kwoty i tego odbiorcy."]]}, "missing": {"title": "Potwierdzenie autoryzacji konkretnego przelewu przez klienta", "reply": "Bank przedstawił zapis dotyczący sesji. Nie przedstawił potwierdzenia, że klient zaakceptował kwotę i odbiorcę tej operacji."}, "interestSource": "ev_62_1#0"},
+    "case_63": {"document": {"title": "Zestawienie wynagrodzeń z trzech licencji", "text": "W każdej z trzech porównywanych umów z 2025 r. wynagrodzenie za wykorzystanie pojedynczej fotografii architektury wynosiło 500 zł."}, "clue": "Plik źródłowy i seria ujęć dokumentują wybory fotografa. W modelu żądanie 1 000 zł odpowiada dwukrotności porównywalnej stawki licencyjnej 500 zł.", "sources": ["ev_63_1#1", "ev_63_2#0"], "interview": {"id": "participant", "speaker": "Oskar T.", "questions": [["Co pozwala rozpoznać pana własne ujęcie?", "Mam plik RAW i serię ujęć. Wybrałem konkretny kadr, oświetlenie i obróbkę widoczne na opublikowanym zdjęciu."], ["Ile wynosiło wynagrodzenie w porównywalnych umowach?", "Każda z trzech licencji przewidywała 500 zł za użycie jednej fotografii architektury."]]}, "missing": {"title": "Licencja na wykorzystanie zdjęcia na stronie reklamowej", "reply": "Pozwany nie przedstawił licencji obejmującej takie użycie fotografii."}, "interestSource": "ev_63_2#1"},
+    "case_64": {"document": {"title": "Potwierdzenie zastrzeżenia numeru PESEL", "text": "Po powiadomieniu o otwarciu załącznika przez osobę niezwiązaną ze sprawą Alicja N. zastrzegła swój PESEL 7 maja."}, "clue": "Otworzony załącznik i dane w nim zawarte określają zakres naruszenia. Przy kwocie uwzględnij także udokumentowane działania ochronne i opisane podczas konsultacji skutki dla powódki.", "sources": ["ev_64_1#1", "ev_64_2#1"], "interview": {"id": "participant", "speaker": "Alicja N.", "questions": [["Co zrobiła pani po otrzymaniu wiadomości od ubezpieczyciela?", "Zastrzegłam PESEL i skontaktowałam się z bankiem w sprawie ochrony rachunku."], ["Jakie skutki zgłaszała pani podczas konsultacji?", "Miałam trudności ze snem i obawiałam się, że obca osoba wykorzysta moje dane."]]}},
+    "case_65": {"document": {"title": "Pokwitowanie przekazania kluczyka ubezpieczycielowi", "text": "Po zgłoszeniu kradzieży przyjęto jeden kluczyk od Roberta P. W podpisanym wniosku również zadeklarowano jeden kluczyk."}, "clue": "Wniosek od początku wskazywał jeden kluczyk i taki kluczyk wydano. Przy rozliczeniu istotna jest umówiona stała wartość auta 42 000 zł.", "sources": ["ev_65_1#1", "ev_65_2#0"], "interview": {"id": "participant", "speaker": "Robert P.", "questions": [["Ile kluczyków zadeklarował pan przy zawieraniu ubezpieczenia?", "Jeden. Wpisałem to w podpisanym wniosku."], ["Ile kluczyków przekazał pan po kradzieży?", "Jeden, ten sam, który zadeklarowałem. Drugiego nie dostałem przy zakupie."]]}, "interestSource": "ev_65_2#0"},
+    "case_66": {"document": {"title": "Zestawienie rachunków za leczenie naprawcze", "text": "Rachunki opłacone przez Karolinę S. za dalsze leczenie wynoszą razem 8 000 zł. Zestawienie obejmuje poniesione wydatki."}, "clue": "Porównaj historię zgłaszanego bólu z zapisami kontroli i późniejszą konsultacją. Osobno rozlicz opłacone 8 000 zł za leczenie oraz krzywdę wynikającą z bólu i trwałych następstw.", "sources": ["ev_66_1#1", "ev_66_2#1"], "interview": {"id": "participant", "speaker": "Karolina S.", "questions": [["Co zgłaszała pani podczas kolejnych wizyt?", "Od lutego do kwietnia zgłaszałam ból. Jest o tym zapis przy trzech wizytach."], ["Ile wyniosły opłacone koszty dalszego leczenia?", "8 000 zł za leczenie naprawcze. Oprócz wydatków doświadczyłam długotrwałego bólu."]]}, "interestSource": "ev_66_2#2"},
+    "case_67": {"document": {"title": "Potwierdzenie doręczenia wezwania spadkobierczyni", "text": "Wezwanie dotyczące kredytu wuja w wysokości 120 000 zł doręczono Klaudii A. 15 sierpnia 2025 r."}, "clue": "Oś czasu obejmuje wcześniejsze poszukiwanie informacji, doręczenie wezwania w sierpniu i wniosek w październiku. Sprawdź również oba oświadczenia złożone przed sądem.", "sources": ["ev_67_1#1", "ev_67_2#1"], "interview": {"id": "participant", "speaker": "Klaudia A.", "questions": [["Kogo pytała pani o zobowiązania wuja?", "Zwracałam się do krewnych i do banku, w którym wuj miał rachunek."], ["Kiedy dowiedziała się pani o kredycie na 120 000 zł?", "15 sierpnia 2025 r., kiedy doręczono mi wezwanie. Wniosek do sądu złożyłam 1 października."]]}},
+    "case_68": {"document": {"title": "Potwierdzenie uzyskania wypisu testamentu z 2020 r.", "text": "Ewa R. uzyskała z kancelarii wypis wcześniejszego testamentu 1 marca 2025 r. Potwierdzenie dotyczy wydania wypisu Ewie."}, "clue": "Samo okazanie testamentu z 2024 r. nie dowodzi umyślnego ukrycia starszego dokumentu. Akta nie potwierdzają, że Daniel miał wcześniejszy testament.", "sources": ["ev_68_1#1", "ev_68_2#1"], "interview": {"id": "participant", "speaker": "Ewa R.", "questions": [["W jaki sposób uzyskała pani wcześniejszy testament?", "Otrzymałam jego wypis z kancelarii notarialnej 1 marca 2025 r."], ["Czy przedłożyła pani materiał wskazujący, że brat miał wcześniejszy dokument?", "Nie przedstawiłam dowodu, że Daniel go posiadał i umyślnie ukrył."]]}, "missing": {"title": "Potwierdzenie przekazania Danielowi starszego testamentu", "reply": "Nie przedstawiono dokumentu wskazującego, że Daniel posiadał wcześniejszy testament notarialny."}},
+    "case_69": {"document": {"title": "Karta wyceny pasa P1–P4", "text": "Wycenę sporządzono dla pasa o powierzchni 140 m² wskazanego na mapie. Jednorazowe wynagrodzenie za jego obciążenie oszacowano na 12 000 zł."}, "clue": "Mapa ogranicza potrzebny dostęp do pasa P1–P4 o powierzchni 140 m². Wycena 12 000 zł dotyczy tego konkretnego obszaru.", "sources": ["ev_69_1#1", "ev_69_2#0"], "interview": {"id": "participant", "speaker": "Maria J.", "questions": [["Jakiego obszaru dotyczy państwa spór?", "Pasa oznaczonego P1–P4 pod przewodami i przy dojściu do słupa. Ma 140 m²."], ["Czy strony zawarły umowę dotyczącą tego pasa?", "Nie. Przedsiębiorstwo odmówiło podpisania umowy na zaproponowanych warunkach."]]}},
+    "case_70": {"document": {"title": "Karta odszukania znaków granicznych", "text": "W terenie odnaleziono znaki A i C. Porównano je z punktami opisanymi na mapie z 1998 r. i w dokumentach nabycia obu działek."}, "clue": "Dokumenty pozwalają odtworzyć linię A–B–C. Ogrodzenie wzdłuż innej linii ustawiono tymczasowo na czas robót i nie dokumentuje późniejszej zmiany granicy.", "sources": ["ev_70_1#0", "ev_70_2#0"], "interview": {"id": "participant", "speaker": "Geodeta", "questions": [["Które znaki graniczne odnaleziono w terenie?", "Znaki A i C. Dokumentacja nabycia i mapa pozwalają odtworzyć przebieg A–B–C."], ["Skąd wzięło się ogrodzenie biegnące inną linią?", "Oboje właściciele podali, że w 2018 r. ustawiono je tymczasowo na czas prac."]]}},
+    "case_71": {"document": {"title": "Wydruk wiadomości Andrzeja K. do matki", "text": "W wiadomości z 12 sierpnia 2025 r. Andrzej odmówił matce dalszego utrzymywania jej i przyjmowania do mieszkania."}, "clue": "Sprawdź trwałość zachowań Andrzeja, odmowę pomocy i utrudnianie dostępu do mieszkania. Aktualny odpis wskazuje, że pozwany nadal jest właścicielem lokalu.", "sources": ["ev_71_1#1", "ev_71_2#1"], "interview": {"id": "participant", "speaker": "Helena K.", "questions": [["Jakiej pomocy brakowało pani na co dzień?", "Brakowało dostaw jedzenia i pomocy w codziennych czynnościach. Zgłaszałam to pracownikowi socjalnemu."], ["Co się działo, gdy chciała pani korzystać z mieszkania?", "Andrzej pozbawiał mnie dostępu. W sprawie tych zdarzeń były interwencje."]]}},
+    "case_72": {"document": {"title": "Oferta podstawienia pojazdu zastępczego", "text": "Zaproponowano dostępne tego samego dnia auto tej samej klasy za 180 zł za dobę. Dziesięć dób według oferty kosztowałoby 1 800 zł."}, "clue": "Potrzeba najmu trwała dziesięć dni. Dostępny samochód tej samej klasy kosztował 180 zł za dobę. W aktach brak szczególnego powodu odrzucenia oferty, więc model przyjmuje 1 800 zł.", "sources": ["ev_72_1#0", "ev_72_2#0"], "interview": {"id": "participant", "speaker": "Piotr M.", "questions": [["Do czego potrzebował pan auta przez dziesięć dni?", "Do codziennych dojazdów na czas naprawy. Nie miałem drugiego samochodu."], ["Jaką ofertę dostał pan przed rozpoczęciem najmu?", "Samochód tej samej klasy za 180 zł za dobę, dostępny tego samego dnia. Wybrałem inną wypożyczalnię."]]}, "interestSource": "ev_72_1#1"},
+    "case_73": {"document": {"title": "Bankowe potwierdzenie rozliczenia kredytu ojca", "text": "Bank zaksięgował 12 000 zł przelane z osobistego rachunku Moniki B. na poczet kredytu ojca. W przelewie podano numer umowy kredytu."}, "clue": "Połowa aktywów dla każdego to 20 000 zł. Osobno rozlicza się dług: Monika zapłaciła całe 12 000 zł z własnego rachunku, w tym 6 000 zł przypadające na brata.", "sources": ["ev_73_1#1", "ev_73_2#1"], "interview": {"id": "participant", "speaker": "Monika B.", "questions": [["Z którego rachunku spłaciła pani kredyt ojca?", "Ze swojego osobistego. Przelałam pełne 12 000 zł."], ["Co pozostało do podziału po ojcu?", "40 000 zł na jego rachunku. Mój udział i udział Łukasza wynoszą po połowie."]]}},
+    "case_74": {"document": {"title": "Potwierdzenia doręczeń pism najemcy", "text": "Wezwanie z terminem siedmiu dni doręczono 3 września. Oświadczenie o wypowiedzeniu doręczono 15 września."}, "clue": "Zaległość za cztery miesiące jest udokumentowana. Sprawdź jednak pismo poprzedzające wypowiedzenie: wyznaczono siedem dni, bez dodatkowego miesięcznego terminu.", "sources": ["ev_74_2#0", "ev_74_2#1"], "interview": {"id": "participant", "speaker": "Irena W.", "questions": [["Za jaki okres najemca zalegał z czynszem?", "Za cztery miesiące, w sumie 6 000 zł."], ["Ile czasu na zapłatę dała pani w wezwaniu przed wypowiedzeniem?", "Siedem dni od doręczenia. Wezwanie doręczono 3 września, a wypowiedzenie 15 września."]]}, "missing": {"title": "Wezwanie z dodatkowym miesięcznym terminem zapłaty", "reply": "Wynajmująca przedstawiła wezwanie na siedem dni. Nie przedłożyła wezwania z dodatkowym miesięcznym terminem."}},
+    "case_75": {"document": {"title": "Potwierdzenie doręczenia oświadczenia Marty J.", "text": "Grzegorz N. otrzymał 31 października podpisane oświadczenie o potrąceniu wierzytelności 3 500 zł z wierzytelnością z tytułu pożyczki 9 000 zł."}, "clue": "Oba długi były wymagalne przy doręczeniu potrącenia. Po odjęciu uznanych 3 500 zł od pożyczki 9 000 zł do zapłaty pozostaje 5 500 zł.", "sources": ["ev_75_2#0", "ev_75_2#1"], "interview": {"id": "participant", "speaker": "Marta J.", "questions": [["Na jaki dokument powołuje się pani przy kwocie 3 500 zł?", "Na podpisane przez Grzegorza uznanie jego długu wobec mnie."], ["Kiedy otrzymał od pani oświadczenie o potrąceniu?", "31 października. Obie należności były już wtedy wymagalne."]]}, "interestSource": "ev_75_2#1"},
+    "case_76": {"document": {"title": "Wiadomość działu rozliczeń funduszu", "text": "Fundusz potwierdził przypisanie przelewu 6 200 zł do sprawy I C 881/24. Wierzyciel zwolnił Patryka O. z odsetek od kosztów."}, "clue": "Przelew wykonany po nadaniu klauzuli pokrył należność główną i koszty, a fundusz zwolnił dłużnika z odsetek od kosztów. Egzekucja nadal się toczyła.", "sources": ["ev_76_1#1", "ev_76_2#1"], "interview": {"id": "participant", "speaker": "Patryk O.", "questions": [["Jaką kwotę wpłacił pan wierzycielowi po nadaniu klauzuli?", "6 200 zł, w tym 6 000 zł należności głównej i 200 zł kosztów."], ["Czy po tej wpłacie egzekucja była już zakończona?", "W chwili rozpoznania sprawy nadal się toczyła. Mam potwierdzenie rozliczenia wpłaty przez fundusz."]]}},
+    "case_77": {"document": {"title": "Potwierdzenie wpływu ceny na rachunek komisu", "text": "10 października 2025 r. nabywca wpłacił na rachunek komisu 30 000 zł za samochód objęty umową z Szymonem C."}, "clue": "Komis otrzymał 30 000 zł. Po odliczeniu umówionej prowizji 2 000 zł pozostało 28 000 zł do przekazania właścicielowi auta.", "sources": ["ev_77_1#1", "ev_77_2#0"], "interview": {"id": "participant", "speaker": "Szymon C.", "questions": [["Jakie wynagrodzenie przysługiwało komisowi?", "Umówiliśmy się na prowizję 2 000 zł z uzyskanej ceny."], ["Od kiedy liczono czas na przekazanie reszty ceny?", "Od otrzymania pieniędzy przez komis. Kupujący wpłacił 30 000 zł 10 października, a termin upłynął 17 października."]]}, "interestSource": "ev_77_1#1"},
+    "case_78": {"document": {"title": "Raport obsługi sceny o przerwaniu koncertu", "text": "Start występu odnotowano o 20.00, a przerwę z powodu awarii o 20.20. Do planowanego końca o 21.30 występu nie wznowiono."}, "clue": "Połowa zaplanowanego koncertu to 45 minut. Koncert zakończono po 20 minutach, więc według regulaminu uczestniczce przysługuje pełny zwrot 240 zł.", "sources": ["ev_78_1#1", "ev_78_2#0"], "interview": {"id": "participant", "speaker": "Joanna B.", "questions": [["Jak długo trwał występ, który miał potrwać półtorej godziny?", "Zaczął się o 20.00 i skończył o 20.20. Po awarii nagłośnienia już go nie wznowiono."], ["Co organizator zaoferował po reklamacji?", "Voucher o wartości biletu. Ja wystąpiłam o zwrot zapłaconych 240 zł."]]}, "interestSource": "ev_78_1#1"},
+    "case_79": {"document": {"title": "Zestawienie wyceny płaszcza przed czyszczeniem i po nim", "text": "Na podstawie porównywalnych ofert przyjęto 1 400 zł przed usługą i 300 zł po uszkodzeniu. Różnica wartości wynosi 1 100 zł."}, "clue": "Po usłudze płaszcz nadal miał wartość 300 zł. Przy wycenie szkody od wartości przed czyszczeniem, 1 400 zł, odejmuje się tę pozostałą wartość.", "sources": ["ev_79_1#1", "ev_79_2#1"], "interview": {"id": "participant", "speaker": "Agata V.", "questions": [["W jakim stanie oddała pani płaszcz do czyszczenia?", "W karcie przyjęcia zapisano brak uszkodzeń. Odbarwienia i pęknięte ozdoby zauważono po usłudze."], ["Jaką wartość ma płaszcz po uszkodzeniu?", "Według wyceny 300 zł. Przed oddaniem do pralni był wart 1 400 zł."]]}, "interestSource": "ev_79_2#2"},
+    "case_80": {"document": {"title": "Rozliczenie wydatków po korekcie PIT", "text": "Podatek do zapłaty po uwzględnieniu trzeciej informacji: 6 000 zł. Odsetki od zaległości: 1 200 zł. Rachunek innego biura za korektę: 600 zł."}, "clue": "Kwota 6 000 zł podatku byłaby należna także przy poprawnym zeznaniu. Dodatkowe wydatki spowodowane błędem to odsetki 1 200 zł i korekta 600 zł, łącznie 1 800 zł.", "sources": ["ev_80_1#1", "ev_80_2#1"], "interview": {"id": "participant", "speaker": "Monika Z.", "questions": [["Ile informacji o dochodach przekazała pani do biura?", "Trzy. Wszystkie wpisano do rejestru odbioru, a w złożonym zeznaniu pominięto jedną."], ["Z jakich pozycji składa się kwota 7 800 zł?", "6 000 zł podatku, 1 200 zł odsetek i 600 zł za sporządzenie korekty przez inne biuro."]]}, "interestSource": "ev_80_2#2"}
+};
+
+function requestedEvidence(c) {
+    const {document: doc} = hearingFiles[c.id];
+    return {id: 'requested_' + c.id, type: 'Dokument przedłożony na żądanie sądu',
+        title: doc.title, content: doc.text, fact: doc.text, requested050: true, relevance314: 'support'};
+}
+
+// Attach these documents to an individual hearing only after the court receives a reply.
+for (const c of CASE_POOL) {
+    const file = hearingFiles[c.id];
+    const ev = requestedEvidence(c);
+    EVIDENCE_DOCS[ev.id] = {k:'doc', v:'plain', t:ev.title, p:[ev.content]};
+    if (file.interview) hearingQuestions[c.id] = [file.interview];
+}
+
+function renderDocumentRequests(c) {
+    const area = q316('request-list050');
+    const file = hearingFiles[c.id];
+    const choices = {document: file.document};
+    if (file.missing) choices.missing = file.missing;
+    const records = state.d314.requests || {};
+    const entries = Object.entries(choices).sort((a,b) => a[1].title.localeCompare(b[1].title, 'pl'));
+    area.replaceChildren();
+    for (const [key, choice] of entries) {
+        const status = records[key];
+        const card = document.createElement('div');
+        card.className = 'request-row050';
+        card.dataset.request = key;
+        const title = document.createElement('strong');
+        title.textContent = choice.title;
+        card.append(title);
+        function button(label, action, callback) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.action = action;
+            b.textContent = label;
+            b.setAttribute('aria-label', label + ' · ' + choice.title);
+            b.onclick = callback || (() => actOnRequest(c, key, action));
+            card.append(b);
+        }
+        if (status) {
+            const info = document.createElement('p');
+            info.textContent = status === 'received' ? 'Dokument włączony do akt.' :
+                status === 'unavailable' ? choice.reply :
+                status === 'withdrawn' ? 'Żądanie wycofane.' : 'Oczekuje na odpowiedź.';
+            card.append(info);
+        }
+        if (status === 'received') {
+            button('Pokaż w aktach', 'read', event => openEvidenceSource(requestedEvidence(c), null, 'Wróć do żądań', event.currentTarget));
+        } else if (editable314()) {
+            if (status === 'pending') {
+                button('Odbierz odpowiedź', 'receive');
+                button('Wycofaj żądanie', 'withdraw');
+            } else if (!status || status === 'withdrawn') button('Zażądaj dokumentu', 'request');
+        }
+        area.append(card);
+    }
+    const waiting = Object.values(records).filter(value => value === 'pending').length;
+    q316('request-summary050').textContent = waiting ? 'Żądania oczekujące na odpowiedź: ' + waiting + '.' : '';
+}
+
+function actOnRequest(c, key, action) {
+    if (getCurrentCase() !== c || !editable314()) return;
+    const choice = hearingFiles[c.id][key];
+    if (!choice || !['document','missing'].includes(key)) return;
+    const records = state.d314.requests ||= {};
+    const status = records[key];
+    if (action === 'request' && (!status || status === 'withdrawn')) {
+        records[key] = 'pending';
+        log314('Sąd zażądał dokumentu: ' + choice.title + '.');
+    } else if (action === 'withdraw' && status === 'pending') {
+        records[key] = 'withdrawn';
+        log314('Wycofano żądanie dokumentu: ' + choice.title + '.');
+    } else if (action === 'receive' && status === 'pending') {
+        if (key === 'missing') {
+            records[key] = 'unavailable';
+            log314('Odpowiedź na żądanie „' + choice.title + '”: ' + choice.reply);
+        } else {
+            records[key] = 'received';
+            const ev = requestedEvidence(c);
+            if (!c.activeEvidence.some(item => item.id === ev.id)) c.activeEvidence.push(ev);
+            log314('Otrzymano i włączono do akt: ' + ev.title + '.');
+            renderEvidenceButtons(c);
+        }
+    } else return;
+    renderDocumentRequests(c);
+    const row = q316('request-list050').querySelector('[data-request="' + key + '"]');
+    const target = row.querySelector('button') || row;
+    if (target === row) row.tabIndex = -1;
+    target.focus({preventScroll:true});
+    flushDraft();
+}
+
+function resolvePendingRequests() {
+    if (!Object.values(state.d314.requests || {}).includes('pending')) return true;
+    if (state.currentStage !== 2) switchTab(2, false);
+    const area = q316('request-list050');
+    const first = area.querySelector('[data-action="receive"]');
+    q316('request-summary050').textContent = 'Przed zamknięciem rozprawy odbierz odpowiedź na każde oczekujące żądanie albo je wycofaj.';
+    area.scrollIntoView({block:'center', behavior:'instant'});
+    first?.focus({preventScroll:true});
+    return false;
+}
+
+function addHearingQuestions(card, person, available) {
+    const panel = document.createElement('section');
+    panel.className = 'questions412';
+    panel.setAttribute('aria-label', 'Pytania do uczestnika: ' + person.speaker);
+    const heading = document.createElement('h4');
+    heading.textContent = person.statement ? 'Pytania sądu' : person.speaker;
+    panel.append(heading);
+    const record = state.d314.interviews?.[person.id] || {asked: [], finished: false};
+    for (const index of record.asked) {
+        const pair = person.questions[index];
+        if (!pair) continue;
+        const question = document.createElement('strong');
+        question.textContent = pair[0];
+        const answer = document.createElement('p');
+        answer.textContent = '„' + pair[1] + '”';
+        panel.append(question, answer);
+    }
+    function commit(index) {
+        if (record.finished || !editable314() || state.statementRulings[person.statement]?.final) return;
+        if (index === null) record.finished = true;
+        else {
+            if (record.asked.includes(index)) return;
+            record.asked.push(index);
+            const [question, answer] = person.questions[index];
+            log314('Pytanie sądu: ' + question + ' ' + person.speaker + ': „' + answer + '”');
+        }
+        (state.d314.interviews ||= {})[person.id] = record;
+        // Update just the interview, preserving a pending procedural decision on this card.
+        panel.remove();
+        const updated = addHearingQuestions(card, person, true);
+        const focusTarget = updated.querySelector('button') || updated.querySelector('h4');
+        focusTarget.tabIndex = focusTarget.tagName === 'BUTTON' ? 0 : -1;
+        focusTarget.focus({preventScroll: true});
+    }
+    if (available && !record.finished && record.asked.length < person.questions.length) {
+        person.questions.forEach(([question], index) => {
+            if (record.asked.includes(index)) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = question;
+            button.onclick = () => commit(index);
+            panel.append(button);
+        });
+        const finish = document.createElement('button');
+        finish.type = 'button';
+        finish.className = 'end-interview412';
+        finish.textContent = record.asked.length ? 'Zakończ pytania' : 'Pomiń pytania';
+        finish.onclick = () => commit(null);
+        panel.append(finish);
+    } else {
+        const status = document.createElement('p');
+        status.textContent = record.asked.length ? 'Pytania zakończone.' : 'Nie zadano dodatkowych pytań.';
+        panel.append(status);
+    }
+    if (person.statement) card.querySelector('blockquote').after(panel);
+    else card.append(panel);
+    return panel;
+}
+
+function openEvidenceSource(ev, fragment, backLabel, trigger) {
+    const dialog = q316('evidence-source412');
+    const body = q316('source-document412');
+    q316('source-title412').textContent = ev.title;
+    q316('source-back412').textContent = backLabel;
+    body.innerHTML = renderEvidenceDocument(ev, false);
+    appendEvidenceNote(body, ev, false);
+    const target = fragment ? [...body.querySelectorAll('[data-key]')].find(el => el.dataset.key === fragment) : null;
+    if (target) target.classList.add('source-mark412');
+    q316('source-missing412').hidden = !fragment || !!target;
+    dialog.onclose = () => { if (trigger?.isConnected) trigger.focus({preventScroll:true}); };
+    dialog.showModal();
+    body.scrollTop = 0;
+    if (target) target.scrollIntoView({block:'center', behavior:'instant'});
+}
+
+function openPinnedSource(index, trigger) {
+    const item = state.pinnedFacts[index];
+    if (!item) return;
+    const c = getCurrentCase();
+    const ev = (c.activeEvidence || c.evidence).find(doc => doc.id === item.id.split('#')[0]);
+    if (ev) openEvidenceSource(ev, item.kind === 'frag' ? item.id : null, 'Wróć do notatnika', trigger);
+}
+
+function caseLesson(result) {
+    const c = result.caseObj;
+    if (result.isSettlement || result.isFullyCorrect) return null;
+    const file = hearingFiles[c.id];
+    const meritsError = !result.verdictCorrect || !result.amountClose;
+    const paragraphs = [], sources = new Set();
+    function explain(text, ...refs) { paragraphs.push(text); refs.forEach(ref => sources.add(ref)); }
+    if (meritsError) {
+        if (result.actualVerdict === 'ODRZUCIC' && c.correctVerdict !== 'ODRZUCIC') {
+            explain('Odrzucenie ' + (c.nonContentious ? 'wniosku' : 'pozwu') + ' kończy sprawę bez oceny żądania. W tym kazusie model przewiduje rozpoznanie żądania na podstawie dowodów.');
+        }
+        if (c.id === 'case_53') {
+            const [clutch, wheel] = result.claims040;
+            if (clutch !== 2200) explain('Za sprzęgło przyznano ' + fmtMoney(clutch) + '. Podpisane zlecenie obejmuje wymianę sprzęgła za 2 200 zł i taką kwotę przyznaje model.', 'ev_53_1#2');
+            if (wheel !== 0) explain('Za koło dwumasowe przyznano ' + fmtMoney(wheel) + '. W aktach brak potwierdzenia zgody klienta na dodatkowe prace, a biegły stwierdził, że stara część mieściła się w normie producenta. Model oddala tę część żądania w całości.', 'ev_53_1#313', 'ev_53_2#1');
+        } else if (c.id === 'case_08') {
+            explain('Z kaucji zasądzono ' + fmtMoney(result.actualAmount) + '. Protokół opisuje przykurzenie ścian po dwóch latach i nie wykazuje uszkodzeń. W § 10 umowy wynajmujący przejął koszt odnowienia ścian po zwykłym użytkowaniu. Dlatego w tym kazusie model przewiduje zwrot całych 3 000 zł.', 'ev_08_1#1', 'ev_08_2#3');
+        } else if (c.id === 'case_17') {
+            explain('Tytułem zwrotu pożyczki zasądzono ' + fmtMoney(result.actualAmount) + '. Przelew na 4 500 zł opisano jako pożyczkę z terminem zwrotu do 30 września. Damian potwierdził SMS-em, że odda całość. Z tych dwóch dokumentów wynika modelowa kwota 4 500 zł.', 'ev_17_1#2', 'ev_17_2#0');
+        }
+        else {
+            let comparison;
+            if (c.id === 'case_51' && result.actualVerdict === 'UWZGLEDNIC') {
+                comparison = 'Wskazano Jerzego B. na podstawie testamentu. Model wskazuje Magdalenę W. jako spadkobierczynię ustawową.';
+            } else if (c.claims040) {
+                comparison = c.claims040.flatMap((claim, index) => {
+                    const value = result.claims040[index];
+                    if (value >= claim.minOk && value <= claim.maxOk) return [];
+                    const target = claim.minOk === claim.maxOk ? fmtMoney(claim.model) : fmtMoney(claim.minOk) + ' – ' + fmtMoney(claim.maxOk);
+                    return [claim.label + ': w orzeczeniu ' + fmtMoney(value) + ', w modelu ' + target + '.'];
+                }).join(' ');
+            } else if (result.actualVerdict === 'CZESCIOWO' && c.modelRange && c.claimedAmount && !result.amountClose) {
+                const [min, max] = c.modelRange;
+                comparison = 'Przyznana kwota wynosi ' + fmtMoney(result.actualAmount) + '. Model przyjmuje ' +
+                    (min === max ? fmtMoney(min) : 'kwoty od ' + fmtMoney(min) + ' do ' + fmtMoney(max)) + '.';
+            }
+            comparison ||= 'Twoja decyzja: ' + result.playerVerdictLabel + '. Rozwiązanie modelowe: ' + result.correctVerdictLabel + '.';
+            explain(comparison + ' ' + file.clue, ...file.sources);
+        }
+        if (result.activeEvidence314?.some(ev => ev.requested050)) sources.add('requested_' + c.id + '#0');
+    }
+    if (!result.lawCorrect) {
+        const lawClues = {
+            case_08: ['O wyborze podstawy decydują zasady zwrotu kaucji i uzgodniony przez strony obowiązek odnowienia ścian.', 'ev_08_2#3'],
+            case_17: ['Znaczenie ma zobowiązanie odbiorcy do zwrotu pożyczonej kwoty, potwierdzone w wiadomości.', 'ev_17_2#0'],
+            case_53: ['Znaczenie ma zakres zleconej naprawy i zgoda klienta na płatne prace dodatkowe.', 'ev_53_1#313']
+        };
+        const [clue, source] = lawClues[c.id] || [file.clue, ...file.sources];
+        explain((meritsError ? '' : clue + ' ') + 'Podstawa przyjęta w modelu: ' + result.correctLawCode + '.', source);
+    }
+    if (!result.costsCorrect) {
+        const type = costOptions313(c, result.actualVerdict, result.actualAmount)[0];
+        const split = manualCostSplit(c, result.actualVerdict, result.actualAmount);
+        const expected = formatCostsText(type, c, result.actualVerdict, result.actualAmount, split?.percent, false);
+        explain('Koszty w Twoim orzeczeniu: ' + result.playerCostsText + ' Przy takim wyniku sprawy model dopuszcza następujące rozliczenie: ' + expected);
+    }
+    if (!result.interestCorrect && c.interest040) {
+        const expected = interestGranted040(c, result.actualVerdict, result.actualAmount);
+        explain(expected ? 'W zakresie zasądzonego roszczenia model przewiduje odsetki ustawowe za opóźnienie od ' + c.interest040.date.split('-').reverse().join('.') + ' r.' :
+            'W tym rozstrzygnięciu model nie przyznaje odsetek.', file.interestSource);
+    }
+    return paragraphs.length ? {paragraphs, sources: [...sources]} : null;
+}
+
+function renderCaseLesson(result) {
+    const section = q316('case-lesson412');
+    const content = q316('lesson-content412');
+    content.replaceChildren();
+    const lesson = result.lesson;
+    section.hidden = !lesson;
+    if (!lesson) return;
+    for (const text of lesson.paragraphs) {
+        const p = document.createElement('p');
+        p.textContent = text;
+        content.append(p);
+    }
+    for (const key of lesson.sources) {
+        const ev = (result.activeEvidence314 || result.caseObj.evidence).find(doc => doc.id === key.split('#')[0]);
+        if (!ev) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        const hints = {'ev_53_1#2':'cena', 'ev_53_1#313':'dodatkowe prace'};
+        button.textContent = 'Otwórz dowód: ' + ev.title + (hints[key] ? ' (' + hints[key] + ')' : '');
+        button.onclick = () => openEvidenceSource(ev, key, 'Wróć do omówienia', button);
+        content.append(button);
+    }
+}
 
 const issues043=validate043();if(issues043.length)console.warn('Kontrola 0.4.3:',issues043);else console.info('Kontrola 0.4.3: kompletne rekordy 80 spraw, 160 dowodów.');
 
