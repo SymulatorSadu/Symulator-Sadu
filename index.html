@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Symulator Sądu • Wydział Cywilny (1.0.0)</title>
+    <title>Symulator Sądu • Wydział Cywilny (1.0.1)</title>
     <!-- Tailwind CSS -->
     <style id="tailwind-offline">/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -2345,7 +2345,7 @@
 }
 </style>
     <style>
-        :where(.hidden) { display: none; }
+        :where(.hidden:not(.sm\:grid,.sm\:inline,.md\:inline,.sm\:block)) { display: none; }
         #new-docket-dialog {
             margin: auto;
             width: min(28rem, calc(100% - 2rem));
@@ -2531,6 +2531,7 @@
         .frag-on { cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: rgba(251,191,36,.3); }
         .frag-on:hover { background: rgba(251,191,36,.38); }
         tr.frag-on:hover > * { background: rgba(251,191,36,.38); }
+        .frag-on:focus-visible { outline: 3px solid #92400e; outline-offset: 2px; }
         .frag-sel { background: rgba(251,191,36,.6) !important; box-shadow: 0 0 0 1px rgba(161,98,7,.55); }
         tr.frag-sel > * { background: rgba(251,191,36,.6); }
         .chat-r .frag-sel { color: #2a2116; }
@@ -2806,7 +2807,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <h1 class="font-heading-legal text-sm sm:text-xl font-bold text-amber-100 tracking-wide truncate">SYMULATOR SĄDU</h1>
-                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>1.0.0</span></span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50 shrink-0">v<span data-app-version>1.0.1</span></span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-amber-200/70 truncate">I Wydział Cywilny • Edycja Akademicka (KC &amp; KPC)</p>
                 </div>
@@ -2885,7 +2886,7 @@
         </div>
     </div>
 
-    <div id="modal-library316" role="dialog" aria-modal="true" aria-label="Biblioteka kazusów" class="modal316" hidden onclick="if(event.target===this)closePanel316('library')"><div class="paper-sheet panel316"><header><h2>Biblioteka kazusów</h2><button onclick="closePanel316('library')" aria-label="Zamknij bibliotekę">✕</button></header><div class="body316"><p>Wybierz sprawę do ćwiczenia. Wynik nie zużywa puli losowania i nie trafia do głównego archiwum.</p><label for="library-search316">Szukaj tytułu, sygnatury lub kategorii</label><input id="library-search316" class="control316" type="search" oninput="renderCaseLibrary()"><label for="library-filter316">Kategoria</label><select id="library-filter316" class="control316" onchange="renderCaseLibrary()"></select><div class="filter040"><label>Trudność<select id="lib-level040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="niski">Niski</option><option value="średni">Średni</option><option value="wysoki">Wysoki</option></select></label><label>Postępowanie<select id="lib-proc040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="process">Proces</option><option value="non">Nieprocesowe</option></select></label><label>Wersja<select id="lib-version040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="0.3.x">Do 0.3.17</option><option value="0.4.0">0.4.0</option></select></label><label>Status<select id="lib-seen040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="yes">Rozpoznane</option><option value="no">Nierozpoznane</option></select></label></div><p id="library-count316" role="status"></p><div id="library-list316"></div></div></div></div>
+    <div id="modal-library316" role="dialog" aria-modal="true" aria-label="Biblioteka kazusów" class="modal316" hidden onclick="if(event.target===this)closePanel316('library')"><div class="paper-sheet panel316"><header><h2>Biblioteka kazusów</h2><button onclick="closePanel316('library')" aria-label="Zamknij bibliotekę">✕</button></header><div class="body316"><p>Wybierz sprawę do ćwiczenia. Wynik nie zużywa puli losowania i nie trafia do głównego archiwum.</p><label for="library-search316">Szukaj tytułu, sygnatury lub kategorii</label><input id="library-search316" class="control316" type="search" oninput="renderCaseLibrary()"><label for="library-filter316">Kategoria</label><select id="library-filter316" class="control316" onchange="renderCaseLibrary()"></select><div class="filter040"><label>Trudność<select id="lib-level040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="niski">Niski</option><option value="średni">Średni</option><option value="wysoki">Wysoki</option><option value="standardowy">Standardowy</option></select></label><label>Postępowanie<select id="lib-proc040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="process">Proces</option><option value="non">Nieprocesowe</option></select></label><label>Wersja<select id="lib-version040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="0.3.x">Do 0.3.17</option><option value="0.4.0">0.4.0</option></select></label><label>Status<select id="lib-seen040" class="control316" onchange="renderCaseLibrary()"><option value="">Wszystkie</option><option value="yes">Rozpoznane</option><option value="no">Nierozpoznane</option></select></label></div><p id="library-count316" role="status"></p><div id="library-list316"></div></div></div></div>
 <div id="modal-archive316" role="dialog" aria-modal="true" aria-label="Archiwum orzeczeń" class="modal316" hidden onclick="if(event.target===this)closePanel316('archive')"><div class="paper-sheet panel316"><header><h2>Archiwum orzeczeń</h2><button onclick="closePanel316('archive')" aria-label="Zamknij archiwum">✕</button></header><div class="body316"><p>Archiwum zawiera zakończone sprawy zapisane w tej przeglądarce. Trwające rozprawy są przechowywane oddzielnie, w zapisie rozgrywki.</p><p id="archive-status316" role="status"></p><label for="archive-search316">Szukaj sprawy</label><input id="archive-search316" type="search" class="control316" oninput="renderArchive316()"><div id="archive-list316"></div></div></div></div>
 <!-- USTAWIENIA -->
     <div id="modal-settings" role="dialog" aria-modal="true" aria-label="Ustawienia" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this)closeSettingsModal()">
@@ -2914,6 +2915,8 @@
                 </div>
             </div>
 <div id="settings-history" class="hidden p-4 sm:p-5 space-y-4 text-stone-800 text-sm">
+<section class="space-y-3" data-release-version="1.0.1"><div class="border-b border-stone-300 pb-3"><h3 class="font-heading-legal text-xl font-bold text-emerald-900">Wersja 1.0.1</h3><p class="text-xs text-stone-600">Wydanie poprawkowe • 18 grudnia 2026 r.</p></div>
+<p>Naprawiono 26 błędów, m.in. w zapisie wokandy, obsłudze ugód, ocenie orzeczeń i kosztów oraz nawigacji między etapami.</p></section>
 <section class="space-y-3" data-release-version="1.0.0"><div class="border-b border-stone-300 pb-3"><h3 class="font-heading-legal text-xl font-bold text-emerald-900">Wersja 1.0</h3><p class="text-xs text-stone-600">Pierwsze wydanie gry • 15 grudnia 2026 r.</p></div>
 <p>Symulator Sądu, wydział cywilny. Rozpoznawaj sprawy, prowadź postępowanie dowodowe i samodzielnie formułuj orzeczenia.</p>
 <ul class="list-disc list-inside space-y-2"><li>100 kazusów cywilnych i 234 pozycje biblioteki prawnej.</li><li>Akta spraw, dowody, przesłuchania, notatnik i mowy końcowe.</li><li>Edytor sentencji, ugody w wybranych sprawach oraz czynności procesowe.</li><li>Kontrola odwoławcza i ponowne rozpoznanie w przewidzianych scenariuszach.</li><li>Kurier Sądowy, podsumowania i archiwum orzeczeń.</li><li>Jeden plik HTML z interfejsem dostosowanym do telefonu i komputera, działający bez połączenia z internetem.</li></ul>
@@ -2927,6 +2930,12 @@
 
     <!-- GŁÓWNY OBSZAR ROBOCZY BIURKA -->
     <p id="draft-notice" hidden role="status" class="bg-amber-100 text-amber-950 p-3 text-center"></p>
+    <section id="archive-warning" hidden role="alert" class="bg-amber-100 text-amber-950 p-3 text-center">
+        <p>Nie udało się zapisać orzeczenia na urządzeniu. Zachowano poprzedni stan wokandy. Do czasu zapisu nowe wyniki są dostępne tylko w tej karcie. Przed jej zamknięciem skopiuj tekst lub zwolnij miejsce i ponów zapis.</p>
+        <button type="button" class="font-bold underline p-2" onclick="retryJudgments()">Ponów zapis</button>
+        <button type="button" class="font-bold underline p-2" onclick="showUnsavedJudgments()">Pokaż tekst do skopiowania</button>
+        <textarea id="archive-recovery" rows="8" hidden readonly class="control316" aria-label="Niezapisane orzeczenia"></textarea>
+    </section>
     <main id="desk-container" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
 
         <!-- EKRAN POWITALNY -->
@@ -2934,7 +2943,7 @@
             <div class="border-b-2 border-stone-800 pb-4 mb-5 sm:mb-6 flex justify-between items-start gap-3">
                 <div>
                     <p class="font-typewriter text-[11px] sm:text-xs uppercase tracking-widest text-stone-600">Rzeczpospolita Polska • Wymiar Sprawiedliwości</p>
-                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>1.0.0</span>)</h2>
+                    <h2 class="font-heading-legal text-xl sm:text-3xl font-extrabold text-stone-900 mt-1">Biurko Sędziowskie (v<span data-app-version>1.0.1</span>)</h2>
                 </div>
                 <div id="intro-eagle-seal" class="shrink-0 opacity-90 -rotate-6 scale-90 sm:scale-100 origin-top-right"></div>
             </div>
@@ -3454,11 +3463,14 @@
                             <button id="btn-check-appeal" onclick="checkSecondInstanceAppeal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-50 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
                                 <span>🏛️ Sprawdź losy orzeczenia w II instancji</span>
                             </button>
-                            <button onclick="copyJudgmentProtocol()" class="min-h-[42px] px-4 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                            <button onclick="copyJudgmentProtocol()" title="Orzeczenie, omówienie i protokół rozprawy. Bez odwołania i własnych notatek." class="min-h-[42px] px-4 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer">
                                 <span>📋 Kopiuj zapis orzeczenia</span>
                             </button>
                         </div>
                         <span id="copy-protocol-feedback" class="hidden text-xs font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-400">Skopiowano zapis orzeczenia do schowka ✓</span>
+                        <label id="copy-manual" hidden class="w-full text-sm" role="status">Przeglądarka zablokowała kopiowanie. Skopiuj zaznaczony tekst ręcznie.
+                            <textarea readonly rows="8" class="control316" aria-label="Tekst orzeczenia do skopiowania"></textarea>
+                        </label>
                     </div>
 
                     <div id="second-instance-result-box" class="hidden bg-white border-l-4 border-stone-800 rounded-r-xl p-3.5 text-xs sm:text-sm space-y-1 fade-in">
@@ -3572,7 +3584,7 @@
 
     <!-- STOPKA (Desktop) -->
     <footer class="hidden sm:block text-center py-3 px-4 text-xs text-amber-200/50 border-t border-amber-950/60">
-        Symulator Sądu • Wersja <span data-app-version>1.0.0</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>100</span> spraw • Kontrola II instancji)
+        Symulator Sądu • Wersja <span data-app-version>1.0.1</span> (Edycja Akademicka • Przepisy i omówienia KC &amp; KPC • Baza <span data-pool-count>100</span> spraw • Kontrola II instancji)
     </footer>
 
     <!-- LOGIKA GRY, BAZA SPRAW CYWILNYCH, EKONOMIA PROCESU KPC ORAZ AUDIO -->
@@ -5942,13 +5954,21 @@ Object.assign(EVIDENCE_DOCS, {
                 playPaperSound();
                 state.pinnedFacts.push({ id: key, title: currentEvidence().title, fact: text, kind: 'frag' });
             }
-            document.querySelectorAll('#ev-doc .frag').forEach(el => el.classList.toggle('frag-sel', state.pinnedFacts.some(f => f.id === el.dataset.key)));
+            document.querySelectorAll('#ev-doc .frag-on').forEach(el=>{
+                const selected=state.pinnedFacts.some(f=>f.id===el.dataset.key);
+                el.classList.toggle('frag-sel',selected);
+                el.setAttribute('aria-pressed',String(selected));
+            });
             renderPinnedFacts();
+            queueDraft();
         }
 
         function removePinned(i) {
-            state.pinnedFacts.splice(i, 1);
+            const removed=state.pinnedFacts.splice(i, 1)[0];
             refreshEvidenceView();
+            const origin=[...document.querySelectorAll('#ev-doc .frag-on')].find(el=>el.dataset.key===removed?.id);
+            if(origin)origin.focus();
+            queueDraft();
         }
 
         function applyEvidenceMode(ev) {renderEvidenceMode(ev);if(state.settings.difficulty316==='hard')q316('ev-hint').style.display='none';
@@ -6024,7 +6044,7 @@ function renderSettingsControls() {
         }
 
 
-        const APP_VERSION = '1.0.0';
+        const APP_VERSION = '1.0.1';
 
         function applyVersionLabels() {
             document.title = `Symulator Sądu • Wydział Cywilny (${APP_VERSION})`;
@@ -6530,6 +6550,7 @@ function initializeCaseView(sessionIdx) {
             const c = getCurrentCase();
             c.activeEvidence = c.evidence.map(e => ({ ...e }));
             state.d314 = new314();
+            state.d314.hearingStarted100 = c.id !== 'case_54';
             pushProtocol066((c.id==='case_54'?"Rozpoczęto kontrolę formalną akt na posiedzeniu niejawnym: ":"Otwarto rozprawę: ")+c.signature+".");
 
 
@@ -6666,6 +6687,10 @@ function initializeCaseView(sessionIdx) {
         function renderEvidenceButtons(caseObj) {
             const container = document.getElementById('evidence-selector');
             const list = caseObj.activeEvidence || caseObj.evidence;
+            const index = document.querySelector('#file-index066 ol');
+            if (index) index.innerHTML=list.map(e=>'<li>'+escHtml(e.title)+'</li>').join('');
+            const orders = document.getElementById('orderEvidence090');
+            if (orders) orders.innerHTML=opts090(list.map((e,i)=>[i,e.title]),orders.value||0);
             document.getElementById('evidence-count-badge').textContent = `${list.length} ${list.length===1?'materiał':list.length%10>=2&&list.length%10<=4&&!(list.length%100>=12&&list.length%100<=14)?'materiały':'materiałów'} w aktach`;
 
             container.innerHTML = '';
@@ -6700,6 +6725,12 @@ function initializeCaseView(sessionIdx) {
             document.getElementById('ev-title').textContent = ev.title;
             document.getElementById('ev-doc').innerHTML = renderEvidenceDocument(ev);
             appendEvidenceNote(document.getElementById('ev-doc'), ev, manualEvidenceMode());
+            document.querySelectorAll('#ev-doc .frag-on').forEach(el=>{
+                el.tabIndex=0;
+                el.setAttribute('role','button');
+                el.setAttribute('aria-pressed',String(el.classList.contains('frag-sel')));
+                el.setAttribute('aria-label','Przypnij fragment. '+el.dataset.text);
+            });
             applyEvidenceMode(ev);
 
             updatePinButtonUI();
@@ -7241,7 +7272,7 @@ function formatStandardVerdictLabel(verdictType, caseObj, awardedAmt, scopeTxt) 
             }
             if (verdictType === 'UWZGLEDNIC') {
                 return caseObj.claimedAmount
-                    ? `Uwzględnić w całości (${formatPLN(caseObj.claimedAmount)} zł)`
+                    ? `Uwzględnić w całości (${formatPLN(awardedAmt ?? caseObj.claimedAmount)} zł)`
                     : (caseObj.nonContentious ? 'Uwzględnić wniosek w całości' : 'Uwzględnić powództwo w całości');
             }
             if (verdictType === 'ODDALIC') {
@@ -7269,36 +7300,53 @@ function formatStandardVerdictLabel(verdictType, caseObj, awardedAmt, scopeTxt) 
             return label;
         }
 
+        function interestLabel(kind) {
+            return ({delay:'odsetki ustawowe za opóźnienie',regular:'odsetki ustawowe',contract:'odsetki umowne'})[kind] || 'odsetki';
+        }
+        function interestIssues(r, fallback) {
+            const c=r.caseObj, model=c.interest040, issues=[];
+            const points=r.evidence314?.snapshot?.ui090?.points || [];
+            const demands=c.claimedAmount?moneyDemands(c):[];
+            function check(p, label) {
+                if (!model) {
+                    if (p.interest && p.interest!=='none') issues.push(label+'odsetki poza zakresem żądania');
+                } else if (!p.interest || p.interest==='none') issues.push(label+'pominięte odsetki');
+                else {
+                    if (p.interest!==model.kind) issues.push(label+'rodzaj odsetek');
+                    if (p.date!==model.date) issues.push(label+'data początkowa odsetek');
+                }
+            }
+            points.forEach((p,i)=>{
+                if(p.type==='pay')check(p,'pkt '+(i+1)+' ('+(demands[Number(p.claim)]?.title || 'zapłata')+') · ');
+            });
+            if (!issues.length) check({interest:fallback?.kind,date:fallback?.date},'');
+            return issues.length?issues:['odsetki poza zakresem żądania'];
+        }
         function judgmentAssessment(r, interest, splitCorrect) {
             if(r.manualReview100)return {text:'Zakres sentencji wymaga indywidualnej oceny',tone:'amber'};
             if (r.isSettlement) return {text: 'Ugoda sądowa. Postępowanie umorzone', tone: 'blue'};
             if (r.isFullyCorrect) return {text: 'Prawidłowe • zgodne z modelem', tone: 'green'};
             const issues = [];
             if (!r.verdictCorrect) issues.push(r.caseObj.id === 'case_51' && r.actualVerdict === 'UWZGLEDNIC' ? 'wybór spadkobiercy' : 'rodzaj rozstrzygnięcia');
-            if (!r.amountClose) issues.push(r.caseObj.claims040 ? 'kwoty poszczególnych roszczeń' :
+            if (r.pointIssues?.length) issues.push(...r.pointIssues);
+            else if (!r.amountClose) issues.push(r.caseObj.claims040 ? 'kwoty poszczególnych roszczeń' :
                 r.caseObj.claimedAmount ? 'zasądzona kwota' : 'zakres nakazu');
             if (!r.lawCorrect) issues.push('podstawa prawna');
             if (!r.costsCorrect) issues.push(splitCorrect ? 'koszty postępowania' : 'procentowy podział kosztów');
-            if (!r.interestCorrect) {
-                if(r.unrequestedInterest107)issues.push('odsetki poza zakresem żądania');
-                else if (!interest || interest.kind === 'none') issues.push('pominięte odsetki');
-                else {
-                    if (interest.kind !== r.caseObj.interest040?.kind) issues.push('rodzaj odsetek');
-                    if (interest.date !== r.caseObj.interest040?.date) issues.push('data początkowa odsetek');
-                }
-            }
+            if (!r.interestCorrect) issues.push(...interestIssues(r, interest));
             const prefix = !r.verdictCorrect ? 'Nieprawidłowe • rozstrzygnięcie odmienne od modelowego.' : 'Częściowo prawidłowe.';
             return {text: prefix + ' Do poprawy: ' + issues.join(', ') + '.', tone: r.verdictCorrect ? 'amber' : 'red'};
         }
 
-        function evaluateCaseResult() {if(state.sessionResults[state.currentSessionIndex])return;calculateAndRenderCaseResult();const r=state.sessionResults[state.currentSessionIndex];if(!r)return;r.archive316=makeSnapshot316(r);if(!state.practice316){saveJudgment(r.archive316);}const n=nextUnfinished316();q316('btn-next-after-verdict-label').textContent=state.practice316?'Zakończ ćwiczenie i wróć':n>=0?`Przejdź do sprawy ${n+1} z ${state.sessionCases.length}`:'Zakończ wokandę i zobacz podsumowanie';
+        function evaluateCaseResult() {if(state.sessionResults[state.currentSessionIndex])return;withRemaining103(calculateAndRenderCaseResult);const r=state.sessionResults[state.currentSessionIndex];if(!r)return;const n=nextUnfinished316();q316('btn-next-after-verdict-label').textContent=state.practice316?'Zakończ ćwiczenie i wróć':n>=0?`Przejdź do sprawy ${n+1} z ${state.sessionCases.length}`:'Zakończ wokandę i zobacz podsumowanie';
 }
 
 function calculateAndRenderCaseResult() {
             const c = getCurrentCase();
             const isSettlement = (state.selectedVerdict === 'UGODA' && c.allowSettlement);
             const modelV=c.correctVerdict, actualV=state.selectedVerdict;
-            const actualAmt = state.d314?.ui090?.active && state.d314.ui090.points.length ? derive090(c,state.d314.ui090.points).amount : actualV === 'CZESCIOWO' ? state.awardedAmount : actualV === 'UWZGLEDNIC' ? c.claimedAmount : 0;
+            const written = !isSettlement && state.d314?.ui090?.active && state.d314.ui090.points.length ? derive090(c,state.d314.ui090.points) : null;
+            const actualAmt = written ? written.amount : actualV === 'CZESCIOWO' ? state.awardedAmount : actualV === 'UWZGLEDNIC' ? c.claimedAmount : 0;
             const actualScope = (actualV === 'CZESCIOWO' && !c.claimedAmount) ||
                 (actualV === 'UWZGLEDNIC' && (c.fullOrders || c.id === 'case_51')) ? state.partialScopeText : '';
             const range=c.modelRange;
@@ -7313,6 +7361,7 @@ function calculateAndRenderCaseResult() {
             if(!isSettlement && verdictCorrect && actualV==='CZESCIOWO')amountClose=c.claimedAmount?!!alternativeAmount:alternativeScope;
             if(!isSettlement && verdictCorrect && range && actualV==='UWZGLEDNIC')amountClose=alternativeAmount;
             if(!isSettlement && c.claims040) amountClose=multiOK040(c,actualV);
+            const amountMatches=amountClose;
             if(!editorMerits090(c))amountClose=false;
             const acceptedOutcome = verdictCorrect && amountClose;
             const referenceVerdict = acceptedOutcome ? actualV : modelV;
@@ -7322,7 +7371,7 @@ function calculateAndRenderCaseResult() {
                 c.fullOrders?.[0]?.id || (c.id === 'case_51' ? 'ustawa' : modelV === 'CZESCIOWO' ? c.acceptedScopes[0] || '' : '');
             const expectedCosts = costOptions313(c, actualV, actualAmt);
             const playerRubric = manualCostSplit(c, actualV, actualAmt);
-            const splitCorrect = state.selectedCostsRuling !== 'SPLIT_COSTS' || !playerRubric || state.split042 === playerRubric.percent;
+            const splitCorrect = state.selectedCostsRuling !== 'SPLIT_COSTS' || !!playerRubric && state.split042 === playerRubric.percent;
             const costsCorrect = isSettlement&&state.d314?.ui090?.settlement100?.accepted?true:expectedCosts.includes(state.selectedCostsRuling) && splitCorrect;
             const referenceCosts = acceptedOutcome && costsCorrect ? state.selectedCostsRuling :
                 costOptions313(c, referenceVerdict, referenceAmount, referenceScope)[0];
@@ -7334,7 +7383,13 @@ function calculateAndRenderCaseResult() {
 
             const claimAmounts = multiAmounts040(c, actualV);
             const referenceClaims = acceptedOutcome ? claimAmounts : c.claims040?.map(claim => claim.model);
-            const playerVerdictLabel = describeJudgment(actualV, c, actualAmt, actualScope, claimAmounts);
+            const pointIssues = [];
+            if (written?.reversed) pointIssues.push('zamieniono zobowiązanego i uprawnionego');
+            if (written?.mixed) pointIssues.push('brak nakazu usunięcia ' + (c.id === 'case_10' ? 'recenzji' : 'zdjęcia'));
+            if (written?.exceeds) pointIssues.push('kwota przekracza żądanie');
+            if (written?.missingRest) pointIssues.push('brak oddalenia w pozostałej części');
+            if (written?.extraDismiss) pointIssues.push('dodatkowe oddalenie przy pełnym uwzględnieniu');
+            const playerVerdictLabel = pointIssues.length ? state.judgmentDraft.operative.join(' ') : describeJudgment(actualV, c, actualAmt, actualScope, claimAmounts);
             const correctVerdictLabel = describeJudgment(referenceVerdict, c, referenceAmount, referenceScope, referenceClaims);
             let modelReason = c.modelReason;
             if (isSettlement) modelReason = settlementTerms(c);
@@ -7346,10 +7401,10 @@ function calculateAndRenderCaseResult() {
                 : selectedLaw;
 
             const playerCostsText = formatCostsText(state.selectedCostsRuling, c);
-            const modelCosts = formatCostsText(referenceCosts, c, referenceVerdict, referenceAmount, rubric?.percent, acceptedOutcome && costsCorrect && state.costRef043);
+            const modelCosts = formatCostsText(referenceCosts, c, referenceVerdict, referenceAmount, rubric?.percent ?? null, acceptedOutcome && costsCorrect && state.costRef043);
             const correctCostsText = rubric ? modelCosts + ' ' + rubric.reason : modelCosts;
 
-            state.sessionResults[state.currentSessionIndex] = {
+            const result = {
                 caseObj: c,
                 evidence314:evidenceResult314,
                 activeEvidence314:c.activeEvidence.map(e=>({...e})),
@@ -7358,6 +7413,10 @@ function calculateAndRenderCaseResult() {
                 judgment: state.judgmentDraft,
                 operative: numberedPoints(state.judgmentDraft.operative).map(p => p.number + ' ' + p.body).join('\n'),
                 playerVerdictLabel,
+                pointIssues,
+                amountMatches,
+                reversed:!!written?.reversed,
+                missingOrder:!!written?.mixed,
                 correctVerdictLabel,
                 playerCostsText,
                 correctCostsText,
@@ -7375,19 +7434,31 @@ function calculateAndRenderCaseResult() {
                 isFullyCorrect
             };
 
-            const result = state.sessionResults[state.currentSessionIndex];
             const enteredPoints107=state.d314?.ui090?.points||[];
             result.unrequestedInterest107=!isSettlement&&!c.interest040&&enteredPoints107.some(p=>p.type==='pay'&&p.interest&&p.interest!=='none');
             result.manualReview100=!!(!isSettlement&&((enteredPoints107.some(p=>p.type==='remedy'&&p.text?.trim())&&!matchRemedy100(c,enteredPoints107.filter(p=>p.type==='remedy')))||dismissReview107(enteredPoints107,actualV)));
             const assessment = judgmentAssessment(result, state.interestChoice040, splitCorrect);
-            result.assessment = assessment;renderAssessment066(result);
+            result.assessment = assessment;
             result.lesson = caseLesson(result);
+            result.modelDisplayReason=isSettlement ? modelReason : modelReason+(c.alternativeLawIds.length?' W zależności od rozstrzygnięcia dopuszczalne są również inne podstawy prawne.':'')+(c.modelRange && !alternativeDismiss?' Dopuszczalny dydaktyczny przedział kwoty: '+(c.modelRange[0]===c.modelRange[1]?formatPLN(c.modelRange[0]):c.modelRange.map(formatPLN).join('–'))+' zł.':'')+(c.acceptedScopes.length?' Dopuszczalny jest również skuteczny węższy nakaz wskazany w opcjach.':'');
+            result.modelFeedback=assessment.text.replace(/\.?$/, '.')+(expectedCosts.includes('MUTUAL')&&expectedCosts.includes('SPLIT_COSTS')?' Model dopuszcza stosunkowe rozdzielenie lub wzajemne zniesienie kosztów zależnie od okoliczności.':'')+(state.selectedCostsRuling==='ART101'&&!costsCorrect?' Brak przesłanek art. 101 KPC: pozwany nie wykazał, że nie dał powodu do wytoczenia sprawy i uznał żądanie przy pierwszej czynności.':'')+(state.selectedCostsRuling==='ART102'&&!costsCorrect?' W aktach nie ustalono szczególnie uzasadnionego przypadku wymaganego przez art. 102 KPC.':'');
+            if (acceptedOutcome && !isSettlement && (c.fullOrders || c.modelRange || alternativeScope || alternativeDismiss)) {
+                result.modelFeedback += ' Dopuszczalny wariant w tej sprawie: ' + correctVerdictLabel + '.';
+            }
+            if(c.interest040&&!isSettlement){result.modelFeedback+=' '+(interestCorrect?'Rozstrzygnięcie odsetkowe zgodne z zakresem uwzględnionego żądania.':'Błąd odsetek: oczekiwane odsetki ustawowe za opóźnienie od '+c.interest040.date.split('-').reverse().join('.')+' r. w zakresie zasądzonego roszczenia.');}
+            if(isSettlement)result.modelFeedback+=' '+settlementTerms(c);else if(c.claims040){result.modelFeedback+=' Rozliczenie roszczeń: '+c.claims040.map((r,i)=>r.max?r.label+' – gracz '+formatPLN(multiAmounts040(c,actualV)[i])+' zł; model '+formatPLN(r.minOk)+(r.minOk===r.maxOk?'':'–'+formatPLN(r.maxOk))+' zł':'').filter(Boolean).join('; ')+'.';}
+            const partial=partial103(c);
+            if(partial) finalizePartial103(result,partial);
+            result.archive316=makeSnapshot316(result);
+            state.sessionResults[state.currentSessionIndex]=result;
+            if(!state.practice316) saveJudgment(result.archive316);
+            renderAssessment066(result);
             renderCaseLesson(result);
             for (const id of ['news-tag', 'res-verdict-status-badge']) {
                 const badge = document.getElementById(id);
-                badge.textContent = assessment.text;
+                badge.textContent = result.assessment.text;
                 badge.className = 'judgment-status';
-                badge.dataset.tone = assessment.tone;
+                badge.dataset.tone = result.assessment.tone;
             }
             renderNewspaper064(c,result);
 
@@ -7397,11 +7468,12 @@ function calculateAndRenderCaseResult() {
             document.getElementById('res-player-law').textContent = isSettlement ? playerLawCode : `Podstawa: ${playerLawCode} ${lawCorrect ? '✓' : '✗'}`;
 
             document.getElementById('res-correct-verdict').textContent = correctVerdictLabel;
-            document.getElementById('res-correct-costs').textContent = `Koszty: ${correctCostsText}`;
+            document.getElementById('res-correct-costs').textContent = `Koszty: ${result.correctCostsText}`;
             document.getElementById('res-correct-law').textContent = `Podstawa: ${state.sessionResults[state.currentSessionIndex].correctLawCode}`;
 
             document.getElementById('second-instance-result-box').classList.add('hidden');
             document.getElementById('copy-protocol-feedback').classList.add('hidden');
+            q316('copy-manual').hidden=true;
             const appealBtn = document.getElementById('btn-check-appeal');
             appealBtn.classList.toggle('hidden', isSettlement);
 
@@ -7415,8 +7487,10 @@ function calculateAndRenderCaseResult() {
             if (_srcEl) {
                 _srcEl.replaceChildren();
                 if (c.realSourceUrl) {
+                    const urls = new Set();
                     const addSourceLink = (url, label) => {
-                        if (!url) return;
+                        if (!url || urls.has(url)) return;
+                        urls.add(url);
                         const a = document.createElement('a');
                         a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
                         a.className = 'block text-emerald-900 underline font-semibold py-1';
@@ -7428,7 +7502,7 @@ function calculateAndRenderCaseResult() {
                     addSourceLink(c.realRegistryUrl, c.realCourtName === 'Sąd Najwyższy' ? 'Oficjalna baza Sądu Najwyższego' : 'Wyszukiwarka SAOS');
                     const note = document.createElement('span');
                     note.className = 'block text-stone-600 mt-1';
-                    note.textContent = 'Sygnatura do skopiowania: ' + c.realSourceSignature + '. Wyszukiwanie prowadzi do wyników, nie bezpośrednio do wyroku. Dostępność publikacji zależy od portalu.';
+                    note.textContent = 'Sygnatura do skopiowania: ' + c.realSourceSignature + '. Dostępność publikacji zależy od portalu.';
                     _srcEl.appendChild(note);
                 } else {
                     _srcEl.textContent = 'Brak przypisanego orzeczenia. Sygnatura sprawy w grze jest fikcyjna.';
@@ -7439,13 +7513,8 @@ function calculateAndRenderCaseResult() {
             document.getElementById('result-judgment').innerHTML = judgmentMarkup(r313.judgment);
             document.getElementById('res-model-facts').textContent=c.modelFacts317||c.kazus;
             evidenceReview064(c,result);
-            document.getElementById('res-model-reason').textContent=isSettlement ? modelReason : modelReason+(c.alternativeLawIds.length?' W zależności od rozstrzygnięcia dopuszczalne są również inne podstawy prawne.':'')+(c.modelRange && !alternativeDismiss?' Dopuszczalny dydaktyczny przedział kwoty: '+(c.modelRange[0]===c.modelRange[1]?formatPLN(c.modelRange[0]):c.modelRange.map(formatPLN).join('–'))+' zł.':'')+(c.acceptedScopes.length?' Dopuszczalny jest również skuteczny węższy nakaz wskazany w opcjach.':'');
-            document.getElementById('res-model-feedback').textContent=assessment.text.replace(/\.?$/, '.')+(expectedCosts.includes('MUTUAL')&&expectedCosts.includes('SPLIT_COSTS')?' Model dopuszcza stosunkowe rozdzielenie lub wzajemne zniesienie kosztów zależnie od okoliczności.':'')+(state.selectedCostsRuling==='ART101'&&!costsCorrect?' Brak przesłanek art. 101 KPC: pozwany nie wykazał, że nie dał powodu do wytoczenia sprawy i uznał żądanie przy pierwszej czynności.':'')+(state.selectedCostsRuling==='ART102'&&!costsCorrect?' W aktach nie ustalono szczególnie uzasadnionego przypadku wymaganego przez art. 102 KPC.':'');
-            if (acceptedOutcome && !isSettlement && (c.fullOrders || c.modelRange || alternativeScope || alternativeDismiss)) {
-                document.getElementById('res-model-feedback').textContent += ' Dopuszczalny wariant w tej sprawie: ' + correctVerdictLabel + '.';
-            }
-            if(c.interest040&&!isSettlement){document.getElementById('res-model-feedback').textContent+=' '+(interestCorrect?'Rozstrzygnięcie odsetkowe zgodne z zakresem uwzględnionego żądania.':'Błąd odsetek: oczekiwane odsetki ustawowe za opóźnienie od '+c.interest040.date.split('-').reverse().join('.')+' r. w zakresie zasądzonego roszczenia.');}
-            if(c.claims040){document.getElementById('res-model-feedback').textContent+=' Rozliczenie roszczeń: '+c.claims040.map((r,i)=>r.label+' – gracz '+formatPLN(multiAmounts040(c,actualV)[i])+' zł; model '+formatPLN(r.minOk)+(r.minOk===r.maxOk?'':'–'+formatPLN(r.maxOk))+' zł').join('; ')+'.';}
+            document.getElementById('res-model-reason').textContent=result.modelDisplayReason;
+            document.getElementById('res-model-feedback').textContent=result.modelFeedback;
             appealBtn.textContent=actualV==='ODRZUCIC'?'Sprawdź zażalenie (symulacja)':'Sprawdź apelację (symulacja)';
             document.getElementById('res-real-explanation').textContent = c.realExplanation;
             document.getElementById('res-real-judgment-ref').textContent = c.realJudgmentRef || c.realCourtName;
@@ -7459,6 +7528,7 @@ function calculateAndRenderCaseResult() {
             }
 
             showScreen('screen-result');
+            if (result.partial103) renderPartialResult103(result);
         
 }
 
@@ -7537,6 +7607,9 @@ function renderSecondInstanceAppeal() {
                 ...(res.evidence314?.lines||[])
             ].join('\n');
 
+            const manual=q316('copy-manual');
+            manual.hidden=true;
+            q316('copy-protocol-feedback').classList.add('hidden');
             const showCopied = () => {
                 playPaperSound();
                 const fb = document.getElementById('copy-protocol-feedback');
@@ -7555,13 +7628,19 @@ function renderSecondInstanceAppeal() {
                 try { ok = document.execCommand('copy'); } catch (e) {}
                 ta.remove();
                 if (ok) showCopied();
+                else {
+                    manual.hidden=false;
+                    const field=manual.querySelector('textarea');
+                    field.value=text;
+                    field.focus();
+                    field.select();
+                }
             };
 
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(showCopied).catch(legacyCopy);
-            } else {
-                legacyCopy();
-            }
+            try {
+                if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(showCopied,legacyCopy);
+                else legacyCopy();
+            } catch { legacyCopy(); }
         }
 
         function nextCase() {
@@ -7851,25 +7930,38 @@ const judgmentPrefix = 'symulator_sadu_judgment_';
 let storageError316 = '', archive316 = [];
 const unsavedJudgments = new Map();
 
+let invalidArchiveCount = 0;
 function readJudgmentArchive() {
     const records = new Map();
-    const isJudgment = record => record && typeof record.id === 'string'
-        && typeof record.operative === 'string' && typeof record.title === 'string';
+    invalidArchiveCount = 0;
+    const strings = list => Array.isArray(list) && list.every(x => typeof x === 'string');
+    const isJudgment = a => a && typeof a.id === 'string' && a.id.trim()
+        && typeof a.operative === 'string' && typeof a.title === 'string'
+        && typeof a.date === 'string' && Number.isFinite(Date.parse(a.date))
+        && (a.log == null || strings(a.log)) && (a.evidence == null || strings(a.evidence))
+        && (a.decisions == null || (Array.isArray(a.decisions) && a.decisions.every(d =>
+            d && typeof d.title === 'string' && typeof d.decision === 'string' && (d.reason == null || typeof d.reason === 'string'))))
+        && (a.judgment == null || (strings(a.judgment.operative) && strings(a.judgment.costs)))
+        && (a.poolCycle == null || (Number.isInteger(a.poolCycle) && a.poolCycle >= 0));
+    function collect(a, key = null) {
+        if (isJudgment(a) && (key === null || key === judgmentPrefix + a.id)) records.set(a.id, a);
+        else invalidArchiveCount++;
+    }
     try {
         try {
             const legacy = JSON.parse(localStorage.getItem(ARCHIVE_KEY316) || '[]');
-            for (const record of legacy) if (isJudgment(record)) records.set(record.id, record);
+            if (Array.isArray(legacy)) legacy.forEach(a => collect(a)); else invalidArchiveCount++;
         } catch {
-            storageError316 = 'Nie udało się odczytać starego formatu archiwum.';
+            invalidArchiveCount++;
         }
         for (let i = 0; i < localStorage.length; i++) {
             const key = localStorage.key(i);
             if (!key?.startsWith(judgmentPrefix)) continue;
             try {
                 const record = JSON.parse(localStorage.getItem(key));
-                if (isJudgment(record) && key === judgmentPrefix + record.id) records.set(record.id, record);
+                collect(record, key);
             } catch {
-                storageError316 = 'Pominięto uszkodzony wpis w archiwum.';
+                invalidArchiveCount++;
             }
         }
         for (const [id, record] of unsavedJudgments) records.set(id, record);
@@ -7887,6 +7979,21 @@ function refreshUsedCases() {
     state.usedCaseIds = new Set(CASE_POOL.filter(c => used.has(c.id)).map(c => c.id));
 }
 
+function showUnsavedJudgments() {
+    const field = q316('archive-recovery');
+    field.value = [...unsavedJudgments.values()].map(a =>
+        [a.title, a.partial103?.text, judgmentText(a.judgment), a.law, a.status, a.feedback, a.appeal, ...a.log]
+            .filter(Boolean).join('\n')).join('\n\n');
+    field.hidden = false;
+    field.focus();
+    field.select();
+}
+function retryJudgments() {
+    if (!mayCommitDraft()) return;
+    for (const a of [...unsavedJudgments.values()]) saveJudgment(a);
+    if (!unsavedJudgments.size) flushDraft();
+}
+
 function saveJudgment(record) {
     try {
         localStorage.setItem(judgmentPrefix + record.id, JSON.stringify(record));
@@ -7899,6 +8006,10 @@ function saveJudgment(record) {
     archive316 = [record, ...archive316.filter(item => item.id !== record.id)];
     refreshUsedCases();
     q316('storage-note316').textContent = storageError316;
+    const warning = q316('archive-warning');
+    warning.hidden = !unsavedJudgments.size;
+    q316('archive-recovery').hidden = true;
+    q316('archive-recovery').value = '';
 }
 
 window.addEventListener('storage', event => {
@@ -7968,7 +8079,7 @@ function requestNewDocket() {
 
 function nextUnfinished316(){for(let step=1;step<=state.sessionCases.length;step++){const i=(state.currentSessionIndex+step)%state.sessionCases.length;if(!state.sessionResults[i])return i;}return -1;}
 
-function makeSnapshot316(r){const c=r.caseObj;return {id:state.docketId+'-'+c.id,caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:q316('res-model-facts').textContent,modelReason:q316('res-model-reason').textContent,feedback:[q316('res-model-feedback').textContent, ...(r.lesson?.paragraphs || [])].join('\n\n'),status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,reason:d.reason})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
+function makeSnapshot316(r){const c=r.caseObj;return {id:state.docketId+'-'+c.id,caseId:c.id,poolCycle:state.poolCycle,title:c.title,signature:c.signature,category:c.category,parties:c.plaintiff+' / '+c.defendant,date:new Date().toISOString(),version:APP_VERSION,practice:!!state.practice316,difficulty:state.settings.difficulty316,kind:r.judgment.title,judgment:r.judgment,operative:r.operative,costs:numberedPoints(r.judgment.costs,r.judgment.operative.length).map(p=>p.number+' '+p.body).join('\n'),law:r.playerLawCode,verdict:r.playerVerdictLabel,modelVerdict:r.correctVerdictLabel,modelCosts:r.correctCostsText,modelLaw:r.correctLawCode,modelFacts:c.modelFacts317||c.kazus,modelReason:r.modelDisplayReason,feedback:[r.modelFeedback, ...(r.partial103 ? [] : r.lesson?.paragraphs || [])].join('\n\n'),status:r.assessment.text,evidenceWarning:!!r.evidence314?.material,log:[...(r.evidence314?.log||[])],evidence:[...(r.evidence314?.lines||[])],decisions:(r.evidence314?.decisions||[]).map(d=>({title:d.title,decision:d.decision,reason:d.reason})),appeal:r.isSettlement?'Ugoda: kontrola instancyjna nie jest symulowana.':'Nie sprawdzono kontroli instancyjnej.'};}
 
 
 function closePanel316(name){q316('modal-'+name+'316').hidden=true;}
@@ -8036,10 +8147,10 @@ function returnToDocket() {
     else showScreen(main.screen);
     syncSessionUI();
 }
-function archiveHeader064(a,expanded=false){const e=escHtml;return `<details class="item316" ${expanded?'open':''}><summary>${e(a.title)}<small>${e(a.signature)} · ${e(new Date(a.date).toLocaleString('pl-PL'))} · v${e(a.version)}${a.practice?' · ćwiczenie':''}</small><small>${e(a.status)}</small>${a.evidenceWarning?'<small>Zastrzeżenia dowodowe</small>':''}</summary>`;}
-function snapshotMarkup316(a,expanded=false){const e=escHtml;const para=(label,text)=>`<h4>${e(label)}</h4><p>${e(text||'—')}</p>`;const rows=(a.log||[]).map(x=>'<li>'+e(x)+'</li>').join('');const decisions=(a.decisions||[]).map(d=>'<li>'+e(d.title+': '+({auto:'w aktach',pending:'nie przeprowadzono',admit:'przeprowadzono',omit:'pominięto'}[d.decision]||d.decision)+(d.reason?' / '+(REASONS_OMIT314[d.reason]||d.reason):''))+'</li>').join('');return `${archiveHeader064(a,expanded)}${Array.isArray(a.judgment?.operative) && Array.isArray(a.judgment?.costs) ? judgmentMarkup(a.judgment) : para(a.kind||'Orzeczenie',a.operative)+para('Koszty',a.costs)}${para('Wybrana podstawa prawna',a.law)}${para('Ocena',a.feedback)}${para('Modelowe rozwiązanie',a.modelVerdict+' / '+a.modelLaw+' / '+a.modelCosts)}${para('Ustalenia modelowe',a.modelFacts)}${para('Uzasadnienie modelowe',a.modelReason)}${para('Kontrola instancyjna',a.appeal)}<h4>Protokół rozprawy</h4><ol style="list-style:decimal;padding-left:22px">${rows||'<li>Brak zapisanych czynności.</li>'}</ol><h4>Decyzje dowodowe</h4><ul style="list-style:disc;padding-left:22px">${decisions}</ul>${para('Uwagi dowodowe',(a.evidence||[]).join('\n'))}</details>`;}
+function archiveHeader064(a,expanded=false){const e=escHtml;return `<details class="item316" ${expanded?'open':''}><summary>${e(a.title)}<small>${e(a.signature||'brak danych')} · ${e(new Date(a.date).toLocaleString('pl-PL'))} · v${e(a.version||'brak danych')}${a.practice?' · ćwiczenie':''}</small><small>${e(a.status||'brak danych')}</small>${a.evidenceWarning?'<small>Zastrzeżenia dowodowe</small>':''}</summary>`;}
+function snapshotMarkup316(a,expanded=false){const e=escHtml;const para=(label,text)=>`<h4>${e(label)}</h4><p>${e(text||'—')}</p>`;const rows=(a.log||[]).map(x=>'<li>'+e(x)+'</li>').join('');const decisions=(a.decisions||[]).map(d=>'<li>'+e(d.title+': '+({auto:'w aktach',pending:'nie przeprowadzono',admit:'przeprowadzono',omit:'pominięto'}[d.decision]||d.decision)+(d.reason?' / '+(REASONS_OMIT314[d.reason]||d.reason):''))+'</li>').join('');return `${archiveHeader064(a,expanded)}${Array.isArray(a.judgment?.operative) && Array.isArray(a.judgment?.costs) && ['signature','date','title','court','division','intro','footer'].every(key=>typeof a.judgment[key]==='string') ? judgmentMarkup(a.judgment) : para(a.kind||'Orzeczenie',a.operative)+para('Koszty',a.costs)}${para('Wybrana podstawa prawna',a.law)}${para('Ocena',a.feedback)}${para('Modelowe rozwiązanie',[a.modelVerdict,a.modelLaw,a.modelCosts].filter(Boolean).join(' / '))}${para('Ustalenia modelowe',a.modelFacts)}${para('Uzasadnienie modelowe',a.modelReason)}${para('Kontrola instancyjna',a.appeal)}<h4>Protokół rozprawy</h4><ol style="list-style:decimal;padding-left:22px">${rows||'<li>Brak zapisanych czynności.</li>'}</ol><h4>Decyzje dowodowe</h4><ul style="list-style:disc;padding-left:22px">${decisions}</ul>${para('Uwagi dowodowe',(a.evidence||[]).join('\n'))}</details>`;}
 function openArchive316(){if(busy316())return;readJudgmentArchive();q316('archive-search316').value='';q316('modal-archive316').hidden=false;renderArchive316();}
-function renderArchive316(){const query=normalizeSearchText(q316('archive-search316').value);const matches=archive316.filter(a=>normalizeSearchText(a.title+' '+a.signature+' '+a.category).includes(query));q316('archive-status316').textContent=storageError316||`Zapisane orzeczenia: ${archive316.length}. Wyświetlono: ${matches.length}.`;q316('archive-list316').innerHTML=matches.map(a=>archiveHeader064(a)+'</details>').join('')||'<p>Brak zapisanych orzeczeń spełniających kryteria.</p>';
+function renderArchive316(){const query=normalizeSearchText(q316('archive-search316').value);const matches=archive316.filter(a=>normalizeSearchText(a.title+' '+a.signature+' '+a.category).includes(query));q316('archive-status316').textContent=storageError316||`Zapisane orzeczenia: ${archive316.length}. Wyświetlono: ${matches.length}.`;if(invalidArchiveCount)q316('archive-status316').textContent+=' Pominięte uszkodzone wpisy: '+invalidArchiveCount+'.';q316('archive-list316').innerHTML=matches.map(a=>archiveHeader064(a)+'</details>').join('')||'<p>Brak zapisanych orzeczeń spełniających kryteria.</p>';
  q316('archive-list316').querySelectorAll('details').forEach((el,i)=>{
    el.addEventListener('toggle',function openArchive(){
      if(!el.open||!el.isConnected)return;
@@ -8424,7 +8535,7 @@ function supplementsOK040(c) {const main=c.laws.find(l=>l.id===state.selectedLaw
 
 function syncLaw040(c=getCurrentCase()){q040('law-combined040').textContent=lawText040(c);q040('sidebar-selected-law').textContent=lawText040(c);q040('verdict-doc-law').textContent=lawText040(c);}
 
-function multiAmounts040(c,v=state.selectedVerdict){if(!c.claims040)return null;return c.claims040.map((r,i)=>v==='UWZGLEDNIC'?r.max:v==='CZESCIOWO'?(state.amounts040?.[i]??0):0);}
+function multiAmounts040(c,v=state.selectedVerdict){if(!c.claims040)return null;if(v===state.selectedVerdict&&['UWZGLEDNIC','CZESCIOWO'].includes(v)&&state.d314?.ui090?.active&&state.d314.ui090.points.length)return derive090(c,state.d314.ui090.points).amounts;return c.claims040.map((r,i)=>v==='UWZGLEDNIC'?r.max:v==='CZESCIOWO'?(state.amounts040?.[i]??0):0);}
 function multiOK040(c,v){if(!c.claims040)return true;const a=multiAmounts040(c,v);return a.every((x,i)=>x>=c.claims040[i].minOk&&x<=c.claims040[i].maxOk);}
 
 function interestEditable040(c){return !!(c.interest040&&!state.verdictLocked&&['UWZGLEDNIC','CZESCIOWO'].includes(effectiveVerdict(c,state.selectedVerdict)));}
@@ -8524,7 +8635,12 @@ function partialDismissal(c, scope) {
 function chooseHeir042(v){if(state.verdictLocked||getCurrentCase().id!=='case_51')return;state.partialScopeText=v;updateOperativePartText();}
 function showExtras042(){const c=getCurrentCase();renderFullOrderControl(c);q040('heir042').hidden=!(c.id==='case_51'&&state.selectedVerdict==='UWZGLEDNIC');q040('heir-select042').value=state.partialScopeText||'';q040('split042').hidden=!(state.selectedCostsRuling==='SPLIT_COSTS'&&winShare313(c)===null);q040('split-input042').value=state.split042??'';q040('split-rule046').textContent=manualCostSplit(c,state.selectedVerdict,state.awardedAmount)?.reason||'';}
 function manualCostSplit(c, verdict, amount) {
-    if (verdict !== 'CZESCIOWO' || winShare313(c, verdict, amount) !== null) return null;
+    if (verdict !== 'CZESCIOWO') return null;
+    const share = winShare313(c, verdict, amount);
+    if (Number.isFinite(share)) {
+        const percent = Math.round(share * 10000) / 100;
+        return {percent, reason: 'W tym ćwiczeniu udział pozwanego odpowiada stosunkowi zasądzonej kwoty do wartości żądania, po zaokrągleniu do dwóch miejsc po przecinku.'};
+    }
     if (c.id === 'case_03') {
         return {percent: 50, reason: 'W tym ćwiczeniu oba żądania mają równą wagę. Uwzględnienie jednego z dwóch żądań odpowiada połowie.'};
     }
@@ -8705,6 +8821,9 @@ const lawIndex064=new Map(library043.map(l=>{
     return [l.id,{act,num:num.normalize("NFKC"),names,text:normalizeSearchText([l.code,l.text,...names].join(' '))}];
 }));
 function parseLawQuery064(query){
+    const label=normalizeSearchText(query).trim();
+    const exact=library043.find(l=>normalizeSearchText(l.code).trim()===label);
+    if(exact?.articleKey)return {key:exact.articleKey,words:[]};
     let text=normalizeSearchText(query).normalize("NFKC").replace(/(\d)\^(\d)/g,"$1$2").replace(/(\d)\((\d)\)/g,"$1$2").replace(/\bk[.\s]*(p[.\s]*)?c\b/g,(_,p)=>p?' kpc ':' kc ')
         .replace(/\b(?:artykul|art)\.?\s*(?=\d)/g,' ').replace(/(\d)(kc|kpc)\b/g,'$1 $2')
         .replace(/\b(kc|kpc)(?=\d)/g,'$1 ').replace(/[^a-z0-9]+/g,' ').trim();
@@ -8714,8 +8833,9 @@ function parseLawQuery064(query){
     return {act,num,words:parts.filter(t=>t!==act&&t!==num)};
 }
 function lawTextMatches(l,q){
+    if(q.key)return l.articleKey===q.key;
     const row=lawIndex064.get(l.id);
-    return (!q.act||row.act===q.act)&&(!q.num||row.num===q.num)&&q.words.every(t=>row.text.includes(t));
+    return (!q.act||row.act===q.act)&&(!q.num||row.num===q.num)&&q.words.every(t=>row.text.normalize('NFKC').includes(t));
 }
 function highlight064(el,terms){
     if(!terms.length)return;
@@ -9179,6 +9299,12 @@ function judgmentMarkup(doc) {
 function refreshVerdictCostsLine() {
     const c = getCurrentCase();
     if (!c) return;
+    const splitPoint = state.d314?.ui090?.active && state.d314.ui090.points.find(p=>p.type==='cost' && p.cost==='SPLIT_COSTS');
+    if (splitPoint && !validSplit090(splitPoint.split) && state.selectedVerdict!=='UGODA') {
+        state.judgmentDraft=null;
+        q040('judgment-preview').textContent='Uzupełnij punkty sentencji, aby zobaczyć podgląd.';
+        return;
+    }
     syncChoice064(c);
     if (!state.verdictLocked) state.judgmentDate = courtDateToday();
     state.judgmentDraft = buildCourtJudgment(c);
@@ -9349,7 +9475,7 @@ function unpackDocket(data) {
     });
     const results = {}, progress = {};
     for (const [i, r] of Object.entries(data.results)) {
-        if (!cases[i] || r.archive316?.caseId !== cases[i].id || !r.assessment) throw Error('Niepełny wynik');
+        if (!cases[i] || r?.archive316?.caseId !== cases[i].id || !r.assessment) { draftNotice('Pominięto niepełny wynik. Pozostałe sprawy zostały zachowane.'); continue; }
         const {authority064:legacyAuthority,...saved}=r;results[i] = {...saved, caseObj: cases[i]};
     }
     for (const c of cases) {
@@ -9384,7 +9510,7 @@ function draftNotice(message) {
 
 function flushDraft() {
     clearTimeout(draftTimer);
-    if (!draftReady || loadingCase || resumeScreen || busy316()) return;
+    if (unsavedJudgments.size || !draftReady || loadingCase || resumeScreen || busy316()) return;
     try {
         const screen = currentScreen316();
         snapshotCaseProgress();
@@ -9483,13 +9609,15 @@ function mobileReading() { return window.matchMedia('(max-width: 767px)').matche
 let notesOrigin064=null;
 function openNotebook(){
     const book=q040('notebook064');
-    if(book.getBoundingClientRect().top>120)notesOrigin064={id:state.loadedCaseId,stage:state.currentStage,y:window.scrollY};
+    notesOrigin064={focus:document.activeElement,id:state.loadedCaseId,stage:state.currentStage,y:window.scrollY};
     book.scrollIntoView({block:'start',behavior:'instant'});
+    q040('back064')?.focus({preventScroll:true});
 }
 function returnFromNotes064(){
     if(notesOrigin064?.id===state.loadedCaseId&&notesOrigin064.stage===state.currentStage)
         window.scrollTo({top:notesOrigin064.y,behavior:'instant'});
     else q040('stage-'+state.currentStage).scrollIntoView({block:'start'});
+    if(notesOrigin064?.focus?.isConnected&&notesOrigin064.id===state.loadedCaseId&&notesOrigin064.stage===state.currentStage)notesOrigin064.focus.focus({preventScroll:true});
     notesOrigin064=null;
 }
 
@@ -9881,7 +10009,8 @@ function caseLesson(result) {
     const paragraphs = [], sources = new Set();
     function explain(text, ...refs) { paragraphs.push(text); refs.forEach(ref => sources.add(ref)); }
     if (meritsError) {
-        if (result.actualVerdict === 'ODRZUCIC' && c.correctVerdict !== 'ODRZUCIC') {
+        if (result.pointIssues?.length) explain('W sentencji ' + result.pointIssues.join(', ') + '.');
+        else if (result.actualVerdict === 'ODRZUCIC' && c.correctVerdict !== 'ODRZUCIC') {
             explain('Odrzucenie ' + (c.nonContentious ? 'wniosku' : 'pozwu') + ' kończy sprawę bez oceny żądania. W tym kazusie model przewiduje rozpoznanie żądania na podstawie dowodów.');
         }
         if (c.id === 'case_53') {
@@ -9926,7 +10055,7 @@ function caseLesson(result) {
     if (!result.costsCorrect) {
         const type = costOptions313(c, result.actualVerdict, result.actualAmount, result.actualScope)[0];
         const split = manualCostSplit(c, result.actualVerdict, result.actualAmount);
-        const expected = formatCostsText(type, c, result.actualVerdict, result.actualAmount, split?.percent, false);
+        const expected = formatCostsText(type, c, result.actualVerdict, result.actualAmount, split?.percent ?? null, false);
         explain('Koszty w Twoim orzeczeniu: ' + result.playerCostsText + ' Przy takim wyniku sprawy model dopuszcza następujące rozliczenie: ' + expected);
     }
     if(result.manualReview100&&dismissReview107(state.d314?.ui090?.points||[],result.actualVerdict))explain('Własny opis zakresu oddalenia wymaga porównania z całym żądaniem i pozostałymi punktami sentencji. Program nie potwierdza automatycznie jego kompletności.');
@@ -9951,7 +10080,7 @@ function renderCaseLesson(result) {
         p.textContent = text;
         content.append(p);
     }
-    for (const key of lesson.sources) {
+    for (const key of lesson.sources || []) {
         const ev = (result.activeEvidence314 || result.caseObj.evidence).find(doc => doc.id === key.split('#')[0]);
         if (!ev) continue;
         const button = document.createElement('button');
@@ -9963,9 +10092,6 @@ function renderCaseLesson(result) {
     }
 }
 
-const databaseIssues = validateCaseDatabase();
-if (databaseIssues.length) console.error("Kontrola bazy 0.6.6:", databaseIssues);
-else console.info("Kontrola bazy 0.6.6: 80 kazusów, 160 dowodów podstawowych.");
 
 /* 0.6.6: testy techniczne, uruchamiane wyłącznie w trybie selftest. */
 function runLegacyTests090() {
@@ -10127,9 +10253,17 @@ function formatProtocol066(log,times){return log.map((x,i)=>{const t=times?.[i];
 // 0.6.6: akta, protokół i ocena opisowa.
 function cleanProceedings066(d){const copy={...d,decisions:{},log:[...(d.log||[])]};for(const [id,v] of Object.entries(d.decisions||{}))copy.decisions[id]={decision:v.decision,reason:v.reason||'',reasonDraft:v.reasonDraft||v.reason||''};const keep=copy.log.map((x,i)=>({x,i})).filter(({x})=>!/^Ocena dowodu|^Wyczyszczono ocenę/.test(x));copy.log=keep.map(({x})=>x);copy.times066=keep.map(({i})=>d.times066?.[i]||null);delete copy.assessed;return copy;}
 function recordJudgment066(c){if(state.d314.log.slice(state.d314.ui090?.roundStart100||0).some(x=>x.startsWith('Ogłoszono orzeczenie:')||x.startsWith('Wydano postanowienie na posiedzeniu niejawnym:')))return;const j=state.judgmentDraft;pushProtocol066((c.id==='case_54'&&state.selectedVerdict==='ODRZUCIC'?'Wydano postanowienie na posiedzeniu niejawnym: ':'Ogłoszono orzeczenie: ')+(j?judgmentText(j):c.signature));renderProceduralLog();}
-function renderAssessment066(r){const host=q316('assessment066');const c=r.caseObj;const rows=[['Rozstrzygnięcie',r.manualReview100?null:r.verdictCorrect,r.playerVerdictLabel,r.correctVerdictLabel],['Kwota lub zakres',r.isSettlement||r.manualReview100?null:r.verdictCorrect?r.amountClose:null,r.playerVerdictLabel,r.correctVerdictLabel],['Podstawa prawna',r.isSettlement?null:r.lawCorrect,r.playerLawCode,r.correctLawCode],['Odsetki',r.isSettlement||(!c.interest040&&!r.unrequestedInterest107)?null:r.interestCorrect,r.unrequestedInterest107?'Zasądzono odsetki nieobjęte żądaniem.':'',c.interest040?.date||(r.unrequestedInterest107?'Bez odsetek.':'')],['Koszty',r.costsCorrect,r.playerCostsText,r.correctCostsText]];host.innerHTML='<h3 class="font-bold text-base">Ocena poszczególnych elementów</h3>'+rows.map(([t,ok,actual,model])=>`<div class="assess066"><strong>${escHtml(t)}</strong><span style="color:${ok===null?'#57534e':ok?'#166534':'#991b1b'}">${ok===null?'Nie dotyczy / nie oceniono':ok?'Prawidłowe':'Do poprawy'}</span>${ok===false?`<small>${actual?'Twoja decyzja: '+escHtml(actual)+'<br>':''}${model?'Model: '+escHtml(model):''}</small>`:''}</div>`).join('')+'<p class="text-sm mt-2">Postępowanie dowodowe: '+(r.evidence314.material?'zastrzeżenia do omówienia.':'brak stwierdzonych istotnych pominięć.')+'</p>';}
+function renderAssessment066(r){const host=q316('assessment066');const c=r.caseObj;const rows=[['Rozstrzygnięcie',r.manualReview100?null:r.verdictCorrect,r.playerVerdictLabel,r.correctVerdictLabel],[r.pointIssues?.length?'Treść sentencji':'Kwota lub zakres',r.isSettlement||r.manualReview100?null:r.verdictCorrect?r.amountClose:null,r.playerVerdictLabel,r.correctVerdictLabel],['Podstawa prawna',r.isSettlement?null:r.lawCorrect,r.playerLawCode,r.correctLawCode],['Odsetki',r.isSettlement||(!c.interest040&&!r.unrequestedInterest107)?null:r.interestCorrect,r.interestCorrect?'':interestIssues(r,state.interestChoice040).join(', '),c.interest040?interestLabel(c.interest040.kind)+' od '+c.interest040.date.split('-').reverse().join('.'): (r.unrequestedInterest107?'Bez odsetek.':'')],['Koszty',r.costsCorrect,r.playerCostsText,r.correctCostsText]];
+    if(r.reversed||r.missingOrder){
+        const issues=[];
+        if(c.claimedAmount)issues.push(['Kwota',r.amountMatches,formatPLN(r.actualAmount)+' zł',r.correctVerdictLabel]);
+        if(r.reversed)issues.push(['Kierunek zapłaty',false,r.playerVerdictLabel,r.correctVerdictLabel]);
+        if(r.missingOrder)issues.push(['Nakaz usunięcia',false,'Pominięto nakaz.',r.correctVerdictLabel]);
+        rows.splice(1,1,...issues);
+    }
+    host.innerHTML='<h3 class="font-bold text-base">Ocena poszczególnych elementów</h3>'+rows.map(([t,ok,actual,model])=>`<div class="assess066"><strong>${escHtml(t)}</strong><span style="color:${ok===null?'#57534e':ok?'#166534':'#991b1b'}">${ok===null?'Nie dotyczy / nie oceniono':ok?'Prawidłowe':'Do poprawy'}</span>${ok===false?`<small>${actual?'Twoja decyzja: '+escHtml(actual)+'<br>':''}${model?'Model: '+escHtml(model):''}</small>`:''}</div>`).join('')+'<p class="text-sm mt-2">Postępowanie dowodowe: '+(r.evidence314.material?'zastrzeżenia do omówienia.':'brak stwierdzonych istotnych pominięć.')+'</p>';}
 function renderInterviewNotes066(){const host=q316('interview-notes066');if(!host)return;const c=getCurrentCase();const records=state.d314?.interviews||{};host.innerHTML=(hearingQuestions[c.id]||[]).flatMap(p=>[...new Set([...(records[p.id]?.rounds100||[]).flat(),...(records[p.id]?.asked||[])])].map(i=>p.questions[i]&&`<article class="rounded-lg border border-amber-800 p-2 text-amber-100"><strong>${escHtml(p.speaker)}</strong><p>${escHtml(p.questions[i][0])}</p><p>„${escHtml(p.questions[i][1])}”</p></article>`)).filter(Boolean).join('')||'<p class="text-amber-200/70 text-xs">Brak zapisanych odpowiedzi.</p>';}
-function renderFileIndex066(){const c=getCurrentCase(),host=q316('file-index066');host.innerHTML=`<p class="font-semibold">${escHtml(c.title)}</p><p>${escHtml(c.reviewTopic066||c.title)}</p><details class="fold066"><summary>Spis dokumentów w aktach</summary><ol style="list-style:decimal;padding-left:22px">${c.evidence.map(e=>'<li>'+escHtml(e.title)+'</li>').join('')}</ol></details>`;q316('file-claim066').textContent=c.nonContentious?'Wniosek':'Pozew';q316('file-defense066').textContent=c.id==='case_54'?'Informacja o doręczeniu':c.nonContentious?'Stanowisko uczestnika':'Odpowiedź na pozew';}
+function renderFileIndex066(){const c=getCurrentCase(),host=q316('file-index066');host.innerHTML=`<p class="font-semibold">${escHtml(c.title)}</p><p>${escHtml(c.reviewTopic066||c.title)}</p><details class="fold066"><summary>Spis dokumentów w aktach</summary><ol style="list-style:decimal;padding-left:22px">${(c.activeEvidence||c.evidence).map(e=>'<li>'+escHtml(e.title)+'</li>').join('')}</ol></details>`;q316('file-claim066').textContent=c.nonContentious?'Wniosek':'Pozew';q316('file-defense066').textContent=c.id==='case_54'?'Informacja o doręczeniu':c.nonContentious?'Stanowisko uczestnika':'Odpowiedź na pozew';}
 // Korekta redakcyjna danych: neutralne tytuły akt oraz opis sporu opracowany osobno dla każdego kazusu.
 const issue066=[
 'Częstotliwość grillowania i jego wpływ na korzystanie z sąsiedniego mieszkania.',
@@ -10394,7 +10528,7 @@ function showThirdAudit069(panel){
  for(const a of LEGAL_AUDIT_067){const d=make('details','');d.style.cssText='border-top:1px solid #cbbda3;padding:10px 0';d.append(make('summary',a.id+' · '+a.title),make('p',a.thirdPass),make('p',a.costAudit069),make('p',a.reference069),make('p','Historyczne odesłanie: '+(a.priorRef069||'brak')));if(/^https:\/\//.test(a.priorURL069||'')){const l=make('a','Historyczny odnośnik (niezweryfikowany)');l.href=a.priorURL069;l.target='_blank';l.rel='noopener noreferrer';d.append(l);}panel.append(d);}
  const cat=make('details','');cat.append(make('summary','Indeks weryfikacji katalogu ('+library043.length+')'));for(const l of library043){const p=make('p',l.code+' · '+(l.libid.startsWith('p069_')?'omówienie wskazanej reguły':'odziedziczony tekst; nie potwierdzono indywidualnie pełnego brzmienia'));const a=make('a',' Źródło');if(/^https:\/\//.test(l.source044||'')){a.href=l.source044;a.target='_blank';a.rel='noopener noreferrer';p.append(a);}cat.append(p);}panel.append(cat);
 }
-function showLegalAudit067(){const panel=document.createElement('main');panel.style.cssText='position:fixed;inset:0;z-index:10000;overflow:auto;background:#f8f3e8;color:#292524;padding:clamp(12px,4vw,36px);font:16px/1.6 system-ui';panel.innerHTML='<h1 style="font:bold 26px Georgia">Rejestr audytu prawnego • 1.0.0 (przeglądy A–G)</h1><p>100 kazusów i 234 pozycje biblioteki prawnej objęto przeglądami A–G w udokumentowanym zakresie. Nie zweryfikowano niezależnie każdego przepisu, orzeczenia ani każdej przesłanki. Wartości zastępstwa to modelowe stawki minimalne. Źródła to punkty odniesienia do dalszej kontroli; stan prawny zależy od daty zdarzenia. Rejestr zawiera odpowiedzi do gry.</p><p><a href="#" style="color:#14532d;text-decoration:underline" id="audit-back067">Powrót do gry</a></p><input aria-label="Szukaj w rejestrze" type="search" placeholder="Szukaj sprawy lub przepisu" style="border:1px solid #a49172;padding:10px;width:min(100%,500px);background:white"><section></section>';document.body.append(panel);const host=panel.querySelector('section'),input=panel.querySelector('input');function render(){const q=input.value.toLowerCase();host.replaceChildren();for(const a of LEGAL_AUDIT_067.filter(a=>JSON.stringify(a).toLowerCase().includes(q))){const d=document.createElement('details');d.style.cssText='border:1px solid #c9b9a2;border-radius:8px;margin:10px 0;padding:12px;background:#fffdf6';const c=CASE_POOL.find(c=>c.id===a.id);d.innerHTML='<summary style="cursor:pointer;font-weight:700">'+escHtml(a.id+' • '+a.title)+'</summary><p><strong>'+escHtml(a.status)+'</strong></p><p>'+escHtml(a.note)+'</p><p><strong>Drugi przegląd:</strong> '+escHtml(a.secondPass)+'</p><p><strong>Stawki zastępstwa:</strong> '+escHtml(a.counsel.join(' / '))+' zł.</p><p><strong>Zmiana:</strong> '+escHtml(a.change)+'</p><p>Tryb: '+escHtml(a.procedure)+'; sąd: '+escHtml(c.courtTier==='SO'?'SO':'SR')+'; modelowa opłata: '+escHtml(String(a.fee))+' zł; odsetki: '+escHtml(a.interest?a.interest.date:'brak w żądaniu modelowym')+'.</p><p><strong>Koszty:</strong> '+escHtml(a.feeNote)+'</p><p><strong>Odsetki:</strong> '+escHtml(a.interestNote)+'</p><p>'+escHtml(a.priorSignature+' '+a.priorStatus)+'</p><p>Źródła do kontroli:</p>';for(const url of a.sources){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=url;link.style.cssText='display:block;color:#14532d;overflow-wrap:anywhere;text-decoration:underline';d.append(link);}host.append(d);}}input.addEventListener('input',render);panel.querySelector('#audit-back067').onclick=e=>{e.preventDefault();location.hash='';location.reload();};render();const catalog=document.createElement('details');catalog.style.cssText='padding:12px;border:1px solid #c9b9a2;margin-top:16px';catalog.innerHTML='<summary style="font-weight:bold;cursor:pointer">Rejestr katalogu przepisów ('+library043.length+')</summary>';for(const l of library043){const p=document.createElement('p');p.style.cssText='margin:.7em 0;overflow-wrap:anywhere';p.textContent=l.code+' • '+(l.audit073Note||l.audit068||l.kind042||'Omówienie');if(l.source044){const link=document.createElement('a');link.href=l.source044;link.textContent=' Źródło';link.target='_blank';link.rel='noopener';p.append(link)}catalog.append(p)}panel.append(catalog);showThirdAudit069(panel);showRefs076(panel);showConsolidatedAudit070(panel);showAudit071(panel);showAudit072(panel);showCatalogAudit073(panel);showFinalAudit080(panel);showFinalAudit081(panel);showResolution082(panel);}
+function showLegalAudit067(){const panel=document.createElement('main');panel.style.cssText='position:fixed;inset:0;z-index:10000;overflow:auto;background:#f8f3e8;color:#292524;padding:clamp(12px,4vw,36px);font:16px/1.6 system-ui';panel.innerHTML='<h1 style="font:bold 26px Georgia">Rejestr audytu prawnego • 1.0.1 (przeglądy A–G)</h1><p>100 kazusów i 234 pozycje biblioteki prawnej objęto przeglądami A–G w udokumentowanym zakresie. Nie zweryfikowano niezależnie każdego przepisu, orzeczenia ani każdej przesłanki. Wartości zastępstwa to modelowe stawki minimalne. Źródła to punkty odniesienia do dalszej kontroli; stan prawny zależy od daty zdarzenia. Rejestr zawiera odpowiedzi do gry.</p><p><a href="#" style="color:#14532d;text-decoration:underline" id="audit-back067">Powrót do gry</a></p><input aria-label="Szukaj w rejestrze" type="search" placeholder="Szukaj sprawy lub przepisu" style="border:1px solid #a49172;padding:10px;width:min(100%,500px);background:white"><section></section>';document.body.append(panel);const host=panel.querySelector('section'),input=panel.querySelector('input');function render(){const q=input.value.toLowerCase();host.replaceChildren();for(const a of LEGAL_AUDIT_067.filter(a=>JSON.stringify(a).toLowerCase().includes(q))){const d=document.createElement('details');d.style.cssText='border:1px solid #c9b9a2;border-radius:8px;margin:10px 0;padding:12px;background:#fffdf6';const c=CASE_POOL.find(c=>c.id===a.id);d.innerHTML='<summary style="cursor:pointer;font-weight:700">'+escHtml(a.id+' • '+a.title)+'</summary><p><strong>'+escHtml(a.status)+'</strong></p><p>'+escHtml(a.note)+'</p><p><strong>Drugi przegląd:</strong> '+escHtml(a.secondPass)+'</p><p><strong>Stawki zastępstwa:</strong> '+escHtml(a.counsel.join(' / '))+' zł.</p><p><strong>Zmiana:</strong> '+escHtml(a.change)+'</p><p>Tryb: '+escHtml(a.procedure)+'; sąd: '+escHtml(c.courtTier==='SO'?'SO':'SR')+'; modelowa opłata: '+escHtml(String(a.fee))+' zł; odsetki: '+escHtml(a.interest?a.interest.date:'brak w żądaniu modelowym')+'.</p><p><strong>Koszty:</strong> '+escHtml(a.feeNote)+'</p><p><strong>Odsetki:</strong> '+escHtml(a.interestNote)+'</p><p>'+escHtml(a.priorSignature+' '+a.priorStatus)+'</p><p>Źródła do kontroli:</p>';for(const url of a.sources){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=url;link.style.cssText='display:block;color:#14532d;overflow-wrap:anywhere;text-decoration:underline';d.append(link);}host.append(d);}}input.addEventListener('input',render);panel.querySelector('#audit-back067').onclick=e=>{e.preventDefault();location.hash='';location.reload();};render();const catalog=document.createElement('details');catalog.style.cssText='padding:12px;border:1px solid #c9b9a2;margin-top:16px';catalog.innerHTML='<summary style="font-weight:bold;cursor:pointer">Rejestr katalogu przepisów ('+library043.length+')</summary>';for(const l of library043){const p=document.createElement('p');p.style.cssText='margin:.7em 0;overflow-wrap:anywhere';p.textContent=l.code+' • '+(l.audit073Note||l.audit068||l.kind042||'Omówienie');if(l.source044){const link=document.createElement('a');link.href=l.source044;link.textContent=' Źródło';link.target='_blank';link.rel='noopener';p.append(link)}catalog.append(p)}panel.append(catalog);showThirdAudit069(panel);showRefs076(panel);showConsolidatedAudit070(panel);showAudit071(panel);showAudit072(panel);showCatalogAudit073(panel);showFinalAudit080(panel);showFinalAudit081(panel);showResolution082(panel);}
 
 
 // 0.7.0: skonsolidowana kontrola prawna i rozliczenia roszczeń.
@@ -10745,12 +10879,16 @@ function opts090(list,value){return list.map(([k,t])=>`<option value="${escHtml(
 function act090(txt,fn){return `<button type="button" class="action090" onclick="${fn}">${escHtml(txt)}</button>`;}
 function remedy090(c){const list=[];if(c.id==='case_51')return [['ustawa','Dziedziczenie ustawowe przez Magdalenę W.'],['testament','Dziedziczenie testamentowe przez Jerzego B.']];if(c.fullOrders)return c.fullOrders.map(o=>[o.id,o.label]);if(!c.claimedAmount){list.push(['full','Uwzględnienie żądania niepieniężnego w całości']);for(const s of (SCOPES_039[caseNo313(c)]||[]))list.push(['scope:'+s,s]);}else if(['case_10','case_26'].includes(c.id))list.push(['mixed','Nakaz usunięcia materiału wskazanego w pozwie']);return list;}
 function pointTypes090(c){return [...(c.claimedAmount?[['pay','Zasądzenie świadczenia pieniężnego']]:[]),...(remedy090(c).length?[['remedy','Rozstrzygnięcie niepieniężne']]:[]),['dismiss','Oddalenie całości / pozostałej części'],['reject','Odrzucenie pozwu lub wniosku'],['cost','Rozstrzygnięcie o kosztach']];}
-function editor090(){const c=getCurrentCase(),d=data090(),host=q040('editor090');if(!host)return;host.hidden=!d.active;const demands=c.claimedAmount?moneyDemands(c):[];const types=pointTypes090(c);host.innerHTML='<h3>Sentencja • zbuduj punkty orzeczenia</h3><p class="hint090">Wybierz rodzaj każdego punktu. Kolejność możesz zmieniać. Podstawa prawna pozostaje w etapie III.</p>'+d.points.map((p,i)=>{let more='';if(p.type==='pay'){more=`<label>Zobowiązany<select onchange="editPoint090(${i},'payer',this.value)">${opts090([['d',c.defendant],['p',c.plaintiff]],p.payer||'d')}</select></label><label>Uprawniony<select onchange="editPoint090(${i},'payee',this.value)">${opts090([['p',c.plaintiff],['d',c.defendant]],p.payee||'p')}</select></label><label>Roszczenie<select onchange="editPoint090(${i},'claim',this.value)">${opts090(demands.map((x,j)=>[j,x.title,x.max]).filter(x=>x[2]>0),p.claim)}</select></label><label>Kwota (zł)<input inputmode="decimal" value="${escHtml(p.amount||'')}" oninput="editPoint090(${i},'amount',this.value)"></label><label>Odsetki<select onchange="editPoint090(${i},'interest',this.value)">${opts090([['none','Bez odsetek'],['delay','Ustawowe za opóźnienie'],['regular','Ustawowe'],['contract','Umowne']],p.interest)}</select></label>${p.interest!=='none'?`<label>Od dnia<input type="date" value="${escHtml(p.date||'')}" onchange="editPoint090(${i},'date',this.value)"></label>${p.interest==='contract'?`<label>Stawka roczna (%)<input type="number" value="${escHtml(p.rate||'')}" oninput="editPoint090(${i},'rate',this.value)"></label>`:''}`:''}`;}else if(p.type==='remedy')more=`<label>Treść rozstrzygnięcia<textarea rows="4" maxlength="1800" placeholder="Wpisz pełny punkt: czynność, osoba, przedmiot i zakres" oninput="editPoint090(${i},'text',this.value)">${escHtml(p.text||'')}</textarea></label><p class="hint090">Wpisz treść we własnym zakresie. Kolejny obowiązek dodaj jako osobny punkt.</p>`;else if(p.type==='dismiss')more=`<label>Zakres (opcjonalnie; pozostaw puste dla standardowego brzmienia)<input maxlength="300" value="${escHtml(p.dismissText||'')}" placeholder="Wpisz, jakiej części żądania dotyczy oddalenie" oninput="editPoint090(${i},'dismissText',this.value)"></label>`;else if(p.type==='cost')more=`<label>Zasada rozliczenia<select onchange="editPoint090(${i},'cost',this.value)">${opts090(costs090.filter(([k])=>c.nonContentious?['OWN','APPLICANT_PAYS','PARTICIPANT_PAYS'].includes(k):!['OWN','APPLICANT_PAYS','PARTICIPANT_PAYS'].includes(k)),p.cost)}</select></label>${p.cost==='SPLIT_COSTS'?`<label>Udział pozwanego (%)<input type="number" min="0" max="100" value="${escHtml(p.split||'50')}" oninput="editPoint090(${i},'split',this.value)"></label>`:''}`;return `<details class="point090" ${i===(d.openIndex??d.points.length-1)?'open':''}><summary>${i+1}. ${escHtml(types.find(x=>x[0]===p.type)?.[1]||'Punkt')}${p.type==='pay'&&p.amount?' · '+escHtml(p.amount)+' zł':''}</summary><label>Rodzaj<select onchange="editPoint090(${i},'type',this.value)">${opts090(types,p.type)}</select></label>${more}<div class="actions090">${act090('↑','movePoint090('+i+',-1)')}${act090('↓','movePoint090('+i+',1)')}${act090('Usuń','removePoint090('+i+')')}</div></details>`;}).join('')+'<div class="actions090">'+act090('Dodaj punkt','addPoint090()')+act090('Odśwież podgląd','preview090(true)')+'</div><p id="editorError090" role="status" class="error090"></p>';preview090(false);}
+function editor090(){const c=getCurrentCase(),d=data090(),host=q040('editor090');if(!host)return;host.hidden=!d.active;
+    const opened=d.points[d.openIndex??d.points.length-1];
+    d.points.sort((a,b)=>Number(a.type==='cost')-Number(b.type==='cost'));
+    if(opened)d.openIndex=d.points.indexOf(opened);
+    const demands=c.claimedAmount?moneyDemands(c):[];const types=pointTypes090(c);host.innerHTML='<h3>Sentencja • zbuduj punkty orzeczenia</h3><p class="hint090">Wybierz rodzaj każdego punktu. Możesz zmieniać kolejność punktów. Koszty są zawsze na końcu. Podstawa prawna pozostaje w etapie III.</p>'+d.points.map((p,i)=>{let more='';if(p.type==='pay'){more=`<label>Zobowiązany<select onchange="editPoint090(${i},'payer',this.value)">${opts090([['d',c.defendant],['p',c.plaintiff]],p.payer||'d')}</select></label><label>Uprawniony<select onchange="editPoint090(${i},'payee',this.value)">${opts090([['p',c.plaintiff],['d',c.defendant]],p.payee||'p')}</select></label><label>Roszczenie<select onchange="editPoint090(${i},'claim',this.value)">${opts090(demands.map((x,j)=>[j,x.title,x.max]).filter(x=>x[2]>0),p.claim)}</select></label><label>Kwota (zł)<input inputmode="decimal" value="${escHtml(p.amount||'')}" oninput="editPoint090(${i},'amount',this.value)"></label><label>Odsetki<select onchange="editPoint090(${i},'interest',this.value)">${opts090([['none','Bez odsetek'],['delay','Ustawowe za opóźnienie'],['regular','Ustawowe'],['contract','Umowne']],p.interest)}</select></label>${p.interest!=='none'?`<label>Od dnia<input type="date" value="${escHtml(p.date||'')}" onchange="editPoint090(${i},'date',this.value)"></label>${p.interest==='contract'?`<label>Stawka roczna (%)<input type="number" value="${escHtml(p.rate||'')}" oninput="editPoint090(${i},'rate',this.value)"></label>`:''}`:''}`;}else if(p.type==='remedy')more=`<label>Treść rozstrzygnięcia<textarea rows="4" maxlength="1800" placeholder="Wpisz pełny punkt: czynność, osoba, przedmiot i zakres" oninput="editPoint090(${i},'text',this.value)">${escHtml(p.text||'')}</textarea></label><p class="hint090">Wpisz treść we własnym zakresie. Kolejny obowiązek dodaj jako osobny punkt.</p>`;else if(p.type==='dismiss')more=`<label>Zakres (opcjonalnie; pozostaw puste dla standardowego brzmienia)<input maxlength="300" value="${escHtml(p.dismissText||'')}" placeholder="Wpisz, jakiej części żądania dotyczy oddalenie" oninput="editPoint090(${i},'dismissText',this.value)"></label>`;else if(p.type==='cost')more=`<label>Zasada rozliczenia<select onchange="editPoint090(${i},'cost',this.value)">${opts090(costs090.filter(([k])=>c.nonContentious?['OWN','APPLICANT_PAYS','PARTICIPANT_PAYS'].includes(k):!['OWN','APPLICANT_PAYS','PARTICIPANT_PAYS'].includes(k)),p.cost)}</select></label>${p.cost==='SPLIT_COSTS'?`<label>Udział pozwanego (%)<input type="number" min="0" max="100" step="0.01" value="${escHtml(p.split??'')}" oninput="editPoint090(${i},'split',this.value)"></label>`:''}`;return `<details class="point090" ${i===(d.openIndex??d.points.length-1)?'open':''}><summary>${i+1}. ${escHtml(types.find(x=>x[0]===p.type)?.[1]||'Punkt')}${p.type==='pay'&&p.amount?' · '+escHtml(p.amount)+' zł':''}</summary><label>Rodzaj<select onchange="editPoint090(${i},'type',this.value)">${opts090(types,p.type)}</select></label>${more}<div class="actions090">${p.type!=='cost'&&d.points[i+(-1)]&&d.points[i+(-1)].type!=='cost'?act090('↑','movePoint090('+i+',-1)'):''}${p.type!=='cost'&&d.points[i+(1)]&&d.points[i+(1)].type!=='cost'?act090('↓','movePoint090('+i+',1)'):''}${act090('Usuń','removePoint090('+i+')')}</div></details>`;}).join('')+'<div class="actions090">'+act090('Dodaj punkt','addPoint090()')+act090('Odśwież podgląd','preview090(true)')+'</div><p id="editorError090" role="status" class="error090"></p>';preview090(false);}
 function newPoint090(type){const c=getCurrentCase();return {type:type||pointTypes090(c)[0][0],claim:'0',amount:'',interest:'none',date:'',rate:'',scope:'',text:'',payer:'d',payee:'p',dismissText:'',cost:c.nonContentious?'OWN':'DEFENDANT_PAYS',split:'50'};}
 function canEditPoints110(){const d=data090();return !state.verdictLocked&&!d.suspended&&!d.adjourned100;}
 function addPoint090(){if(!canEditPoints110())return;data090().points.push(newPoint090());data090().openIndex=data090().points.length-1;editor090();queueDraft();}
 function editPoint090(i,k,v){if(!canEditPoints110())return;const d=data090(),a=d.points;if(!Number.isInteger(i)||!a[i]||!Object.hasOwn(a[i],k))return;if(k==='type'){if(!pointTypes090(getCurrentCase()).some(x=>x[0]===v))return;a[i]=newPoint090(v);}else{a[i][k]=v;if(k==='text')a[i].scope='';}d.openIndex=i;if(['type','interest','cost'].includes(k))editor090();else{if(k==='amount'){const label=q040('editor090')?.querySelectorAll('details.point090 > summary')[i];if(label)label.textContent=(i+1)+'. '+(pointTypes090(getCurrentCase()).find(x=>x[0]===a[i].type)?.[1]||'Punkt')+(v?' · '+v+' zł':'');}preview090(false);}queueDraft();}
-function movePoint090(i,step){if(!canEditPoints110())return;const d=data090(),a=d.points,j=i+step;if(!Number.isInteger(i)||!a[i]||![-1,1].includes(step)||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];d.openIndex=j;editor090();queueDraft();}
+function movePoint090(i,step){if(!canEditPoints110())return;const d=data090(),a=d.points,j=i+step;if(!Number.isInteger(i)||!a[i]||![-1,1].includes(step)||j<0||j>=a.length||a[i].type==='cost'||a[j].type==='cost')return;[a[i],a[j]]=[a[j],a[i]];d.openIndex=j;editor090();queueDraft();}
 function removePoint090(i){if(!canEditPoints110())return;const d=data090();if(!Number.isInteger(i)||!d.points[i])return;d.points.splice(i,1);d.openIndex=Math.max(0,Math.min(i,d.points.length-1));editor090();queueDraft();}
 function parseAmount107(value){
  const raw=String(value??'').trim();
@@ -10764,22 +10902,48 @@ function dismissReview107(points,v){
  const norm=normSentence100(custom);
  return v==='ODDALIC'?!['w całości','w calosci','całość','calosc'].includes(norm):!['w pozostałej części','w pozostalej czesci','w pozostałym zakresie','w pozostalom zakresie','w pozostalym zakresie','w pozostałej części żądania'].includes(norm);
 }
+function validSplit090(value){
+    const percent=Number(value);
+    return !!String(value??'').trim() && Number.isFinite(percent) && percent>=0 && percent<=100;
+}
 function derive090(c,points){const errors=[],pay=points.filter(p=>p.type==='pay'),rem=points.filter(p=>p.type==='remedy'),cost=points.filter(p=>p.type==='cost'),reject=points.filter(p=>p.type==='reject'),dismiss=points.filter(p=>p.type==='dismiss'),demands=c.claimedAmount?moneyDemands(c):[],amounts=demands.map(()=>0);let scope='',v=null;
  if(!points.length)errors.push('Dodaj punkty sentencji.');if(cost.length!==1)errors.push('Dodaj dokładnie jeden punkt kosztów.');if(reject.length>1||dismiss.length>1)errors.push('Usuń powtórzone punkty rozstrzygnięcia.');if(reject.length&&(pay.length||rem.length||dismiss.length))errors.push('Odrzucenie nie może być połączone z rozpoznaniem istoty.');
  const seen=new Set();for(const p of pay){if((p.payer||'d')===(p.payee||'p'))errors.push('Wskaż różne osoby jako uprawnionego i zobowiązanego.');const i=Number(p.claim),num=parseAmount107(p.amount);if(!demands[i]||!p.amount||!Number.isFinite(num)||num<=0||Math.abs(num*100-Math.round(num*100))>0.00001){errors.push('Uzupełnij dodatnią kwotę z dokładnością do grosza.');continue;}if(seen.has(i))errors.push('Nie powtarzaj tego samego roszczenia.');seen.add(i);amounts[i]=num;if(p.interest!=='none'&&(!p.date||!validInterestDate040(...p.date.split('-').map(Number))))errors.push('Uzupełnij datę odsetek.');if(p.interest==='contract'&&!(Number(p.rate)>0&&Number(p.rate)<=100))errors.push('Uzupełnij stawkę umowną.');}
  const manual=rem.some(p=>p.text?.trim());if(rem.some(p=>!p.text?.trim()&&!p.scope))errors.push('Uzupełnij treść rozstrzygnięcia niepieniężnego.');const match=manual?matchRemedy100(c,rem):null;const amount=amounts.reduce((a,b)=>a+Math.round(b*100),0)/100;if(reject.length)v='ODRZUCIC';else if(c.claimedAmount){if(pay.length)v=amount>=c.claimedAmount?'UWZGLEDNIC':'CZESCIOWO';else if(rem.length)v='CZESCIOWO';else if(dismiss.length)v='ODDALIC';}else if(rem.length){scope=manual?(match?.scope||''):(rem[0].scope||'');v=(manual?dismiss.length>0:scope.startsWith('scope:'))?'CZESCIOWO':'UWZGLEDNIC';scope=scope.startsWith('scope:')?scope.slice(6):scope==='full'?'':scope;}else if(dismiss.length)v='ODDALIC';if(!v)errors.push('Dodaj rozstrzygnięcie żądania.');
- const ip=pay[0]||{interest:'none',date:'',rate:''};const inconsistent=pay.some(p=>p.interest!==ip.interest||p.date!==ip.date||p.rate!==ip.rate);const exceeds=amounts.some((a,i)=>a>demands[i].max);const missingRest=!!(v==='CZESCIOWO'&&!dismiss.length);const extraDismiss=!!(v==='UWZGLEDNIC'&&dismiss.length);const mixed=['case_10','case_26'].includes(c.id)&&v!=='ODDALIC'&&v!=='ODRZUCIC'&&!rem.length;const incorrect=exceeds||missingRest||extraDismiss||mixed||(manual&&!match)||dismissReview107(points,v)||pay.some(p=>(p.payer||'d')!=='d'||(p.payee||'p')!=='p'); 
- if(cost[0]?.cost==='SPLIT_COSTS'&&(!Number.isFinite(Number(cost[0].split))||Number(cost[0].split)<0||Number(cost[0].split)>100))errors.push('Podaj udział kosztów od 0 do 100%.');return {errors,v,scope,amount,amounts,ip,cost:cost[0],incorrect,exceeds,missingRest,extraDismiss,mixed,inconsistent,manual,match};}
+ const ip=pay[0]||{interest:'none',date:'',rate:''};const inconsistent=pay.some(p=>p.interest!==ip.interest||p.date!==ip.date||p.rate!==ip.rate);const exceeds=amounts.some((a,i)=>a>demands[i].max);const missingRest=!!(v==='CZESCIOWO'&&!dismiss.length);const extraDismiss=!!(v==='UWZGLEDNIC'&&dismiss.length);const mixed=['case_10','case_26'].includes(c.id)&&v!=='ODDALIC'&&v!=='ODRZUCIC'&&!rem.length;const reversed=pay.some(p=>(p.payer||'d')!=='d'||(p.payee||'p')!=='p');const incorrect=exceeds||missingRest||extraDismiss||mixed||(manual&&!match)||dismissReview107(points,v)||reversed; 
+ if(cost[0]?.cost==='SPLIT_COSTS'&&!validSplit090(cost[0].split))errors.push('Podaj udział kosztów od 0 do 100%.');return {errors,v,scope,amount,amounts,ip,cost:cost[0],incorrect,reversed,exceeds,missingRest,extraDismiss,mixed,inconsistent,manual,match};}
 const originalBuild090=buildCourtJudgment;
-buildCourtJudgment=function(c){const d=state.d314?.ui090;if(!d?.active||!d.points.length||state.selectedVerdict==='UGODA')return originalBuild090(c);const a=derive090(c,d.points);if(a.errors.length)return originalBuild090(c);const doc=originalBuild090(c),[p,o]=courtParties(c),demands=c.claimedAmount?moneyDemands(c):[];const operative=[],costs=[];for(const x of d.points){if(x.type==='pay'){const amt=parseAmount107(x.amount),suffix=x.interest==='none'?'':' wraz z odsetkami '+(x.interest==='delay'?'ustawowymi za opóźnienie':x.interest==='contract'?'umownymi '+x.rate+'% rocznie':'ustawowymi')+' od '+x.date+' do dnia zapłaty';operative.push('Zasądza'+(c.id==='case_15'?' solidarnie':'')+' od '+(x.payer==='p'?p:o).gen+' na rzecz '+(x.payee==='d'?o:p).gen+' kwotę '+formatPLN(amt)+' zł tytułem '+demands[Number(x.claim)].title+suffix+'.');}else if(x.type==='remedy'){if(x.text?.trim()){operative.push(...x.text.trim().split(/\n+/).map(t=>endSentence(t.trim())).filter(Boolean));}else if(c.claimedAmount)operative.push(...paymentPoints(c,a.v,a.amounts,p,o).filter(t=>t.startsWith('Nakazuje')));else operative.push(...nonmonetaryPoints(c,a.v,a.scope,p,o).filter(t=>!t.startsWith('Oddala')));}else if(x.type==='dismiss'){if(x.dismissText?.trim()&&dismissReview107([x],a.v))operative.push(endSentence('Oddala '+(c.nonContentious?'wniosek':'powództwo')+' '+x.dismissText.trim()));else if(a.v==='ODDALIC')operative.push(...judgmentOperative(c,'ODDALIC',0,''));else operative.push('Oddala '+(c.nonContentious?'wniosek':'powództwo')+' w pozostałej części.');}else if(x.type==='reject')operative.push(c.nonContentious?'Odrzuca wniosek.':'Odrzuca pozew.');else if(x.type==='cost')costs.push(formatCostsText(x.cost,c,a.v,a.amount,Number(x.split),false));}
+buildCourtJudgment=function(c){const d=state.d314?.ui090;if(!d?.active||!d.points.length||state.selectedVerdict==='UGODA')return originalBuild090(c);const a=derive090(c,d.points);if(a.errors.length)return originalBuild090(c);const doc=originalBuild090(c),[p,o]=courtParties(c),demands=c.claimedAmount?moneyDemands(c):[];const operative=[],costs=[];for(const x of d.points){if(x.type==='pay'){const amt=parseAmount107(x.amount),suffix=x.interest==='none'?'':' wraz z odsetkami '+(x.interest==='delay'?'ustawowymi za opóźnienie':x.interest==='contract'?'umownymi '+x.rate+'% rocznie':'ustawowymi')+' od '+x.date.split('-').reverse().join('.')+' do dnia zapłaty';operative.push('Zasądza'+(c.id==='case_15'?' solidarnie':'')+' od '+(x.payer==='p'?p:o).gen+' na rzecz '+(x.payee==='d'?o:p).gen+' kwotę '+formatPLN(amt)+' zł tytułem '+demands[Number(x.claim)].title+suffix+'.');}else if(x.type==='remedy'){if(x.text?.trim()){operative.push(...x.text.trim().split(/\n+/).map(t=>endSentence(t.trim())).filter(Boolean));}else if(c.claimedAmount)operative.push(...paymentPoints(c,a.v,a.amounts,p,o).filter(t=>t.startsWith('Nakazuje')));else operative.push(...nonmonetaryPoints(c,a.v,a.scope,p,o).filter(t=>!t.startsWith('Oddala')));}else if(x.type==='dismiss'){if(x.dismissText?.trim()&&dismissReview107([x],a.v))operative.push(endSentence('Oddala '+(c.nonContentious?'wniosek':'powództwo')+' '+x.dismissText.trim()));else if(a.v==='ODDALIC')operative.push(...judgmentOperative(c,'ODDALIC',0,''));else operative.push('Oddala '+(c.nonContentious?'wniosek':'powództwo')+' w pozostałej części.');}else if(x.type==='reject')operative.push(c.nonContentious?'Odrzuca wniosek.':'Odrzuca pozew.');else if(x.type==='cost')costs.push(formatCostsText(x.cost,c,a.v,a.amount,Number(x.split),false));}
  return {...doc,operative,costs:[...costs.filter(Boolean),...doc.costs.filter(x=>x.startsWith('Zarządza zwrot'))]};};
-function preview090(show){const d=data090();if(!d.active)return;const c=getCurrentCase(),a=derive090(c,d.points);if(q040('editorError090'))q040('editorError090').textContent=show?a.errors.join(' '):'';if(a.errors.length){const h=q040('judgment-preview');if(h)h.textContent='Uzupełnij punkty sentencji, aby zobaczyć podgląd.';return false;}state.selectedVerdict=a.v;state.awardedAmount=a.amount;state.amounts040=c.claims040?a.amounts:null;state.moneyDraft=(c.claims040?a.amounts:[a.amount]).map(String);state.partialScopeText=a.scope;state.selectedCostsRuling=a.cost.cost;state.split042=Number(a.cost.split);state.interestChoice040={kind:a.ip.interest,date:a.ip.date,rate:a.ip.rate,dateDraft:a.ip.date?.split('-').reverse().join('.')||''};refreshVerdictCostsLine();return true;}
-const originalDeliver090=deliverVerdict;deliverVerdict=function(event){const d=data090();if(d.suspended||d.adjourned100||state.verdictLocked)return;if(!d.active||state.selectedVerdict==='UGODA')return originalDeliver090(event);if(!preview090(true)||!state.selectedLawId){if(!state.selectedLawId)q040('editorError090').textContent+=' Wybierz podstawę prawną w etapie III.';return;}if(getCurrentCase().id!=='case_54'&&!d.closed){q040('editorError090').textContent='Przed ogłoszeniem udziel głosu stronom i zamknij rozprawę.';return;}if(!resolvePendingRequests())return;const c=getCurrentCase();confirmTransition('Sprawdź sentencję',host=>{host.innerHTML=judgmentMarkup(state.judgmentDraft);},'Ogłoś orzeczenie',()=>{if(state.verdictLocked||!mayCommitDraft()||!preview090(true))return;state.verdictLocked=true;log314('Ogłoszono rozstrzygnięcie sądu.');playGavelSound();scheduleJudgment();},'Wróć do sentencji');};
+function preview090(show){const d=data090();if(!d.active)return;const c=getCurrentCase(),a=derive090(c,d.points);if(q040('editorError090'))q040('editorError090').textContent=show?a.errors.join(' '):'';if(a.errors.length){if(a.cost?.cost==='SPLIT_COSTS'&&!validSplit090(a.cost.split))state.judgmentDraft=null;const h=q040('judgment-preview');if(h)h.textContent='Uzupełnij punkty sentencji, aby zobaczyć podgląd.';return false;}state.selectedVerdict=a.v;state.awardedAmount=a.amount;state.amounts040=c.claims040?a.amounts:null;state.moneyDraft=(c.claims040?a.amounts:[a.amount]).map(String);state.partialScopeText=a.scope;state.selectedCostsRuling=a.cost.cost;state.split042=Number(a.cost.split);state.interestChoice040={kind:a.ip.interest,date:a.ip.date,rate:a.ip.rate,dateDraft:a.ip.date?.split('-').reverse().join('.')||''};refreshVerdictCostsLine();return true;}
+function reviewEvidenceBeforeJudgment(c,host){
+    const pending=c.activeEvidence.filter(ev=>decision314(ev).decision==='pending');
+    if(!pending.length)return;
+    const notice=document.createElement('section');
+    notice.className='court100-note';
+    notice.innerHTML='<strong>Dowody bez decyzji ('+pending.length+')</strong><ul>'+
+        pending.map(ev=>'<li>'+escHtml(ev.title)+'</li>').join('')+
+        '</ul><p>Możesz wrócić do dowodów i otworzyć rozprawę na nowo lub kontynuować ogłoszenie.</p>';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='font-bold underline p-2';
+    button.textContent='Wróć do dowodów';
+    button.onclick=()=>{
+        q040('new-docket-dialog').close();
+        switchTab(2);
+        const index=c.activeEvidence.indexOf(pending[0]);
+        selectEvidence(index,false);
+        q040('ev-btn-'+index)?.focus();
+    };
+    notice.append(button);
+    host.prepend(notice);
+}
+const originalDeliver090=deliverVerdict;deliverVerdict=function(event){const d=data090();if(d.suspended||d.adjourned100||state.verdictLocked)return;if(!d.active||state.selectedVerdict==='UGODA')return originalDeliver090(event);if(!preview090(true)||!state.selectedLawId){if(!state.selectedLawId)q040('editorError090').textContent+=' Wybierz podstawę prawną w etapie III.';return;}if(getCurrentCase().id!=='case_54'&&!d.closed){q040('editorError090').textContent='Przed ogłoszeniem udziel głosu stronom i zamknij rozprawę.';return;}if(!resolvePendingRequests())return;const c=getCurrentCase();confirmTransition('Sprawdź sentencję',host=>{host.innerHTML=judgmentMarkup(state.judgmentDraft);reviewEvidenceBeforeJudgment(c,host);},'Ogłoś orzeczenie',()=>{if(state.verdictLocked||!mayCommitDraft()||!preview090(true))return;state.verdictLocked=true;log314('Ogłoszono rozstrzygnięcie sądu.');playGavelSound();scheduleJudgment();},'Wróć do sentencji');};
 // Explicitly score the written points instead of silently treating omitted or excessive points as correct.
 function editorMerits090(c){const d=state.d314?.ui090;if(!d?.active||!d.points.length||state.selectedVerdict==='UGODA')return true;return !derive090(c,d.points).incorrect;}
 function renderSpeech090(){const c=getCurrentCase(),d=data090(),h=q040('speech090');if(!h)return;h.hidden=c.id==='case_54';if(h.hidden)return;h.innerHTML='<h3>Mowy końcowe</h3>'+[0,1].map(side=>`<details class="point090" ${d.speeches.includes(side)?'':'open'}><summary>${escHtml(partyRole(c,side)+' • '+(side?c.defendant:c.plaintiff))}${d.speeches.includes(side)?' · udzielono głosu':''}</summary><p>${d.speeches.includes(side)?escHtml(d.speechRecords100?.[side]||speechText090(c,side)):'Udziel głosu, aby wysłuchać stanowiska.'}</p>${act090(d.speeches.includes(side)?'Udzielono głosu':'Udziel głosu','recordSpeech090('+side+')')}</details>`).join('')+'<div class="actions090">'+act090(d.closed?'Otwórz rozprawę na nowo':'Zamknij rozprawę','close090()')+'</div><p class="hint090">'+(d.closed?'Rozprawa zamknięta.':'Przed zamknięciem udziel głosu obu stronom.')+'</p>';}
 function recordSpeech090(side){const d=data090();if(![0,1].includes(side)||d.suspended||d.adjourned100||state.verdictLocked||d.closed||d.speeches.includes(side))return;d.speeches.push(side);(d.speechRecords100||={})[side]=speechText090(getCurrentCase(),side);log314('Mowa końcowa '+partyRole(getCurrentCase(),side)+': '+d.speechRecords100[side]);renderSpeech090();queueDraft();}
-function close090(){const d=data090();if(d.suspended||d.adjourned100||state.verdictLocked)return;if(d.closed){if(closeEvidence314(false)){d.closed=false;d.speeches=[];d.speechRecords100={};}}else{if(d.speeches.length!==2){q040('speech090').querySelector('.hint090').textContent='Najpierw udziel głosu obu stronom.';return;}if(closeEvidence314(true))d.closed=true;}renderSpeech090();queueDraft();}
+function close090(){const d=data090();if(d.suspended||d.adjourned100||state.verdictLocked)return;if(d.closed){if(closeEvidence314(false)){d.closed=false;d.speeches=[];d.speechRecords100={};}}else{if(d.speeches.length!==2){q040('speech090').querySelector('.hint090').textContent='Najpierw udziel głosu obu stronom.';return;}if(closeEvidence314(true))d.closed=true;}renderSpeech090();renderOrders090();syncSettlementPanels100();queueDraft();}
 function renderOrders090(){const h=q040('orders090');if(!h)return;const c=getCurrentCase(),d=data090();h.hidden=c.id==='case_54';h.innerHTML='<summary>Czynności procesowe i postanowienia</summary><label>Dowód<select id="orderEvidence090">'+opts090(c.activeEvidence.map((e,i)=>[i,e.title]),0)+'</select></label><label>Podstawa pominięcia<select id="omit090">'+opts090(Object.entries(REASONS_OMIT314),'')+'</select></label><label>Okoliczność / przyczyna<input id="orderReason090" placeholder="Wpisz okoliczność lub przyczynę"></label><div class="actions090">'+act090('Dopuść dowód',"order090('admit')")+act090('Pomiń dowód',"order090('omit')")+act090('Uchyl pominięcie',"order090('undo')")+'</div><p class="hint090">Opinie biegłego i żądania dokumentów pozostają w sekcjach dowodowych.</p>'+suspensionPanel090(c,d)+d.orders.map(x=>'<article class="point090"><b>POSTANOWIENIE</b><p>'+escHtml(x)+'</p></article>').join('');}
 function order090(type){const d=data090(),c=getCurrentCase(),idx=Number(q040('orderEvidence090').value),reason=q040('orderReason090').value.trim();if(!['admit','omit','undo'].includes(type)||!editable314()||d.suspended||d.closed||d.adjourned100||state.d314.closed||state.verdictLocked||!Number.isInteger(idx)||!c.activeEvidence[idx])return;const before=decision314(c.activeEvidence[idx]);if(type==='undo'&&before.decision!=='omit')return;if(!reason&&type!=='undo'){q040('orderReason090').focus();return;}selectEvidence(idx,false);if(type==='omit'){if(!q040('omit-reason314'))return;q040('omit-reason314').value=q040('omit090').value;setEvidence314('omit');}else setEvidence314('admit');const after=decision314(c.activeEvidence[idx]);if(after.decision!==(type==='omit'?'omit':'admit')||(before.decision===after.decision&&before.reason===after.reason))return;const msg=(type==='omit'?'Pominięto dowód ':type==='undo'?'Zmieniono postanowienie i dopuszczono dowód ':'Dopuszczono dowód ')+c.activeEvidence[idx].title+(reason?' na okoliczność / z przyczyny: '+reason:'')+'.';d.orders.push(msg);log314('Postanowienie: '+msg);renderOrders090();queueDraft();}
 // Trial-stage entry; old controls are retained as a compatibility route.
@@ -10794,7 +10958,7 @@ function toggleEditor090(on){const d=data090();d.active=on;q040('legacy090').ope
 // Appeals distinguish the scope and the interests of the appellant. Wrong rejection is a concrete remand scenario.
 function appeal090(r,side,scope){const c=r.caseObj,reject=r.actualVerdict==='ODRZUCIC',costOnly=scope==='cost',kind=reject||costOnly?'Zażalenie':'Apelacja';const appellant=side==='p'?c.plaintiff:c.defendant;let outcome='oddalenie',grounds=[],explanation=[];const wrongMerits=!r.verdictCorrect||!r.amountClose,wrongReject=reject&&c.correctVerdict!=='ODRZUCIC',mustReject=!reject&&c.correctVerdict==='ODRZUCIC';const model=c.correctVerdict==='UWZGLEDNIC'?c.claimedAmount||0:c.correctVerdict==='CZESCIOWO'?c.correctAwardedAmount:0;
  let favors=side==='p'?(wrongReject||(!mustReject&&(c.claimedAmount?model>r.actualAmount:r.actualVerdict==='ODDALIC'&&c.correctVerdict!=='ODDALIC'))):mustReject||(!reject&&(c.claimedAmount?model<r.actualAmount:r.actualVerdict!=='ODDALIC'&&c.correctVerdict==='ODDALIC'));if(!c.claimedAmount&&r.actualVerdict==='CZESCIOWO'&&c.correctVerdict==='UWZGLEDNIC'&&side==='p')favors=true;
- if(costOnly){grounds.push('Nieprawidłowe rozliczenie kosztów (art. 98–102 lub 520 KPC).');if(!r.costsCorrect){outcome='wymaga oceny kierunku kosztów';explanation.push('Model: '+r.correctCostsText+' Zakaz pogorszenia sytuacji skarżącego wymaga ustalenia kierunku korekty; w tym trybie nie zmieniamy kosztów automatycznie.');}}
+ if(costOnly){grounds.push('Nieprawidłowe rozliczenie kosztów (art. 98–102 lub 520 KPC).');if(!r.costsCorrect){outcome='wymaga oceny kierunku kosztów';explanation.push('Model: '+r.correctCostsText+' Zakaz pogorszenia sytuacji skarżącego wymaga ustalenia kierunku korekty; w tym trybie nie zmieniamy kosztów automatycznie.');}else explanation.push('Rozliczenie kosztów jest zgodne z modelem dla tego rozstrzygnięcia. '+r.correctCostsText);}
  else{grounds.push('Zarzut błędnego rozstrzygnięcia w sprawie: '+c.title+'. Stanowisko skarżącego: '+(side==='p'?c.claim:c.defense));if(wrongReject&&side==='p'){outcome='uchylenie i przekazanie';explanation.push('Uchylono postanowienie o odrzuceniu; należy rozpoznać istotę sprawy. Art. 394 i 397 § 3 KPC.');}else if(mustReject){outcome='uchylenie i odrzucenie';explanation.push('Przeszkoda procesowa: art. 386 § 3 KPC.');}else if(wrongMerits&&favors){outcome='zmiana orzeczenia';explanation.push(r.correctVerdictLabel+'. '+r.modelReason);}else if(wrongMerits){explanation.push('Modelowa korekta nie poprawiłaby sytuacji wyłącznie skarżącej strony lub kierunek nie jest jednoznaczny. Nie następuje automatyczna zmiana na jej niekorzyść.');}else explanation.push('Nie stwierdzono zasadności zarzutu dotyczącego istoty.');if(r.evidence314?.material){grounds.push('Zarzut pominięcia istotnego dowodu.');explanation.push('Wpływ uchybienia dowodowego na wynik wymaga dodatkowego badania. Samo pominięcie nie oznacza konieczności uchylenia.');}if(!r.lawCorrect)explanation.push('Podstawa modelowa: '+r.correctLawCode+'. Sam błąd podstawy nie przesądza o zmianie sentencji.');}
  return {kind,appellant,side,scope,outcome,grounds,explanation};}
 function renderAppeal090(r){const box=q040('second-instance-result-box');box.classList.remove('hidden');for(const id of ['second-instance-title','second-instance-body']){const el=q040(id);if(el)el.hidden=true;}let h=q040('appeal090');if(!h){h=document.createElement('section');h.id='appeal090';box.append(h);}const c=r.caseObj;h.innerHTML='<h3>Środek zaskarżenia • wariant dydaktyczny</h3><label>Skarżący<select id="side090">'+opts090([['p',c.plaintiff],['d',c.defendant]],r.appeal090?.side||'p')+'</select></label><label>Zakres<select id="scope090">'+opts090([['merits','Rozstrzygnięcie główne'],['cost','Wyłącznie koszty'],...(c.claimedAmount&&r.actualVerdict!=='ODRZUCIC'?[['interest','Wyłącznie odsetki']]:[]),...(r.actualVerdict!=='ODRZUCIC'?[['evidence','Uchybienia dowodowe']]:[])],r.appeal090?.scope||'merits')+'</select></label>'+act090('Rozpoznaj środek','resolveAppeal090()')+'<div id="appealPaper090"></div>';if(r.appeal090)showAppeal090(r);}
@@ -10821,7 +10985,7 @@ function runCaseSelfTests(){const added=CASE_POOL.splice(80);const oldLib=librar
 
 // 1.0 RC2: independent sentence editor, hearings, negotiations and review.
 // Compatibility with the 0.9 data format is retained; no storage key is changed.
-function normSentence100(s){return String(s||'').normalize('NFC').toLocaleLowerCase('pl').replace(/[„”"'.,;:!?\n]/g,' ').replace(/\s+/g,' ').trim();}
+function normSentence100(s){return String(s||'').normalize('NFC').toLocaleLowerCase('pl').replace(/[„”"'.,;:!?\n]/g,(m,i,t)=>/[.,]/.test(m)&&/\d\s*$/.test(t.slice(0,i))&&/^\s*\d/.test(t.slice(i+1))?m:' ').replace(/\s+/g,' ').trim();}
 function matchRemedy100(c,rem){
  const entered=normSentence100(rem.map(p=>p.text||'').join(' '));if(!entered)return null;const alt=remedyAliases102[c.id]?.find(a=>a.forms.some(t=>normSentence100(t)===entered));if(alt)return {scope:alt.scope,points:rem.map(p=>p.text)};
  const [p,d]=courtParties(c);
@@ -10861,14 +11025,38 @@ function renderDocuments090(){const c=getCurrentCase(),h=q040('documents090');if
 // Negotiation remains restricted to cases with verified game-level availability (41,42).
 // The two fictional parties' reservation values are game parameters, not rules of law.
 const settlementRanges100={case_41:[3000,4000],case_42:[6500,7500],case_04:[330, 400],case_06:[1400, 1750],case_08:[2300, 2800],case_09:[5200, 6000],case_16:[850, 1100],case_17:[3500, 4200],case_22:[2400, 3300],case_38:[4500, 6500],case_45:[850, 1150],case_49:[2500, 3400],case_53:[2200, 2700],case_55:[2900, 3300],case_58:[2300, 3800],case_59:[1500, 2100],case_72:[1700, 2200],case_78:[180, 220],case_79:[900, 1200],case_82:[1800, 2200],case_83:[900, 1100],case_88:[1100, 1500],case_95:[3000, 4200]};
+function canSettle100(d=data090()) {
+    return !state.verdictLocked && !d.closed && !d.suspended && !d.adjourned100 && !partial103();
+}
+function syncSettlementPanels100(){
+    renderSettlement100();
+    renderPartialEntry103();
+    renderPartial103();
+}
 function settlementDraft100(){const d=data090();return d.settlement100||=( {caseId:getCurrentCase().id,amount:'',date:'',installments:'1',cost:'MUTUAL',accepted:false,phase:'draft'} );}
-function openSettlement100(){const c=getCurrentCase(),d=data090();if(!c.allowSettlement||state.verdictLocked||d.suspended||d.closed||d.adjourned100)return;switchTab(4);renderSettlement100();q040('settlement100').scrollIntoView({block:'start'});}
-function renderSettlement100(){const c=getCurrentCase(),d=data090(),h=q040('settlement100');if(!h)return;h.hidden=!c.allowSettlement||!d.settlement100;if(q040('settleEntry100'))q040('settleEntry100').hidden=!h.hidden;if(h.hidden)return;const x=settlementDraft100(),[p,o]=courtParties(c),choices=nonMoneySettlement102[c.id];
+function openSettlement100(){
+    const d=data090();
+    if(!getCurrentCase().allowSettlement||!canSettle100(d))return;
+    settlementDraft100();
+    d.openSettlementPanel='full';
+    switchTab(4);
+    q040('settlement100').scrollIntoView({block:'start'});
+    queueDraft();
+}
+function renderSettlement100(){const c=getCurrentCase(),d=data090(),h=q040('settlement100');if(!h)return;const allowed=c.allowSettlement&&canSettle100(d);h.hidden=!allowed||d.openSettlementPanel!=='full'||!d.settlement100;
+    const entry=q040('settleEntry100');
+    if(entry){
+        const reopen=d.closed&&!state.verdictLocked&&!partial103(c);
+        entry.hidden=(!allowed&&!reopen)||!h.hidden;
+        entry.querySelector('button').disabled=!allowed;
+        entry.querySelector('p').hidden=!reopen;
+    }
+    if(h.hidden)return;const x=settlementDraft100(),[p,o]=courtParties(c),choices=nonMoneySettlement102[c.id];
  const cost='<label>Koszty procesu<select onchange="editSettlement100(\'cost\',this.value)">'+opts090([['MUTUAL','Każda strona ponosi własne koszty'],['DEFENDANT_PAYS','Pozwany zwraca koszty powodowi'],['PLAINTIFF_PAYS','Powód zwraca koszty pozwanemu']],x.cost)+'</select></label>';
  const terms=choices?'<label>Proponowany sposób rozwiązania sporu<select id="settleOption102" onchange="editSettlement100(\'option102\',this.value)">'+opts090([['','Wybierz propozycję'],...choices.map((v,i)=>[String(i),v.label])],x.option102||'')+'</select></label><label>Termin rozpoczęcia wykonywania ugody<input type="date" id="settleDate100" value="'+escHtml(x.date)+'" oninput="editSettlement100(\'date\',this.value)"></label>':'<label>Kwota ugody (zł)<input inputmode="decimal" id="settleAmount100" value="'+escHtml(x.amount)+'" oninput="editSettlement100(\'amount\',this.value)"></label><label>Termin pierwszej płatności<input type="date" id="settleDate100" value="'+escHtml(x.date)+'" oninput="editSettlement100(\'date\',this.value)"></label><label>Liczba miesięcznych rat<select id="settleParts100" onchange="editSettlement100(\'installments\',this.value)">'+opts090(Array.from({length:6},(_,i)=>[i+1,i+1]),x.installments)+'</select></label>';
  h.innerHTML='<h3>Rozmowy ugodowe</h3><p>Strony same decydują o przyjęciu propozycji. W tym wariancie ugoda kończy cały spór.</p><p>'+escHtml(p.name)+' / '+escHtml(o.name)+'</p>'+terms+cost+'<div class="actions090">'+act090('Przedstaw propozycję','negotiate100()')+act090('Zamknij panel','closeSettlement100()')+'</div><p role="status" id="settleStatus100">'+escHtml(x.feedback||'')+'</p>'+(x.phase==='agreed'?'<div class="court100-note"><strong>Projekt ugody</strong><p>'+escHtml(x.text)+'</p><label><input type="checkbox" id="settleLegal100" style="width:auto;display:inline"> Sprawdziłem dopuszczalność, zrozumiałość i zgodność warunków z prawem.</label>'+act090('Przyjmij zgodne oświadczenia i umórz postępowanie','confirmSettlement100()')+'<label>Przyczyna odmowy (gdy zachodzi)<input id="settleRefuse100"></label>'+act090('Odmów dopuszczenia ugody','refuseSettlement100()')+'</div>':'');}
 function editSettlement100(k,v){const x=settlementDraft100();x[k]=v;x.accepted=false;x.phase='draft';x.feedback='Zmieniono warunki. Przedstaw je ponownie.';const h=q040('settleStatus100');if(h)h.textContent=x.feedback;const note=q040('settlement100')?.querySelector('.court100-note');if(note)note.remove();queueDraft();}
-function closeSettlement100(){q040('settlement100').hidden=true;if(q040('settleEntry100'))q040('settleEntry100').hidden=false;}
+function closeSettlement100(){data090().openSettlementPanel=null;syncSettlementPanels100();queueDraft();}
 function negotiate100(){const c=getCurrentCase(),x=settlementDraft100(),[p,d]=courtParties(c);if(!c.allowSettlement||state.verdictLocked||data090().closed||data090().suspended||data090().adjourned100)return;x.phase='draft';x.accepted=false;x.text='';if(nonMoneySettlement102[c.id])return negotiateNonMoney102(c,x);const amount=parseAmount107(x.amount),count=Number(x.installments);const range=settlementRanges100[c.id];
  if(!Number.isFinite(amount)||amount<=0||Math.abs(amount*100-Math.round(amount*100))>1e-6||!Number.isInteger(count)||count<1||count>6||!x.date||!validInterestDate040(...x.date.split('-').map(Number))){x.feedback='Podaj dodatnią kwotę z dokładnością do grosza, liczbę rat i poprawną datę.';renderSettlement100();return;}
  if(x.date<new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'})){x.feedback='Termin płatności nie może poprzedzać dnia zawarcia ugody w tym wariancie.';renderSettlement100();return;}
@@ -10879,11 +11067,11 @@ function negotiate100(){const c=getCurrentCase(),x=settlementDraft100(),[p,d]=co
  else {const cents=Math.round(amount*100),each=Math.floor(cents/count),last=cents-each*(count-1);x.text=d.name+' zobowiązuje się zapłacić na rzecz '+p.gen+' '+formatPLN(amount)+' zł tytułem pełnego rozliczenia sporu. '+(count===1?'Płatność do '+x.date+'.':(count-1)+' miesięcznych rat po '+formatPLN(each/100)+' zł i ostatnia rata '+formatPLN(last/100)+' zł. Pierwsza do '+x.date+', kolejne w tym samym dniu następnych miesięcy (jeżeli dnia nie ma, ostatniego dnia miesiąca).')+' '+(x.cost==='MUTUAL'?'Strony ponoszą własne koszty procesu.':x.cost==='DEFENDANT_PAYS'?'Pozwany zgadza się zwrócić koszty procesu powodowi.':'Powód zgadza się zwrócić koszty procesu pozwanemu.');x.phase='agreed';x.feedback=p.name+': Przyjmuję warunki. '+d.name+': Również wyrażam zgodę.';}
  log314('Rozmowy ugodowe: '+x.feedback);renderSettlement100();queueDraft();}
 function refuseSettlement100(){const x=settlementDraft100(),reason=q040('settleRefuse100')?.value.trim();if(x.phase!=='agreed'||!reason||state.verdictLocked)return;x.phase='rejected';x.accepted=false;x.feedback='Sąd nie dopuścił ugody: '+reason;log314(x.feedback);renderSettlement100();queueDraft();}
-function confirmSettlement100(){const c=getCurrentCase(),x=settlementDraft100();if(x.phase!=='agreed'||!q040('settleLegal100')?.checked||!mayCommitDraft()||!resolvePendingRequests()||data090().suspended||data090().closed||data090().adjourned100||state.verdictLocked)return; x.accepted=true;x.beforeHearing=!data090().hearingStarted100;log314('Ugoda: zgodne oświadczenia i podpisy stron; treść wpisano do protokołu. '+x.text);data090().points=[];acceptCourtSettlement();}
-proposeCourtSettlement=function(){settlementDraft100();openSettlement100();};
+function confirmSettlement100(){const c=getCurrentCase(),x=settlementDraft100();if(x.phase!=='agreed'||!q040('settleLegal100')?.checked||!mayCommitDraft()||!resolvePendingRequests()||data090().suspended||data090().closed||data090().adjourned100||state.verdictLocked)return; x.accepted=true;x.beforeHearing=!(state.d314.hearingStarted100 ?? state.d314.log.some(line=>line.startsWith('Otwarto rozprawę:')));log314('Ugoda: zgodne oświadczenia i podpisy stron; treść wpisano do protokołu. '+x.text);data090().points=[];acceptCourtSettlement();}
+proposeCourtSettlement=function(){openSettlement100();};
 // The old pre-completed offer is no longer reachable through the interface.
 const ordersBase100=renderOrders090;renderOrders090=function(){ordersBase100();const h=q040('orders090'),d=data090(),c=getCurrentCase();if(!h||h.hidden)return;const active=!state.verdictLocked&&!d.closed&&!d.suspended&&!d.adjourned100;
- if(active){h.insertAdjacentHTML('beforeend','<div class="court100-note"><h3>Organizacja rozprawy</h3><label>Przyczyna odroczenia<input id="adjournReason100" placeholder="np. uzupełnienie dokumentacji"></label>'+act090('Odrocz rozprawę','adjourn100()')+(c.allowSettlement?act090('Rozmowy ugodowe','proposeCourtSettlement()'):'')+'</div>');}
+ if(active){h.insertAdjacentHTML('beforeend','<div class="court100-note"><h3>Organizacja rozprawy</h3><label>Przyczyna odroczenia<input id="adjournReason100" placeholder="np. uzupełnienie dokumentacji"></label>'+act090('Odrocz rozprawę','adjourn100()')+(c.allowSettlement&&!partial103(c)?act090('Rozmowy ugodowe','proposeCourtSettlement()'):'')+'</div>');}
  if(active&&(hearingQuestions[c.id]||[]).length){h.insertAdjacentHTML('beforeend','<div class="court100-note"><h3>Uzupełniające przesłuchanie</h3><label>Osoba<select id="rehearPerson100">'+opts090((hearingQuestions[c.id]||[]).map(p=>[p.id,p.speaker+(p.heading108?' – '+p.heading108:'')]),'')+'</select></label><label>Przyczyna<input id="rehearReason100"></label>'+act090('Wezwij ponownie','rehear100()')+'</div>');}
  if(d.adjourned100){h.insertAdjacentHTML('beforeend','<div class="court100-note"><p>Rozprawa odroczona. Kolejny termin w symulacji.</p>'+act090('Kontynuuj na kolejnym terminie','continue100()')+'</div>');}
 };
@@ -10891,20 +11079,31 @@ function rehear100(){if(!editable314())return;const id=q040('rehearPerson100')?.
 function adjourn100(){const d=data090(),r=q040('adjournReason100')?.value.trim();if(!r||d.closed||d.suspended||d.adjourned100||state.verdictLocked)return;d.adjourned100=true;d.orders.push('Odracza rozprawę: '+r+'.');log314('Postanowienie: odroczono rozprawę. '+r);renderOrders090();renderEvidencePanel314();renderStatements314(getCurrentCase());queueDraft();}
 function continue100(){const d=data090();if(!d.adjourned100)return;d.adjourned100=false;d.speeches=[];d.speechRecords100={};log314('Rozprawa na kolejnym terminie została rozpoczęta.');renderOrders090();renderEvidencePanel314();renderStatements314(getCurrentCase());renderSpeech090();queueDraft();}
 const editableBase100=editable314;editable314=function(){return editableBase100()&&!state.d314?.ui090?.adjourned100;};
-const switchBase100=switchTab;switchTab=function(n,s=true){if(state.d314?.ui090?.adjourned100&&n!==2)return;switchBase100(n,s);if(n===2&&state.d314?.ui090&&!state.verdictLocked)state.d314.ui090.hearingStarted100=true;if(n===4&&state.d314?.ui090?.settlement100)renderSettlement100();};
+const switchBase100=switchTab;switchTab=function(n,s=true){if(state.d314?.ui090?.adjourned100&&n!==2)return;switchBase100(n,s);};
 // The 0.9 appeal engine remains the base for its documented scenarios. New branches explicitly flag the limits of the model.
 const appealBase100=appeal090;
-function costShare100(k,r,reference=false){if(['DEFENDANT_PAYS','PARTICIPANT_PAYS'].includes(k))return 100;if(['PLAINTIFF_PAYS','APPLICANT_PAYS','ART101'].includes(k))return 0;if(k==='SPLIT_COSTS')return reference?manualCostSplit(r.caseObj,r.caseObj.correctVerdict,r.caseObj.correctAwardedAmount)?.percent??null:Number(r.evidence314?.snapshot?.ui090?.points?.find(p=>p.type==='cost')?.split);return null;}
+function costShare100(k,r,reference=false){if(['DEFENDANT_PAYS','PARTICIPANT_PAYS'].includes(k))return 100;if(['PLAINTIFF_PAYS','APPLICANT_PAYS','ART101'].includes(k))return 0;if(k==='SPLIT_COSTS')return reference?manualCostSplit(r.caseObj,r.actualVerdict,r.actualAmount)?.percent??null:Number(r.evidence314?.snapshot?.ui090?.points?.find(p=>p.type==='cost')?.split);return null;}
 appeal090=function(r,side,scope){const c=r.caseObj;const result=appealBase100(r,side,scope==='cost'?'cost':'merits');result.scope=scope;if(r.manualReview100&&scope==='merits'){result.outcome='wymaga indywidualnej oceny';result.explanation=['Swobodnie sformułowana sentencja wymaga oceny zakresu, wykonalności i zgodności z żądaniem. Porównanie tekstowe nie stanowi podstawy do automatycznej zmiany.'];return result;}
+ if(scope==='merits'&&(r.reversed||r.missingOrder)){result.outcome='wymaga indywidualnej oceny';result.explanation=['W sentencji '+r.pointIssues.join(', ')+'.'];return result;}
  if(c.nonContentious&&scope!=='cost'&&r.actualVerdict!=='ODRZUCIC')result.kind='Apelacja od postanowienia co do istoty';
  if(scope==='cost'&&!r.costsCorrect){const expected=costOptions313(c,r.actualVerdict,r.actualAmount,r.actualScope)[0];const from=costShare100(r.selectedCosts,r),to=costShare100(expected,r,true);if(Number.isFinite(from)&&Number.isFinite(to)&&((side==='p'&&to>from)||(side==='d'&&to<from))){result.outcome='zmiana orzeczenia o kosztach';result.explanation=['Korekta obciążenia kosztami jest korzystna dla skarżącego. '+r.correctCostsText];}else if(Number.isFinite(from)&&Number.isFinite(to)){result.outcome='oddalenie';result.explanation=['Przy tym kierunku zaskarżenia korekta nie poprawiłaby sytuacji skarżącego.'];}}
  if(scope==='interest'&&r.unrequestedInterest107){result.kind='Apelacja';result.grounds=['Zarzut zasądzenia odsetek poza żądaniem (art. 321 § 1 KPC).'];result.outcome=side==='d'?'zmiana orzeczenia o odsetkach':'oddalenie';result.explanation=[side==='d'?'Model przewiduje wyeliminowanie odsetek wykraczających poza żądanie, w granicach zaskarżenia.':'Modelowa korekta nie poprawiłaby sytuacji jedynej strony skarżącej.'];return result;}
- if(scope==='interest'){result.kind='Apelacja';result.grounds=['Zarzut dotyczący odsetek.'];const wrong=r.verdictCorrect&&r.amountClose&&!r.interestCorrect&&c.interest040;result.outcome=wrong?'wymaga oceny zakresu odsetek':'oddalenie';result.explanation=[wrong?'Należy zbadać żądanie odsetkowe, jego datę i rodzaj oraz interes skarżącego.':'Nie stwierdzono błędu odsetkowego w kontrolowanym zakresie.'];const pp=r.evidence314?.snapshot?.ui090?.points?.filter(p=>p.type==='pay')||[],model=c.interest040;if(wrong&&pp.length&&model){const later=pp.every(p=>p.interest==='none'||p.interest===model.kind&&p.date>=model.date)&&pp.some(p=>p.interest==='none'||p.date>model.date);const earlier=pp.every(p=>p.interest===model.kind&&p.date<=model.date)&&pp.some(p=>p.date<model.date);if(later||earlier){const favorable=(later&&side==='p')||(earlier&&side==='d');result.outcome=favorable?'zmiana orzeczenia o odsetkach':'oddalenie';result.explanation=[favorable?'W zakresie zaskarżenia model przewiduje '+model.kind+' od '+model.date+'.':'Kierunek modelowej korekty nie poprawia sytuacji skarżącego.'];}}}
+ if(scope==='interest'){result.kind='Apelacja';result.grounds=['Zarzut dotyczący odsetek.'];const wrong=r.verdictCorrect&&r.amountClose&&!r.interestCorrect&&c.interest040;result.outcome=wrong?'wymaga oceny zakresu odsetek':'oddalenie';result.explanation=[wrong?'Należy zbadać żądanie odsetkowe, jego datę i rodzaj oraz interes skarżącego.':'Nie stwierdzono błędu odsetkowego w kontrolowanym zakresie.'];const pp=r.evidence314?.snapshot?.ui090?.points?.filter(p=>p.type==='pay')||[],model=c.interest040;if(wrong&&pp.length&&model){const later=pp.every(p=>p.interest==='none'||p.interest===model.kind&&p.date>=model.date)&&pp.some(p=>p.interest==='none'||p.date>model.date);const earlier=pp.every(p=>p.interest===model.kind&&p.date<=model.date)&&pp.some(p=>p.date<model.date);if(later||earlier){const favorable=(later&&side==='p')||(earlier&&side==='d');result.outcome=favorable?'zmiana orzeczenia o odsetkach':'oddalenie';result.explanation=[favorable?'W zakresie zaskarżenia model przewiduje '+interestLabel(model.kind)+' od '+model.date.split('-').reverse().join('.')+'.':'Kierunek modelowej korekty nie poprawia sytuacji skarżącego.'];}}}
  if(scope==='evidence'){result.kind='Apelacja';result.grounds=['Zarzut pominięcia istotnego dowodu.'];result.outcome=r.evidence314?.material?'wymaga uzupełnienia kontroli dowodowej':'oddalenie';result.explanation=r.evidence314?.material?[...r.evidence314.lines,'Należy ustalić wpływ pominięcia na wynik. Pominięcie samo w sobie nie jest podstawą przekazania sprawy.']:['W ramach modelu nie stwierdzono pominięcia istotnego materiału.'];}
  return result;
 };
 // Preserve procedural history and valid actions on remand; clear obsolete judgment and speech state.
-const retryBase100=retry090;retry090=function(){const r=state.sessionResults[state.currentSessionIndex];if(!r||r.appeal090?.outcome!=='uchylenie i przekazanie')return;const old=JSON.parse(JSON.stringify(r.evidence314?.snapshot?.ui090||{}));retryBase100();const d=data090();d.orders=old.orders||[];d.speeches=[];d.speechRecords100={};d.closed=false;d.points=[];d.active=true;d.adjourned100=false;d.suspended=false;d.roundStart100=Math.max(0,d.history.at(-1)?.log?.length||0);state.statementRulings=JSON.parse(JSON.stringify(r.statementRulings314||{}));toggleEditor090(true);renderStatements314(getCurrentCase());renderOrders090();renderSpeech090();queueDraft();};
+const retryBase100=retry090;retry090=function(){const r=state.sessionResults[state.currentSessionIndex];if(!r||r.appeal090?.outcome!=='uchylenie i przekazanie')return;const old=JSON.parse(JSON.stringify(r.evidence314?.snapshot?.ui090||{}));const notes=state.judgeCustomNotes,pinned=state.pinnedFacts.map(x=>({...x}));retryBase100();const d=data090();d.orders=old.orders||[];d.speeches=[];d.speechRecords100={};d.closed=false;d.points=[];d.active=true;d.adjourned100=false;d.suspended=false;d.roundStart100=Math.max(0,d.history.at(-1)?.log?.length||0);state.statementRulings=JSON.parse(JSON.stringify(r.statementRulings314||{}));toggleEditor090(true);renderStatements314(getCurrentCase());renderOrders090();renderSpeech090();
+    state.judgeCustomNotes=notes;
+    q040('judge-custom-notes').value=notes;
+    state.pinnedFacts=pinned;
+    renderPinnedFacts();
+    selectEvidence(0,false);
+    renderExpertList314();
+    refreshExpertCosts314();
+    renderInterviewNotes066();
+    syncSettlementPanels100();
+    queueDraft();};
 // Case-specific press headline/lead from existing editorial database; don't append raw protocol or private statements.
 newsText090=function(r){const c=r.caseObj,v=r.actualVerdict;let body;
  if(v==='UGODA')body='Strony doszły do porozumienia przed sądem. '+(r.evidence314?.snapshot?.ui090?.settlement100?.text||settlementTerms(c))+' Postępowanie umorzono.';
@@ -10920,9 +11119,9 @@ renderNewspaper064=function(c,r){oldNews090(c,r);q040('news-body').textContent=n
 // Reveal the limitation of free-form review after judgment, without showing the key in the editor.
 const assessmentBase100=renderAssessment066;renderAssessment066=function(r){assessmentBase100(r);const p=state.d314?.ui090?.points||[];if(p.some(x=>x.type==='remedy'&&x.text?.trim())&&!matchRemedy100(r.caseObj,p.filter(x=>x.type==='remedy'))){const h=q040('assessment066');h.insertAdjacentHTML('beforeend','<p class="court100-note"><strong>Ocena ręczna zakresu:</strong> własna sentencja nie odpowiada tekstowo żadnemu z wzorców. To nie przesądza o jej niezgodności z prawem. Porównaj znaczenie oraz zakres obowiązków z rozwiązaniem modelowym.</p>');}};
 // Keep the new settlement panel in sync when cases change. Legacy tests continue to invoke internal functions.
-const loadBase100=loadSessionCase;loadSessionCase=function(i){loadBase100(i);const d=data090();if(!d.active&&!state.verdictLocked){d.active=true;toggleEditor090(true);}if(q040('settlement100')){q040('settlement100').hidden=true;q040('settlement100').replaceChildren();}const c=getCurrentCase();const host=q040('editor090');document.querySelectorAll('#settleEntry100').forEach(el=>el.remove());if(c.allowSettlement&&host&&!state.verdictLocked)host.insertAdjacentHTML('beforebegin','<div id="settleEntry100" class="court100-note">'+act090('Rozpocznij rozmowy ugodowe','proposeCourtSettlement()')+'</div>');};
+const loadBase100=loadSessionCase;loadSessionCase=function(i){loadBase100(i);const d=data090();if(!d.active&&!state.verdictLocked){d.active=true;toggleEditor090(true);}if(q040('settlement100')){q040('settlement100').hidden=true;q040('settlement100').replaceChildren();}const c=getCurrentCase();const host=q040('editor090');document.querySelectorAll('#settleEntry100').forEach(el=>el.remove());if(c.allowSettlement&&host&&!state.verdictLocked)host.insertAdjacentHTML('beforebegin','<div id="settleEntry100" class="court100-note">'+act090('Rozpocznij rozmowy ugodowe','proposeCourtSettlement()')+'<p hidden>Aby rozpocząć rozmowy, otwórz rozprawę na nowo w etapie III.</p></div>');};
 // In-game release notes: no assertion that the 100 case files were manually rewritten or fully audited.
-const release100=document.createElement('div');release100.className='court100-note';release100.innerHTML='<h3>Symulator Sądu 1.0.0</h3><p>100 kazusów, 234 pozycje prawne, edytor sentencji, ugody i kontrola odwoławcza. Gra działa offline. Przeglądy prawne A–G opisano w rejestrze #audit. Model oceny jest dydaktyczny; nie obejmuje wszystkich wariantów postępowań i przepisów historycznych.</p><p>Źródła do dalszej kontroli: <a href="https://eli.gov.pl/eli/DU/2026/795/ogl" target="_blank" rel="noopener noreferrer">KC, Dz.U. 2026 poz. 795</a>; <a href="https://eli.gov.pl/eli/DU/2026/468/ogl" target="_blank" rel="noopener noreferrer">KPC, Dz.U. 2026 poz. 468</a>; <a href="https://eli.gov.pl/eli/DU/2025/1228/ogl" target="_blank" rel="noopener noreferrer">ustawa o kosztach sądowych, Dz.U. 2025 poz. 1228</a>. Nie jest to potwierdzenie aktualności całej biblioteki.</p>';
+const release100=document.createElement('div');release100.className='court100-note';release100.innerHTML='<h3>Symulator Sądu 1.0.1</h3><p>100 kazusów, 234 pozycje prawne, edytor sentencji, ugody i kontrola odwoławcza. Gra działa offline. Przeglądy prawne A–G opisano w rejestrze #audit. Model oceny jest dydaktyczny; nie obejmuje wszystkich wariantów postępowań i przepisów historycznych.</p><p>Źródła do dalszej kontroli: <a href="https://eli.gov.pl/eli/DU/2026/795/ogl" target="_blank" rel="noopener noreferrer">KC, Dz.U. 2026 poz. 795</a>; <a href="https://eli.gov.pl/eli/DU/2026/468/ogl" target="_blank" rel="noopener noreferrer">KPC, Dz.U. 2026 poz. 468</a>; <a href="https://eli.gov.pl/eli/DU/2025/1228/ogl" target="_blank" rel="noopener noreferrer">ustawa o kosztach sądowych, Dz.U. 2025 poz. 1228</a>. Nie jest to potwierdzenie aktualności całej biblioteki.</p>';
 q040('settings-general')?.prepend(release100);
 const guide100=document.createElement('details');guide100.className='court100-note';guide100.id='guide100';guide100.innerHTML='<summary class="font-bold cursor-pointer">Jak grać?</summary><div class="space-y-2 mt-2"><p><strong>1. Wokanda.</strong> Wybierz liczbę spraw i otwórz rozprawę. Biblioteka pozwala ćwiczyć wybrany kazus niezależnie od wokandy.</p><p><strong>2. Akta.</strong> Przeczytaj żądania i stanowiska stron. Otwieraj dokumenty i przypinaj ważne fragmenty do notatnika.</p><p><strong>3. Rozprawa.</strong> Przesłuchuj uczestników, podejmuj decyzje dowodowe i udziel głosu stronom. W wybranych sprawach możesz prowadzić rozmowy ugodowe.</p><p><strong>4. Prawo i orzeczenie.</strong> Dobierz przepisy, ułóż punkty sentencji, rozstrzygnij o odsetkach i kosztach, a następnie ogłoś orzeczenie.</p><p><strong>5. Podsumowanie.</strong> Porównaj orzeczenie z omówieniem dydaktycznym. Gdy dostępna jest kontrola odwoławcza, wybierz zakres zaskarżenia i rozpoznaj środek.</p><p>Postęp jest zapisywany w pamięci przeglądarki, jeżeli jest ona dostępna. Zmiana nazwy lub adresu pliku może uniemożliwić odczyt wcześniejszej sesji. Zachowaj kopię poprzedniego pliku.</p><p>Gra ma charakter edukacyjny. Nie zastępuje indywidualnej oceny prawnej; nie wszystkie poprawne sentencje da się automatycznie ocenić.</p></div>';release100.after(guide100);
 
@@ -11001,15 +11200,13 @@ function withRemaining103(fn){const original=getCurrentCase,c=original(),p=parti
 function partialPaper103(p){return '<article class="court-paper partial-paper103"><header class="court-meta"><span>'+escHtml(p.signature)+'</span><span>'+escHtml(p.dateIssued)+'</span></header><h2>POSTANOWIENIE</h2><p>'+escHtml(p.order)+'</p><p>Rozpoznanie pozostałych żądań trwa nadal.</p><details class="fold066"><summary>Treść zawartej ugody</summary><p>'+escHtml(p.text)+'</p></details><footer>Art. 223 § 1–2 oraz art. 355 KPC. Koszty pozostawiono do rozstrzygnięcia końcowego w modelu gry.</footer></article>';}
 function draftPartial103(){const d=data090();return d.partialDraft103||={amount:'',date:'',phase:'draft',text:'',feedback:''};}
 function editPartial103(k,v){const x=draftPartial103();x[k]=v;x.phase='draft';x.text='';x.feedback='Zmieniono propozycję; wymagane są ponowne oświadczenia.';const h=q040('partialStatus103');if(h)h.textContent=x.feedback;q040('partialConfirm103')?.remove();queueDraft();}
-function renderPartial103(){const h=q040('partialPanel103'),c=getCurrentCase(),f=partialFixtures103[c.id];if(!h)return;const p=partial103(c);h.hidden=!p&&(!f||!data090().partialDraft103||state.verdictLocked||data090().closed||data090().suspended||data090().adjourned100);if(h.hidden){h.innerHTML='';return;}if(p){h.innerHTML=partialPaper103(p);return;}const x=draftPartial103(),claim=moneyDemands(c)[f.index];h.innerHTML='<h3>Ugoda dotycząca jednego roszczenia</h3><p>Rozmowy dotyczą wyłącznie: '+escHtml(claim.title)+' ('+fmtMoney(claim.max)+'). Pozostałe żądania pozostają w sprawie. Wariant obejmuje całe wskazane roszczenie wraz z dochodzonymi odsetkami, jeżeli występują. Rozliczenie kosztów pozostaje do końcowego orzeczenia.</p><label>Uzgodniona kwota (zł)<input inputmode="decimal" id="partialAmount103" value="'+escHtml(x.amount)+'" oninput="editPartial103(\'amount\',this.value)"></label><label>Termin płatności<input type="date" id="partialDate103" value="'+escHtml(x.date)+'" oninput="editPartial103(\'date\',this.value)"></label><div class="actions090">'+act090('Przedstaw warunki stronom','negotiatePartial103()')+act090('Zamknij','closePartial103()')+'</div><p role="status" id="partialStatus103">'+escHtml(x.feedback)+'</p>'+(x.phase==='agreed'?'<section id="partialConfirm103" class="court100-note"><strong>Projekt ugody częściowej</strong><p>'+escHtml(x.text)+'</p><label><input style="width:auto;display:inline" type="checkbox" id="partialLegal103"> Sprawdziłem dopuszczalność ugody i odebrałem zgodne oświadczenia stron.</label>'+act090('Zawrzyj ugodę i umórz w tej części','confirmPartial103()')+act090('Odmów dopuszczenia ugody','refusePartial103()')+'</section>':'');}
-function openPartial103(){const c=getCurrentCase(),d=data090();if(!partialFixtures103[c.id]||partial103(c)||state.verdictLocked||d.closed||d.suspended||d.adjourned100)return;closeSettlement100();draftPartial103();switchTab(4);renderPartial103();q040('partialPanel103')?.scrollIntoView({block:'start'});}
-function closePartial103(){q040('partialPanel103').hidden=true;}
+function renderPartial103(){const h=q040('partialPanel103'),c=getCurrentCase(),f=partialFixtures103[c.id];if(!h)return;const p=partial103(c);h.hidden=!p&&(!f||data090().openSettlementPanel!=='partial'||!data090().partialDraft103||state.verdictLocked||data090().closed||data090().suspended||data090().adjourned100);if(h.hidden){h.innerHTML='';return;}if(p){h.innerHTML=partialPaper103(p);return;}const x=draftPartial103(),claim=moneyDemands(c)[f.index];h.innerHTML='<h3>Ugoda dotycząca jednego roszczenia</h3><p>Rozmowy dotyczą wyłącznie: '+escHtml(claim.title)+' ('+fmtMoney(claim.max)+'). Pozostałe żądania pozostają w sprawie. Wariant obejmuje całe wskazane roszczenie wraz z dochodzonymi odsetkami, jeżeli występują. Rozliczenie kosztów pozostaje do końcowego orzeczenia.</p><label>Uzgodniona kwota (zł)<input inputmode="decimal" id="partialAmount103" value="'+escHtml(x.amount)+'" oninput="editPartial103(\'amount\',this.value)"></label><label>Termin płatności<input type="date" id="partialDate103" value="'+escHtml(x.date)+'" oninput="editPartial103(\'date\',this.value)"></label><div class="actions090">'+act090('Przedstaw warunki stronom','negotiatePartial103()')+act090('Zamknij','closePartial103()')+'</div><p role="status" id="partialStatus103">'+escHtml(x.feedback)+'</p>'+(x.phase==='agreed'?'<section id="partialConfirm103" class="court100-note"><strong>Projekt ugody częściowej</strong><p>'+escHtml(x.text)+'</p><label><input style="width:auto;display:inline" type="checkbox" id="partialLegal103"> Sprawdziłem dopuszczalność ugody i odebrałem zgodne oświadczenia stron.</label>'+act090('Zawrzyj ugodę i umórz w tej części','confirmPartial103()')+act090('Odmów dopuszczenia ugody','refusePartial103()')+'</section>':'');}
+function openPartial103(){const c=getCurrentCase(),d=data090();if(!partialFixtures103[c.id]||partial103(c)||state.verdictLocked||d.closed||d.suspended||d.adjourned100)return;d.openSettlementPanel='partial';draftPartial103();switchTab(4);queueDraft();q040('partialPanel103')?.scrollIntoView({block:'start'});}
+function closePartial103(){closeSettlement100();}
 function negotiatePartial103(){const c=getCurrentCase(),d=data090(),f=partialFixtures103[c.id],x=draftPartial103();if(!f||partial103(c)||d.closed||d.suspended||d.adjourned100||state.verdictLocked)return;const a=parseAmount107(x.amount),date=x.date; x.phase='draft';x.text='';if(!Number.isFinite(a)||a<=0||Math.abs(a*100-Math.round(a*100))>1e-6||!date||!validInterestDate040(...date.split('-').map(Number))||date<new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'})){x.feedback='Wpisz poprawną kwotę i termin nie wcześniejszy niż dzień ugody.';}else if(a<f.min||a>f.max){x.phase='rejected';x.feedback='Strony nie przyjęły propozycji dotyczącej tego roszczenia.';}else{const [p,o]=courtParties(c),claim=moneyDemands(c)[f.index];x.phase='agreed';x.text=o.name+' zobowiązuje się zapłacić na rzecz '+p.gen+' '+formatPLN(a)+' zł do '+date+' r. w ramach całkowitego rozliczenia roszczenia z tytułu '+claim.title+' w kwocie dochodzonej '+formatPLN(claim.max)+' zł, wraz z dochodzonymi odsetkami, jeśli zostały objęte pozwem. Ugoda nie obejmuje pozostałych roszczeń. Strony pozostawiają rozliczenie kosztów do końcowego rozstrzygnięcia sądu.';x.feedback='Obie strony wyraziły zgodę na wskazane warunki.';}log314('Rozmowy ugodowe dotyczące jednego roszczenia: '+x.feedback);renderPartial103();queueDraft();}
 function refusePartial103(){const x=draftPartial103();x.phase='rejected';x.text='';x.feedback='Sąd odmówił dopuszczenia ugody; roszczenie pozostaje w sprawie.';log314(x.feedback);renderPartial103();queueDraft();}
 function confirmPartial103(){const c=getCurrentCase(),d=data090(),f=partialFixtures103[c.id],x=draftPartial103();if(!f||partial103(c)||x.phase!=='agreed'||!q040('partialLegal103')?.checked||!mayCommitDraft()||!resolvePendingRequests()||state.verdictLocked||d.closed||d.suspended||d.adjourned100)return;const claim=moneyDemands(c)[f.index],p={confirmed:true,caseId:c.id,index:f.index,amount:parseAmount107(x.amount),max:claim.max,title:claim.title,text:x.text,signature:c.signature,dateIssued:new Date().toLocaleDateString('pl-PL'),order:'Umarza postępowanie w części obejmującej żądanie zapłaty '+formatPLN(claim.max)+' zł tytułem '+claim.title+(c.interest040?' wraz z dochodzonymi odsetkami':'')+'.'};d.partial103=p;delete d.partialDraft103;delete d.settlement100;d.points=[];d.speeches=[];d.speechRecords100={};state.selectedVerdict=null;state.awardedAmount=0;state.amounts040=null;state.judgmentDraft=null;d.orders.push(p.order);log314('Ugoda częściowa (podpisy stron): '+p.text);log314('Postanowienie: '+p.order);closeSettlement100();renderPartial103();renderPartialEntry103();editor090();renderDocuments090();renderSpeech090();renderOrders090();queueDraft();}
-function renderPartialEntry103(){const c=getCurrentCase(),p=partial103(c),entry=q040('partialEntry103');if(entry)entry.hidden=!!p||!partialFixtures103[c.id]||state.verdictLocked||data090().closed;if(p&&q040('settleEntry100'))q040('settleEntry100').hidden=true;}
-const settlementOpen103=openSettlement100;openSettlement100=function(){if(partial103())return;closePartial103();settlementOpen103();};
-const settleRender103=renderSettlement100;renderSettlement100=function(){if(partial103()){closeSettlement100();renderPartialEntry103();return;}settleRender103();};
+function renderPartialEntry103(){const c=getCurrentCase(),p=partial103(c),entry=q040('partialEntry103');if(entry)entry.hidden=!!p||!partialFixtures103[c.id]||!canSettle100()||data090().openSettlementPanel==='partial';if(p&&q040('settleEntry100'))q040('settleEntry100').hidden=true;}
 const settleConfirm103=confirmSettlement100;confirmSettlement100=function(){if(!partial103())return settleConfirm103();};
 const settleNegotiate103=negotiate100;negotiate100=function(){if(!partial103())return settleNegotiate103();};
 const newPoint103=newPoint090;newPoint090=function(type){const p=newPoint103(type),a=partial103();if(a&&p.type==='pay')p.claim=String(getCurrentCase().claims040.findIndex((x,i)=>i!==a.index&&x.max>0));return p;};
@@ -11020,9 +11217,38 @@ const build103=buildCourtJudgment;buildCourtJudgment=function(c){const p=partial
 const speech103=speechText090;speechText090=function(c,side){const p=partial103(c);if(!p)return speech103(c,side);const remaining=moneyDemands(c).filter((_,i)=>i!==p.index).map(x=>fmtMoney(x.max)+' tytułem '+x.title).join('; ');return 'Wysoki Sądzie, ugoda co do '+p.title+' została zawarta. '+(side?'Podtrzymuję stanowisko zawarte w odpowiedzi jedynie w zakresie pozostałych roszczeń.':'Podtrzymuję pozew w pozostałym zakresie: '+remaining+'.')+' Proszę uwzględnić przeprowadzone dowody i rozstrzygnąć o kosztach.';};
 const docs103=renderDocuments090;renderDocuments090=function(){docs103();const p=partial103();if(p)q040('documents090')?.insertAdjacentHTML('beforeend',partialPaper103(p));};
 const orders103=renderOrders090;renderOrders090=function(){orders103();const p=partial103(),h=q040('orders090');if(p&&h)h.querySelectorAll('button').forEach(b=>{if(b.getAttribute('onclick')==='proposeCourtSettlement()')b.hidden=true;});if(!p&&partialFixtures103[getCurrentCase().id]&&h&&!data090().closed&&!data090().suspended&&!data090().adjourned100&&!state.verdictLocked)h.insertAdjacentHTML('beforeend',act090('Ugoda dotycząca jednego roszczenia','openPartial103()'));};
-const load103=loadSessionCase;loadSessionCase=function(i){load103(i);renderPartialEntry103();renderPartial103();};
-const switch103=switchTab;switchTab=function(n,s=true){switch103(n,s);if(state.d314&&n===4){renderPartialEntry103();if(partial103()||data090().partialDraft103)renderPartial103();else if(q040('partialPanel103'))q040('partialPanel103').hidden=true;}};
-const calc103=calculateAndRenderCaseResult;calculateAndRenderCaseResult=function(){const p=partial103();if(!p)return calc103();withRemaining103(calc103);const r=state.sessionResults[state.currentSessionIndex];if(!r)return;r.partial103={...p};r.isFullyCorrect=false;r.assessment={tone:'amber',text:'Ugoda częściowa; ocena pozostałych roszczeń, koszty wymagają indywidualnej kontroli.'};r.correctCostsText='Koszty całego procesu po ugodzie częściowej wymagają indywidualnego rozliczenia. Model nie uwzględnia wszystkich skutków ugody i zwrotu opłat.';r.modelReason='Ocena modelowa dotyczy jedynie roszczeń pozostałych po ugodzie. '+r.modelReason;r.lesson={...(r.lesson||{}),paragraphs:['Roszczenie objęte ugodą nie podlegało dalszemu orzekaniu.','Kwota pozostałych roszczeń: '+fmtMoney(r.actualAmount)+'. '+(r.verdictCorrect&&r.amountClose?'Zgodna z modelem w pozostałym zakresie.':'Wymaga porównania z modelem pozostałych roszczeń.'),'Koszty po częściowym umorzeniu wymagają indywidualnej oceny.']};q040('res-correct-costs').textContent=r.correctCostsText;q040('res-player-costs').textContent='Koszty w orzeczeniu: '+r.playerCostsText+' (ocena indywidualna)';q040('res-model-reason').textContent=r.modelReason;q040('res-model-feedback').textContent=r.assessment.text+' '+r.lesson.paragraphs.join(' ');q040('res-model-costs043').textContent=r.correctCostsText;q040('assessment066').innerHTML='<p><strong>Ugoda częściowa</strong> • '+escHtml(p.title)+'</p><p>Rozpoznane roszczenia: '+escHtml(r.playerVerdictLabel)+'</p><p>Wzorzec pozostałych roszczeń: '+escHtml(r.correctVerdictLabel)+'</p><p>'+escHtml(r.correctCostsText)+'</p>';renderCaseLesson(r);for(const id of ['news-tag','res-verdict-status-badge']){q040(id).textContent=r.assessment.text;q040(id).dataset.tone='amber';}q040('result-judgment').insertAdjacentHTML('afterbegin',partialPaper103(p));q040('news-body').textContent=newsText090(r);};
+const load103=loadSessionCase;loadSessionCase=function(i){load103(i);syncSettlementPanels100();};
+const switch103=switchTab;switchTab=function(n,s=true){switch103(n,s);if(state.d314&&n===4)syncSettlementPanels100();};
+function finalizePartial103(r,p) {
+    r.partial103={...p};
+    r.isFullyCorrect=false;
+    r.costsCorrect=null;
+    r.assessment={tone:'amber',text:'Ugoda częściowa. Koszty wymagają indywidualnej kontroli.'};
+    r.partialCostReview105=partialCosts105(r);
+    r.correctCostsText=r.partialCostReview105.join(' ');
+    r.modelReason='Ocena modelowa dotyczy jedynie roszczeń pozostałych po ugodzie. '+r.modelReason;
+    r.modelDisplayReason=r.modelReason;
+    const paragraphs=[
+        'Roszczenie objęte ugodą nie podlegało dalszemu orzekaniu.',
+        'Kwota pozostałych roszczeń: '+fmtMoney(r.actualAmount)+'. '+(r.verdictCorrect&&r.amountClose?'Zgodna z modelem w pozostałym zakresie.':'Wymaga porównania z modelem pozostałych roszczeń.'),
+        'Koszty po częściowym umorzeniu wymagają indywidualnej oceny.',
+        ...r.partialCostReview105
+    ];
+    if(!r.interestCorrect)paragraphs.push('Sprawdź odsetki w pozostałych punktach. '+interestIssues(r,state.interestChoice040).join(', ')+'.');
+    r.lesson={sources:[],...(r.lesson||{}),paragraphs};
+    r.modelFeedback=r.assessment.text+' '+paragraphs.join(' ');
+}
+function renderPartialResult103(r) {
+    const p=r.partial103;
+    q040('res-player-costs').textContent='Koszty w orzeczeniu: '+r.playerCostsText+' (ocena indywidualna)';
+    q040('res-model-costs043').textContent=r.correctCostsText;
+    q040('assessment066').innerHTML='<p><strong>Ugoda częściowa</strong> • '+escHtml(p.title)+'</p>'+
+        '<p>Rozpoznane roszczenia: '+escHtml(r.playerVerdictLabel)+'</p>'+
+        '<p>Wzorzec pozostałych roszczeń: '+escHtml(r.correctVerdictLabel)+'</p><p>'+escHtml(r.correctCostsText)+'</p>'+
+        '<details class="fold066"><summary>Rozliczenie kosztów po ugodzie</summary>'+
+        r.partialCostReview105.map(x=>'<p>'+escHtml(x)+'</p>').join('')+'</details>';
+    q040('result-judgment').insertAdjacentHTML('afterbegin',partialPaper103(p));
+}
 const news103=newsText090;newsText090=function(r){return (r.partial103?'Strony zawarły ugodę dotyczącą jednego z roszczeń. Sąd umorzył postępowanie w tym zakresie, a pozostałe żądania rozpoznał odrębnie.\n\n':'')+news103(r);};
 const snapshot103=makeSnapshot316;makeSnapshot316=function(r){const a=snapshot103(r);if(r.partial103){a.partial103={...r.partial103};a.feedback+='\n\n'+r.partial103.order+' '+r.partial103.text;}return a;};
 const unpack103=unpackDocket;unpackDocket=function(data){const r=unpack103(data);for(const x of Object.values(r.sessionResults))if(x.partial103)x.caseObj=remainingCase103(x.caseObj,x.partial103);return r;};
@@ -11105,7 +11331,6 @@ const formatCosts105=formatCostsText;
 formatCostsText=function(type,c,verdict=state.selectedVerdict,amount=state.awardedAmount,split=state.split042,refer=state.costRef043){if(c.remaining103&&partial103(c)){const t=costPrinciple105(type,c,verdict,amount,split);if(t)return t;}return formatCosts105(type,c,verdict,amount,split,refer);};
 function partialCosts105(r){const p=r.partial103,c=r.caseObj,base=CASE_POOL.find(x=>x.id===c.id);return ['Pierwotna wartość dochodzonych świadczeń: '+fmtMoney(base.claimedAmount)+'.','Roszczenie objęte ugodą: '+fmtMoney(p.max)+'; uzgodnione świadczenie: '+fmtMoney(p.amount)+'.','Pozostała wartość żądań: '+fmtMoney(c.claimedAmount)+'; zasądzone świadczenie: '+fmtMoney(r.actualAmount)+'.','Koszty ugody i pozostałego procesu wymagają odrębnego uwzględnienia. W tym modelu sąd określa zasadę ponoszenia kosztów; szczegółową kalkulację, w tym wpływ zwrotu opłaty, pozostawiono do indywidualnej oceny. Art. 100, 104 i 108 § 1 KPC.'];}
 const editor105=editor090;editor090=function(){editor105();if(partial103()){const h=q040('editor090');h.querySelector('h3')?.insertAdjacentHTML('afterend','<p class="hint090">Po ugodzie częściowej określ zasadę ponoszenia kosztów całego procesu. Szczegółowe wyliczenie przy podziale kosztów pozostaje referendarzowi. Gra nie oblicza automatycznie zwrotu opłaty.</p>');}};
-const calc105=calculateAndRenderCaseResult;calculateAndRenderCaseResult=function(){calc105();const r=state.sessionResults[state.currentSessionIndex];if(!r?.partial103)return;const lines=partialCosts105(r);r.partialCostReview105=lines;r.costsCorrect=null;r.isFullyCorrect=false;r.correctCostsText=lines.join(' ');r.lesson.paragraphs=[...r.lesson.paragraphs,...lines];q040('res-correct-costs').textContent=r.correctCostsText;q040('res-model-costs043').textContent=r.correctCostsText;q040('res-model-feedback').textContent=r.assessment.text+' '+r.lesson.paragraphs.join(' ');q040('assessment066').insertAdjacentHTML('beforeend','<details class="fold066"><summary>Rozliczenie kosztów po ugodzie</summary>'+lines.map(x=>'<p>'+escHtml(x)+'</p>').join('')+'</details>');renderCaseLesson(r);};
 const audit105=showLegalAudit067;showLegalAudit067=function(){audit105();const panel=[...document.querySelectorAll('main')].find(x=>x.textContent.includes('Rejestr audytu'));if(!panel)return;const sec=document.createElement('section');sec.className='court100-note';sec.innerHTML='<h2>RC5: koszty po ugodzie częściowej</h2><p>Sprawdzono art. 100, 104 i 108 § 1 KPC w tekście jednolitym Dz.U. 2026 poz. 468. Rozliczenie według ustawy o kosztach sądowych oraz indywidualna ocena zasad ponoszenia kosztów pozostają poza automatycznym modelem. Nie oznacza to pełnego audytu kazusów.</p><a href="https://eli.gov.pl/eli/DU/2026/468/ogl" target="_blank" rel="noopener noreferrer">Tekst jednolity KPC (ELI)</a>';panel.querySelector('h1')?.insertAdjacentElement('afterend',sec);};
 
 
@@ -11405,10 +11630,19 @@ function setupInterface111(){
  syncNav111();q040('law-full043').textContent='Pełny katalog ('+library043.length+')';
 }
 
+        const databaseIssues=validateCaseDatabase();
+        const databaseLabel='Kontrola bazy '+APP_VERSION;
+        if(databaseIssues.length)console.error(databaseLabel,databaseIssues);
+        else console.info(databaseLabel+' · '+CASE_POOL.length+' kazusów, '+CASE_POOL.reduce((n,c)=>n+c.evidence.length,0)+' dowodów podstawowych.');
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('intro-eagle-seal').innerHTML = createOfficialEagleSealSVG(96, "#991b1b", "intro_cover");
             applyVersionLabels();
             document.getElementById('ev-doc').addEventListener('click', onEvidenceDocClick);
+            document.getElementById('ev-doc').addEventListener('keydown',e=>{
+                if(!e.target.matches('.frag-on')||!['Enter',' '].includes(e.key))return;
+                e.preventDefault();
+                if(!e.repeat)e.target.click();
+            });
             syncSettingsUI();
             setupInterface111();
             if (location.hash === "#audit") showLegalAudit067();
